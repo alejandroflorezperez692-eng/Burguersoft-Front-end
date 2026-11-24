@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import PublicHeader from '../components/PublicHeader';
 import HeroCarousel from '../components/HeroCarousel';
 import Footer from '../components/Footer';
+import '../styles/public.css';
 import nosotrosImg1 from '../assets/img/nosotros-1.png';
 import nosotrosImg2 from '../assets/img/nosotros-2.png';
 
@@ -24,7 +25,7 @@ export default function Nosotros() {
 
       <section className="nosotros-section">
         <div className="nosotros-content">
-          <h2>Sobre Nosotros</h2>
+          <h2>Sobre nosotros</h2>
           <p>
             En Comidas Rápidas El Oriente llevamos 14 años compartiendo sabor y
             tradición con Sogamoso. Desde nuestro inicio, hemos trabajado con

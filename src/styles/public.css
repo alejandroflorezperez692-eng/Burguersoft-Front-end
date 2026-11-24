@@ -963,6 +963,51 @@ body.dark-mode .public-body .footer-legal a:focus-visible {
   }
 }
 
+/* Pantallas medianas (portátiles pequeños y tabletas anchas):
+   el menú se desplaza en horizontal y no se monta encima del
+   nombre del local ni del perfil del usuario. */
+@media screen and (max-width: 1280px) and (min-width: 769px) {
+  .public-body header {
+    gap: 12px;
+    padding: 0 24px;
+  }
+
+  .public-body .header-left,
+  .public-body .header-right {
+    flex: 0 0 auto;
+    gap: 12px;
+  }
+
+  .public-body .logo {
+    width: 72px;
+    height: 72px;
+  }
+
+  .public-body .nom-local {
+    font-size: 21px;
+  }
+
+  .public-body .header-center {
+    flex: 1 1 0;
+    justify-content: flex-start;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .public-body .header-center::-webkit-scrollbar {
+    display: none;
+  }
+
+  .public-body .header-center a {
+    flex: 0 0 auto;
+    font-size: 14px;
+    letter-spacing: 0.7px;
+    padding: 7px 11px;
+    white-space: nowrap;
+  }
+}
+
 @media screen and (max-width: 768px) {
   .public-body header {
     height: auto;

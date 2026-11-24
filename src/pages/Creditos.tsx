@@ -1,5 +1,6 @@
 import PublicHeader from '../components/PublicHeader';
 import Footer from '../components/Footer';
+import '../styles/public.css';
 
 interface Recurso {
   recurso: string;
@@ -134,7 +135,7 @@ const RECURSOS: Recurso[] = [
 
   // Recursos gráficos del proyecto
   {
-    recurso: 'Logo Burguersoft / El Oriente',
+    recurso: 'Logotipo Burguersoft / El Oriente',
     autor: PROYECTO,
     fuente: 'Creación propia',
     fecha: '2026',
