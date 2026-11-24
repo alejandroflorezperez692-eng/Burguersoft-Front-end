@@ -34,12 +34,13 @@
   }
 }
 
+/* Asterisco de campo obligatorio: siempre rojo, en todos los módulos. */
 .required-marker,
 .checkout-required,
 .cfg-req,
 .mn-req,
 .mp-req {
-  color: #E8821A !important;
+  color: #dc2626 !important;
   font-weight: 700;
   font-size: 1.1em;
 }
@@ -877,7 +878,7 @@ body.dark-mode .checkout-required,
 body.dark-mode .cfg-req,
 body.dark-mode .mn-req,
 body.dark-mode .mp-req {
-  color: #E8821A !important;
+  color: #f87171 !important;
 }
 
 
@@ -1903,7 +1904,11 @@ body.acc-contraste:not(.dark-mode) :is(
   [class*="estado"],
   [class*="status"],
   [class*="icon"],
-  .required-marker
+  .required-marker,
+  .checkout-required,
+  .cfg-req,
+  .mn-req,
+  .mp-req
 ) {
   color: var(--text-900) !important;
 }

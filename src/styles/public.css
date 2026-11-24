@@ -1834,7 +1834,7 @@ body:not(.dark-mode) .public-body .cart-cuando-opcion:focus-visible {
 .mp-full { grid-column: 1/-1; }
 .mp-field { display: flex; flex-direction: column; gap: 5px; }
 .mp-label { font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #000; }
-.mp-req { color: #EF9F27; }
+.mp-req { color: #dc2626; }
 .mp-hint { font-size: 11px; color: #000000; margin-top: 2px; }
 .mp-panel input[type=text], .mp-panel input[type=email], .mp-panel input[type=password], .mp-panel input[type=tel], .mp-panel select {
   width: 100%; padding: 10px 13px; font-family: inherit; font-size: 13px; color: #000; background: #ffffff; border: 1.5px solid #E8821A; border-radius: 10px; outline: none; appearance: none; -webkit-appearance: none; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; box-sizing: border-box;
