@@ -129,9 +129,9 @@ export default function Login() {
 
       <div className="card">
         <form onSubmit={handleSubmit} noValidate>
-          <h2>
+          <label htmlFor="email" className="auth-campo-label">
             CORREO<span className="required-marker">*</span>
-          </h2>
+          </label>
           <input
             type="email"
             id="email"
@@ -146,9 +146,9 @@ export default function Login() {
             required
           />
 
-          <h2>
+          <label htmlFor="password" className="auth-campo-label">
             CONTRASEÑA<span className="required-marker">*</span>
-          </h2>
+          </label>
           <div className="campo-password">
             <input
               type={mostrarPassword ? 'text' : 'password'}
