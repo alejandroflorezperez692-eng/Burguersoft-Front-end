@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual de usuario — Cajero | Burguersoft</title>
+  <link rel="stylesheet" href="manuales.css" />
+</head>
+<body>
+  <section class="portada">
+    <div class="portada-marca">
+      <img src="../../public/estilos/img/icono1-oscuro.png" alt="Logotipo de El Oriente" />
+      <div>
+        <span>Comidas rápidas</span>
+        <strong>El Oriente · Burguersoft</strong>
+      </div>
+    </div>
+
+    <div class="portada-centro">
+      <span class="portada-etiqueta">Manual de usuario</span>
+      <h1>Guía para <em>cajeros</em></h1>
+      <p class="portada-resumen">
+        Recibe pedidos, verifica comprobantes de pago, cobra en caja, registra
+        ventas y realiza el cierre de inventario del turno con Burguersoft.
+      </p>
+    </div>
+
+    <div class="portada-datos">
+      <div><strong>Dirigido a</strong>Rol Cajero</div>
+      <div><strong>Versión</strong>1.0 · Noviembre de 2026</div>
+      <div><strong>Módulos</strong>Pedidos, Ventas, Inventario</div>
+    </div>
+  </section>
+
+  <main class="contenido">
+    <h2>Contenido</h2>
+    <ul class="indice">
+      <li>1. Tu rol en el restaurante</li>
+      <li>2. Ingreso al sistema</li>
+      <li>3. Pedidos en vivo</li>
+      <li>4. Recibir y cobrar pedidos</li>
+      <li>5. Comprobantes y métodos de pago</li>
+      <li>6. Registrar una venta</li>
+      <li>7. Consultar ventas</li>
+      <li>8. Cierre de inventario</li>
+      <li>9. Consultar inventario</li>
+      <li>10. Recuperar tu contraseña</li>
+      <li>11. Ayuda y manuales</li>
+      <li>12. Preguntas frecuentes</li>
+    </ul>
+
+    <div class="aviso">
+      <strong>Campos obligatorios.</strong> En los formularios, el asterisco rojo
+      <span class="req">*</span> marca los campos que debes completar. Los campos
+      sin asterisco son opcionales.
+    </div>
+
+    <h2>1. Tu rol en el restaurante</h2>
+    <p>
+      Como cajero eres el punto de conexión entre la cocina, los meseros y el
+      cliente. Tus tareas principales son:
+    </p>
+    <ul>
+      <li>Recibir los pedidos registrados.</li>
+      <li>Entregar los pedidos de mostrador.</li>
+      <li>Verificar comprobantes de pago electrónicos.</li>
+      <li>Registrar el pago y cerrar la venta.</li>
+      <li>Realizar el cierre de inventario del turno.</li>
+    </ul>
+
+    <h2>2. Ingreso al sistema</h2>
+    <ol class="pasos">
+      <li>Ingresa con el correo y la contraseña asignados por el administrador.</li>
+      <li>Completa la verificación de seguridad.</li>
+      <li>Al entrar verás el inicio con las alertas y los accesos rápidos a Pedidos, Ventas, Cierre de inventario y Ayuda.</li>
+    </ol>
+
+    <h2>3. Pedidos en vivo</h2>
+    <p>
+      El módulo <strong>Pedidos</strong> muestra columnas por estado. La vista
+      del cajero incluye Registrado, Preparado, Pendiente de pago y Ya pagados.
+    </p>
+    <table class="tabla">
+      <thead><tr><th>Estado</th><th>Acción del cajero</th></tr></thead>
+      <tbody>
+        <tr><td>Registrado</td><td>Selecciona <strong>Recibir</strong> para confirmar que el pedido ingresó.</td></tr>
+        <tr><td>Preparado</td><td>Selecciona <strong>Entregar</strong> cuando el pedido salga de cocina.</td></tr>
+        <tr><td>Servido</td><td>Selecciona <strong>Registrar pago</strong>.</td></tr>
+        <tr><td>Pendiente de pago</td><td>Verifica el comprobante y registra el pago.</td></tr>
+        <tr><td>Pagado</td><td>Pedido cerrado; ya suma a los ingresos.</td></tr>
+        <tr><td>Cancelado / Rechazada / Reembolsada</td><td>Consulta el motivo registrado antes de actuar.</td></tr>
+      </tbody>
+    </table>
+    <div class="tip">
+      Los pedidos nuevos aparecen automáticamente. También puedes actualizar la
+      lista manualmente si estás revisando un pedido específico.
+    </div>
+
+    <h2>4. Recibir y cobrar pedidos</h2>
+    <ol class="pasos">
+      <li>Localiza el pedido en la columna correspondiente.</li>
+      <li>Abre el detalle para revisar productos, cantidades, total y datos del cliente.</li>
+      <li>Avanza el estado con el botón disponible.</li>
+      <li>Antes de cobrar, confirma el método de pago y el valor recibido.</li>
+      <li>Selecciona <strong>Registrar pago</strong> y verifica que el pedido pase a <strong>Pagado</strong>.</li>
+    </ol>
+    <div class="aviso">
+      <strong>Nunca cierres un pedido sin confirmar el pago.</strong> Un pedido
+      pagado afecta los ingresos del panel de inicio y los reportes del administrador.
+    </div>
+
+    <h2>5. Comprobantes y métodos de pago</h2>
+    <table class="tabla">
+      <thead><tr><th>Método</th><th>Qué debes verificar</th></tr></thead>
+      <tbody>
+        <tr><td>Efectivo</td><td>Recibe el dinero, confirma el cambio y registra el pago.</td></tr>
+        <tr><td>Nequi</td><td>Comprobante válido, valor y fecha coherentes.</td></tr>
+        <tr><td>Daviplata</td><td>Comprobante válido, valor y fecha coherentes.</td></tr>
+        <tr><td>Bancolombia</td><td>Comprobante válido, valor y fecha coherentes.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Para pagos electrónicos, el sistema verifica la imagen del comprobante con
+      IA. Si el comprobante es rechazado, revisa el motivo, pide al cliente uno
+      nuevo y vuelve a intentarlo. Si hay dudas, consulta con el administrador.
+    </p>
+
+    <h2>6. Registrar una venta</h2>
+    <ol class="pasos">
+      <li>Entra a <strong>Ventas</strong> y selecciona la opción de registrar venta.</li>
+      <li>Elige el producto <span class="req">*</span> y la cantidad <span class="req">*</span>.</li>
+      <li>Agrega más líneas si el pedido tiene varios productos.</li>
+      <li>Confirma el método de pago y guarda la venta.</li>
+    </ol>
+    <p>
+      La venta queda registrada con fecha, usuario que la creó, productos y
+      total. Si necesitas corregir algo, consulta con el administrador antes de
+      duplicar el registro.
+    </p>
+
+    <h2>7. Consultar ventas</h2>
+    <ul>
+      <li>Filtra por fecha para revisar el movimiento del día.</li>
+      <li>Haz clic en una venta para ver su detalle completo.</li>
+      <li>Usa la barra de acciones para copiar, imprimir o exportar la tabla.</li>
+      <li>Los pedidos con estado distinto de <strong>Pagado</strong> no cuentan como ingreso.</li>
+    </ul>
+
+    <h2>8. Cierre de inventario</h2>
+    <ol class="pasos">
+      <li>Entra a <strong>Cierre de inventario</strong>.</li>
+      <li>Revisa la lista de insumos y registra las cantidades reales.</li>
+      <li>Confirma el cierre del turno.</li>
+      <li>Reporta al administrador cualquier diferencia importante.</li>
+    </ol>
+
+    <h2>9. Consultar inventario</h2>
+    <ul>
+      <li>En <strong>Inventario</strong> consulta existencias y alertas de existencias bajas.</li>
+      <li>En <strong>Materia prima</strong> puedes revisar los insumos registrados.</li>
+      <li>Si un producto está por agotarse, avisa al administrador para programar una compra.</li>
+    </ul>
+
+    <h2>10. Recuperar tu contraseña</h2>
+    <ul>
+      <li><strong>En línea:</strong> en el inicio de sesión selecciona recuperar contraseña, escribe tu correo y usa el código de 6 dígitos.</li>
+      <li><strong>Sin conexión:</strong> solicita apoyo al administrador para un código temporal o restablecimiento.</li>
+      <li><strong>Soporte:</strong> WhatsApp 311 538 7534 o burguersoft@gmail.com.</li>
+    </ul>
+
+    <h2>11. Ayuda y manuales</h2>
+    <p>
+      En <strong>Ayuda</strong> encuentras preguntas frecuentes, guías y la
+      sección de manuales descargables. Como cajero puedes descargar este manual
+      en PDF desde el panel de ayuda.
+    </p>
+
+    <h2>12. Preguntas frecuentes</h2>
+    <div class="faq"><strong>El pedido no aparece en mi vista.</strong><p>Actualiza la lista y revisa la columna de estado. Si sigue sin aparecer, consulta con el administrador.</p></div>
+    <div class="faq"><strong>El comprobante fue rechazado.</strong><p>Verifica que la imagen sea legible, corresponda al pago y muestre el valor correcto. Solicita uno nuevo si es necesario.</p></div>
+    <div class="faq"><strong>Registré mal una venta.</strong><p>No la dupliques. Informa al administrador para revisar el caso y dejarlo documentado.</p></div>
+    <div class="faq"><strong>¿Puedo ver reportes?</strong><p>Los reportes son exclusivos del administrador. Tú puedes consultar ventas y el detalle de cada operación.</p></div>
+    <div class="faq"><strong>¿Qué hago si el sistema se cierra?</strong><p>Vuelve a iniciar sesión. Si el problema persiste, repórtalo con una captura y la hora aproximada.</p></div>
+
+    <p class="pie">
+      Burguersoft · Manual de usuario para cajeros · Versión 1.0 · Noviembre de 2026<br />
+      Soporte: burguersoft@gmail.com · WhatsApp 311 538 7534
+    </p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,215 @@
+.manuales-descarga {
+  margin: 28px 0 8px;
+  padding: 22px;
+  border: 1px solid var(--border, #eadfd4);
+  border-radius: 18px;
+  background: var(--surface, #fff);
+  box-shadow: 0 10px 28px rgba(44, 24, 16, 0.06);
+}
+
+.manuales-descarga-cabecera {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 18px;
+}
+
+.manuales-descarga-icono {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: rgba(232, 130, 26, 0.13);
+  color: var(--brand, #e8821a);
+}
+
+.manuales-descarga-cabecera h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.3px;
+  color: var(--text-900, #231a13);
+}
+
+.manuales-descarga-cabecera p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-500, #6b5f56);
+}
+
+.manuales-descarga-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.manual-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--border, #eadfd4);
+  border-radius: 14px;
+  background: var(--surface, #fff);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.manual-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand, #e8821a);
+  box-shadow: 0 10px 22px rgba(232, 130, 26, 0.16);
+}
+
+.manual-card-superior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.manual-card-icono {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(232, 130, 26, 0.12);
+  color: var(--brand, #e8821a);
+}
+
+.manual-card-icono-oscuro {
+  background: rgba(35, 26, 19, 0.12);
+  color: #3f3128;
+}
+
+.manual-card-rol {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(232, 130, 26, 0.13);
+  color: #a4510a;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.manual-card-rol-admin {
+  background: rgba(35, 26, 19, 0.1);
+  color: #3f3128;
+}
+
+.manual-card h3 {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--text-900, #231a13);
+}
+
+.manual-card p {
+  flex: 1;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-500, #6b5f56);
+}
+
+.manual-card-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 4px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: var(--brand, #e8821a);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.manual-card-boton:hover {
+  background: var(--brand-deep, #cf6e12);
+  transform: translateY(-1px);
+}
+
+.manual-card-boton-oscuro {
+  background: #2f231c;
+}
+
+.manual-card-boton-oscuro:hover {
+  background: #1c1410;
+}
+
+.manuales-descarga-nota {
+  margin: 16px 0 0;
+  font-size: 11.5px;
+  color: var(--text-400, #8a7d72);
+}
+
+.manuales-descarga-nota a {
+  color: var(--brand-deep, #cf6e12);
+  font-weight: 700;
+}
+
+body.dark-mode .manuales-descarga {
+  background: var(--surface, #241b16);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+body.dark-mode .manual-card {
+  background: var(--surface, #241b16);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+body.dark-mode .manuales-descarga-cabecera h2,
+body.dark-mode .manual-card h3 {
+  color: #f7f0ea;
+}
+
+body.dark-mode .manuales-descarga-cabecera p,
+body.dark-mode .manual-card p {
+  color: #c9bcb1;
+}
+
+body.dark-mode .manual-card-rol {
+  background: rgba(232, 130, 26, 0.22);
+  color: #ffd9b0;
+}
+
+body.dark-mode .manual-card-rol-admin {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f3e9e1;
+}
+
+body.dark-mode .manual-card-icono-oscuro {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f3e9e1;
+}
+
+body.dark-mode .manual-card-boton-oscuro {
+  background: #f2e7dd;
+  color: #241b16;
+}
+
+body.dark-mode .manual-card-boton-oscuro:hover {
+  background: #ffffff;
+}
+
+body.dark-mode .manuales-descarga-nota {
+  color: #b9aca1;
+}
+
+@media (max-width: 640px) {
+  .manuales-descarga {
+    padding: 16px;
+  }
+
+  .manuales-descarga-grid {
+    grid-template-columns: 1fr;
+  }
+}

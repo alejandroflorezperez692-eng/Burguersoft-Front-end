@@ -43,7 +43,6 @@ const ReportesAdmin = lazy(() => import('./pages/admin/ReportesAdmin'));
 const BackupsAdmin = lazy(() => import('./pages/admin/BackupsAdmin'));
 const ConfiguracionAdmin = lazy(() => import('./pages/admin/ConfiguracionAdmin'));
 const AyudaAdmin = lazy(() => import('./pages/admin/AyudaAdmin'));
-const ManualProgramador = lazy(() => import('./pages/admin/ManualProgramador'));
 const Checkout = lazy(() => import('./pages/Checkout'));
 const CierreInventarioAdmin = lazy(() => import('./pages/admin/CierreInventarioAdmin'));
 const TerminosPrivacidad = lazy(() => import('./pages/TerminosPrivacidad'));
@@ -128,7 +127,7 @@ export default function App() {
                 <Route path="/backups" element={<Navigate to="/copias-de-seguridad" replace />} />
                 <Route path="/usuarios" element={<UsuariosAdmin />} />
                 <Route path="/reportes" element={<ReportesAdmin />} />
-                <Route path="/manual-programador" element={<ManualProgramador />} />
+                <Route path="/manual-programador" element={<Navigate to="/ayuda-admin" replace />} />
               </Route>
             </Route>
           </Route>

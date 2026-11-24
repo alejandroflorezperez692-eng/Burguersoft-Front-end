@@ -4,6 +4,8 @@ import { LifeBuoy } from 'lucide-react';
 import ModalLegal, { type DocumentoLegal } from '../../components/ModalLegal';
 import PublicHeader from '../../components/PublicHeader';
 import Footer from '../../components/Footer';
+import ManualesDescarga from '../../components/ManualesDescarga';
+import '../../styles/public.css';
 import '../../styles/ayuda.css';
 
 export default function Ayuda() {
@@ -31,6 +33,12 @@ export default function Ayuda() {
             </p>
           </div>
         </section>
+
+        <ManualesDescarga
+          visibles={['cliente']}
+          titulo="Manual del cliente"
+          descripcion="Descarga la guía completa de la tienda virtual en formato PDF."
+        />
 
         <div className="ayuda-temas">
           <section className="ayuda-seccion" id="crear-cuenta">
@@ -60,7 +68,7 @@ export default function Ayuda() {
                   <li>Selecciona <strong>Registrarse</strong> y verifica tu correo con el código de 6 dígitos para completar el proceso.</li>
                 </ol>
                 <p className="ayuda-nota">
-                  Si no ves el código, revisa la bandeja de spam y confirma que
+                  Si no ves el código, revisa la bandeja de correo no deseado y confirma que
                   escribiste correctamente tu correo.
                 </p>
                 <Link className="ayuda-enlace" to="/registro">Ir a crear una cuenta <span aria-hidden="true"></span></Link>
@@ -119,7 +127,7 @@ export default function Ayuda() {
                 <ol className="ayuda-pasos">
                   <li>En la página de inicio de sesión, selecciona <strong>¿Recuperar tu contraseña?</strong>.</li>
                   <li>Escribe el correo asociado a tu cuenta y solicita el código de recuperación.</li>
-                  <li>Ingresa los 6 dígitos recibidos en tu correo. Revisa también la carpeta de spam.</li>
+                  <li>Ingresa los 6 dígitos recibidos en tu correo. Revisa también la carpeta de correo no deseado.</li>
                   <li>Escribe y confirma una contraseña nueva. Debe tener mínimo 8 caracteres, una mayúscula, un número y un símbolo.</li>
                   <li>Cuando se confirme el cambio, vuelve al inicio de sesión con tu nueva contraseña.</li>
                 </ol>

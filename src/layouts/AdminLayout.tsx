@@ -45,7 +45,6 @@ const todosLosItems = [
   { to: '/reportes', label: 'Reportes', icono: insignia, roles: ACCESO.soloAdmin },
   { to: '/copias-de-seguridad', label: 'Copias de seguridad', icono: engranaje, roles: ACCESO.soloAdmin },
   { to: '/usuarios', label: 'Usuarios', icono: equipo, roles: ACCESO.soloAdmin },
-  { to: '/manual-programador', label: 'Manual del programador', icono: insignia, roles: ACCESO.soloAdmin },
   { to: '/ayuda-admin', label: 'Ayuda', icono: accesibilidad, roles: ACCESO.personal },
 ];
 

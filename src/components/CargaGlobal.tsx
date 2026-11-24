@@ -23,7 +23,6 @@ const ETIQUETAS: Record<string, string> = {
   '/copias-de-seguridad': 'Copias de seguridad',
   '/usuarios': 'Usuarios',
   '/ayuda-admin': 'Ayuda',
-  '/manual-programador': 'Manual del programador',
   '/configuracion': 'Mi perfil',
   '/nosotros': 'Nosotros',
   '/menu-publico': 'Menú',
