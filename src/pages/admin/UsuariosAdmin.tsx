@@ -320,7 +320,7 @@ const load = async (silencioso = false) => {
     <div className="page-inner usuarios-page">
       <div className="page-header">
         <div>
-          <h1>Gestión de Usuarios</h1>
+          <h1>Gestión de usuarios</h1>
           <p className="subtitulo">Administra los usuarios del sistema</p>
         </div>
       </div>

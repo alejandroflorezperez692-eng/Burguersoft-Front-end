@@ -46,10 +46,10 @@
   max-width: 46vw;
 }
 
-/* Panel interno: debajo de la barra superior fija */
+/* Panel interno: debajo de la barra superior fija.
+   Se deja en el flujo normal para que nunca tape el título de la página. */
 .breadcrumb-admin {
-  position: sticky;
-  top: var(--header-h, 64px);
+  position: static;
   z-index: 80;
   padding: 8px 28px;
   background: rgba(255, 251, 246, 0.96);
@@ -57,10 +57,10 @@
   backdrop-filter: blur(6px);
 }
 
-/* Páginas públicas: debajo del header sticky */
+/* Páginas públicas: en el flujo normal, debajo del header.
+   Así nunca se esconde detrás de la barra superior al hacer scroll. */
 .breadcrumb-publica {
-  position: sticky;
-  top: 74px;
+  position: static;
   z-index: 990;
   padding: 7px max(20px, 4vw);
   background: rgba(255, 251, 246, 0.97);
@@ -91,7 +91,6 @@ body.dark-mode .breadcrumb-actual {
     padding: 7px 14px;
   }
   .breadcrumb-publica {
-    top: 64px;
     padding: 6px 14px;
   }
 }

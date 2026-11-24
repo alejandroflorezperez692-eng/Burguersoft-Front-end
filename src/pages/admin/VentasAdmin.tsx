@@ -1176,7 +1176,7 @@ ${c.anuladas ? `<p class="nota">Canceladas / rechazadas: ${c.anuladas}</p>` : ''
     <div className="page-inner ventas-page">
       <div className="page-header">
         <div>
-          <h1>{esAdmin ? 'Gestión de Ventas' : 'Caja'}</h1>
+          <h1>{esAdmin ? 'Gestión de ventas' : 'Caja'}</h1>
           <p className="subtitulo">{new Date().toLocaleDateString('es-CO', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
         </div>
         <button type="button" className="btn-save" onClick={() => abrirCierre()}>

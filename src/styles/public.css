@@ -778,7 +778,7 @@
   font-size: 36px;
   font-weight: 900;
   color: var(--color-acento);
-  letter-spacing: 1.5px;
+  letter-spacing: normal;
   margin-bottom: 20px;
 }
 

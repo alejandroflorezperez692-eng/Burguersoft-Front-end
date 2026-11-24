@@ -28,6 +28,7 @@ interface Accion {
 
 interface VistaConfig {
   titulo: string;
+  tituloPagina?: string;
   subtitulo: string;
   estados: string[];
   columnas?: string[];
@@ -68,6 +69,7 @@ const VISTA_CONFIG: Record<Vista, VistaConfig> = {
   },
   todos: {
     titulo: 'Todos',
+    tituloPagina: 'Pedidos en vivo',
     subtitulo: 'Vista completa del flujo de pedidos.',
     estados: [
       'Registrado', 'Recepcionado', 'En preparación', 'Preparado', 'Servido',
@@ -749,7 +751,7 @@ export default function PedidosTurno() {
     <div className="tv-wrap">
       <div className="tv-head">
         <div>
-          <h1 className="tv-titulo">{config.titulo}</h1>
+          <h1 className="tv-titulo">{config.tituloPagina ?? config.titulo}</h1>
           <p className="tv-subtitulo">{config.subtitulo}</p>
         </div>
         <div className="tv-lado">

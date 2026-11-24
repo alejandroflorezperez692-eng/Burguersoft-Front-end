@@ -763,7 +763,7 @@ export default function MenuAdmin() {
     <div className="page-inner mn-page mn-menu-admin">
       <div className="page-header">
         <div>
-          <h1>Gestión del Menú</h1>
+          <h1>Gestión del menú</h1>
           <p className="subtitulo">Productos disponibles en el menú</p>
         </div>
         {esAdmin && (

@@ -840,7 +840,7 @@ const cargar = useCallback(async () => {
     <div className="page-inner mn-page">
       <div className="page-header">
         <div>
-          <h1>Combos y Promociones</h1>
+          <h1>Combos y promociones</h1>
           <p className="subtitulo">{activas} {activas === 1 ? 'promoción activa' : 'promociones activas'}</p>
         </div>
         {esAdmin && (

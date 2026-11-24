@@ -187,7 +187,7 @@ export default function ConfiguracionAdmin() {
       )}
       <div className="page-header">
         <div>
-          <h1>Configuración de Cuenta</h1>
+          <h1>Configuración de cuenta</h1>
           <p className="subtitulo">Gestiona tu perfil y contraseña</p>
         </div>
       </div>

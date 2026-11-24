@@ -981,7 +981,7 @@ const load = () => {
     <div className="page-inner compras-page">
       <div className="page-header">
         <div>
-          <h1>Gestión de Compras</h1>
+          <h1>Gestión de compras</h1>
           <p className="subtitulo">
             {hayFiltros ? `${filtered.length} de ${items.length} compras` : `${items.length} compras registradas`}
           </p>

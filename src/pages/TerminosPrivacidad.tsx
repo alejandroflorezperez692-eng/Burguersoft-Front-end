@@ -6,7 +6,7 @@ export default function TerminosPrivacidad() {
     <div className="public-body">
       <PublicHeader />
       <main style={{ maxWidth: 900, margin: '40px auto', padding: '0 24px 60px' }}>
-        <h1 style={{ color: 'var(--brand, #E8821A)', marginBottom: 8 }}>Términos y Condiciones</h1>
+        <h1 style={{ color: 'var(--brand, #E8821A)', marginBottom: 8 }}>Términos y condiciones</h1>
         <p style={{ marginBottom: 24, color: 'var(--text-700)' }}>
           Bienvenido a El Oriente. Al usar nuestro sitio y servicios, aceptas los siguientes términos y condiciones.
         </p>
@@ -28,7 +28,7 @@ export default function TerminosPrivacidad() {
         </section>
 
         <section id="privacidad">
-          <h1 style={{ color: 'var(--brand, #E8821A)', marginBottom: 8 }}>Política de Privacidad</h1>
+          <h1 style={{ color: 'var(--brand, #E8821A)', marginBottom: 8 }}>Política de privacidad</h1>
           <p style={{ marginBottom: 24, color: 'var(--text-700)' }}>
             En El Oriente protegemos tus datos personales conforme a la normatividad vigente.
           </p>

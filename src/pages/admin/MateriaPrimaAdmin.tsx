@@ -304,7 +304,7 @@ export default function MateriaPrimaAdmin() {
     <div className="page-inner materia-page">
       <div className="page-header">
         <div>
-          <h1>Materia Prima</h1>
+          <h1>Materia prima</h1>
           <p className="subtitulo">Existencias actuales de tus insumos</p>
         </div>
       </div>
