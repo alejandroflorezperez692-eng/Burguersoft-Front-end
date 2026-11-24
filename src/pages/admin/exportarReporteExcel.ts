@@ -494,7 +494,7 @@ export async function exportarReporteExcel(op: OpcionesReporte) {
 
   
   if (hayP) {
-    seccion('Productos más vendidos (top 10)');
+    seccion('Productos más vendidos (10 primeros)');
     tabla(
       ['Producto', 'Unidades', 'Total vendido'],
       productos.slice(0, 10),
@@ -563,8 +563,8 @@ export async function exportarReporteExcel(op: OpcionesReporte) {
         [undefined, FMT_MONEDA, FMT_PCT]
       );
     };
-    topDetalle('Insumos con más gasto (top 10)', 'Insumo', paresInsumo, 'C');
-    topDetalle('Marcas / proveedores con más gasto (top 10)', 'Marca', paresMarca, 'D');
+    topDetalle('Insumos con más gasto (10 primeros)', 'Insumo', paresInsumo, 'C');
+    topDetalle('Marcas o proveedores con más gasto (10 primeros)', 'Marca', paresMarca, 'D');
   }
 
   

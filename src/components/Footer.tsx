@@ -16,7 +16,7 @@ export default function Footer() {
                 marginTop: -30,
               }}
             >
-              <img src="/estilos/img/icono1-oscuro.png" alt="Logo de El Oriente" className="footer-logo" />
+              <img src="/estilos/img/icono1-oscuro.png" alt="Logotipo de El Oriente" className="footer-logo" />
               <hr />
               <h3 style={{ margin: 6 }}>El Oriente</h3>
             </div>

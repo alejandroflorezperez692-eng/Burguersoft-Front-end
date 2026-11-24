@@ -146,7 +146,7 @@ const load = async (silencioso = false) => {
   const save = async () => {
     setIntentado(true);
     if (errores.nombre) { showToast('El nombre es obligatorio', true); return; }
-    if (errores.img) { showToast('El logo (URL) es obligatorio', true); return; }
+    if (errores.img) { showToast('El logotipo (URL) es obligatorio', true); return; }
     if (errores.telefono) { showToast('Escribe un teléfono válido (entre 7 y 10 dígitos, celular o línea fija)', true); return; }
     if (errores.correo) { showToast('Escribe un correo válido', true); return; }
     if (errores.nit) { showToast('El NIT debe tener 8 o 9 dígitos (sin contar el dígito de verificación)', true); return; }
@@ -207,7 +207,7 @@ const load = async (silencioso = false) => {
     <div className="page-inner proveedores-page">
       <div className="page-header">
         <div>
-          <h1>Gestión de Proveedores</h1>
+          <h1>Gestión de proveedores</h1>
           <p className="subtitulo">Administra los proveedores de insumos</p>
         </div>
         {esAdmin && (
@@ -436,11 +436,11 @@ const load = async (silencioso = false) => {
                     onError={(e) => { (e.target as HTMLImageElement).src = proveedorFallback; }}
                   />
                 ) : (
-                  <span style={{ color: 'var(--text-400)', fontSize: 11 }}>Sin logo</span>
+                  <span style={{ color: 'var(--text-400)', fontSize: 11 }}>Sin logotipo</span>
                 )}
               </div>
               <div className="form-group" style={{ marginBottom: 0, flex: 1 }}>
-                <label htmlFor="prov-img">Logo (URL) <span className="mn-req">*</span></label>
+                <label htmlFor="prov-img">Logotipo (URL) <span className="mn-req">*</span></label>
                 <input id="prov-img" style={bordeError(errores.img)} type="url" value={form.img} required maxLength={500} onChange={(e) => setForm({ ...form, img: e.target.value })} placeholder="https://..." />
               </div>
             </div>

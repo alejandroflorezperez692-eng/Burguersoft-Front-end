@@ -57,7 +57,7 @@ function descargarPdfCierre(c: CierreGuardado, aviso: (m: string) => void) {
       td{padding:8px 10px;border-bottom:1px solid #ddd}
     </style></head><body>
     <header>
-      <img src="${logoUrl}" alt="Logo Burguersoft">
+      <img src="${logoUrl}" alt="Logotipo Burguersoft">
       <div>
         <div class="marca">Burguersoft</div>
         <div class="empresa">El Oriente &middot; Comidas rápidas</div>

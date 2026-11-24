@@ -325,7 +325,7 @@ export default function CierreInventarioAdmin() {
         observacion: observacion.trim() || null,
         conteos: contados.map((f) => ({ materia_prima_id: f.id, conteo_real: n(conteos[f.id]) })),
       });
-      showToast('Cierre guardado: el stock arranca desde el conteo real');
+      showToast('Cierre guardado: las existencias arrancan desde el conteo real');
       limpiarFiltrosConteo();
       load();
     } catch (e) {

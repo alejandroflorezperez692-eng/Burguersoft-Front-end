@@ -136,7 +136,7 @@ export function imprimirTabla(datos: DatosTabla): void {
 </head>
 <body>
   <header>
-    <img src="${logoUrl}" alt="Logo">
+    <img src="${logoUrl}" alt="Logotipo">
     <div>
       <div class="negocio">${NEGOCIO.nombre} · ${NEGOCIO.eslogan}</div>
       <div class="eslogan">Reporte generado desde el sistema</div>

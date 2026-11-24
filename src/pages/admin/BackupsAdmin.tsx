@@ -325,7 +325,7 @@ export default function BackupsAdmin() {
       load();
     } catch (e) {
       showToast(await mensajeDeError(e), true);
-      console.error('Error generando backup:', e);
+      console.error('Error generando la copia de seguridad:', e);
     } finally {
       setGenerando(false);
     }
@@ -364,7 +364,7 @@ export default function BackupsAdmin() {
       load();
     } catch (e) {
       showToast(await mensajeDeError(e), true);
-      console.error('Error restaurando backup:', e);
+      console.error('Error restaurando la copia de seguridad:', e);
     } finally {
       setRestaurando(false);
     }
@@ -446,7 +446,7 @@ export default function BackupsAdmin() {
       load();
     } catch (e) {
       showToast(await mensajeDeError(e), true);
-      console.error('Error subiendo backup a Drive:', e);
+      console.error('Error subiendo la copia de seguridad a Drive:', e);
       cargarEstadoDrive();
     } finally {
       setSubiendoDrive(null);

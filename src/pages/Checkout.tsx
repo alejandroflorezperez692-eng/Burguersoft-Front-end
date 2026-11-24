@@ -708,7 +708,7 @@ export default function Checkout() {
     lineas.push(`Método de pago: ${ETIQUETA_PAGO[metodoPago] ?? metodoPago}`);
     if (esPagoElectronico(metodoPago)) {
       lineas.push(`Llave Bre-B: ${CUENTA_QR[metodoPago]?.llave ?? ''}`);
-      lineas.push('*Adjunto el comprobante de pago por este chat.*');
+      lineas.push('*Adjunto el comprobante de pago por este medio.*');
     } else {
       lineas.push('Pago contra entrega.');
     }
