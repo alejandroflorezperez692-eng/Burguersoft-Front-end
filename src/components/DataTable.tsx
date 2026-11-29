@@ -48,7 +48,7 @@ interface Props<T> {
   tituloExportar?: string;
   /** Nombre del archivo exportado (sin extensión). */
   archivoExportar?: string;
-  /** Muestra los botones Copiar / Excel / PDF / Imprimir (por defecto true). */
+  /** Muestra los botones Copiar / Excel / PDF / Imprimir (por defecto false; solo Reportes los activa). */
   exportable?: boolean;
   /** Muestra la caja de búsqueda global (por defecto true). */
   busqueda?: boolean;
@@ -128,7 +128,7 @@ export default function DataTable<T>({
   obtenerId,
   tituloExportar = 'Reporte',
   archivoExportar,
-  exportable = true,
+  exportable = false,
   busqueda = true,
   placeholderBusqueda = 'Buscar...',
   filtros,

@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import apiClient from '../../api/client';
 import AdminDatePicker from '../../components/AdminDatePicker';
 import AdminLoading from '../../components/AdminLoading';
+import BotonPdfGrafica from '../../components/BotonPdfGrafica';
 import VentasGraficas from '../../components/VentasGraficas';
 import type { EstadisticasVentas } from '../../types/Ventas';
 import { exportarReporteExcel } from './exportarReporteExcel';
@@ -143,10 +144,13 @@ function ListaBarras({ filas, vacio = 'Sin datos en este rango' }: { filas: Fila
 
 function Panel({ titulo, children, scroll }: { titulo: string; children: ReactNode; scroll?: boolean }) {
   return (
-    <div style={{ background: 'var(--surface)', borderRadius: 'var(--r-lg)', padding: 22, border: '1px solid var(--border)', boxShadow: 'var(--shadow-sm)' }}>
-      <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: 15, fontWeight: 700, margin: '0 0 14px', color: 'var(--text-900)' }}>
-        {titulo}
-      </h3>
+    <div data-pdf-card style={{ background: 'var(--surface)', borderRadius: 'var(--r-lg)', padding: 22, border: '1px solid var(--border)', boxShadow: 'var(--shadow-sm)' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, margin: '0 0 14px' }}>
+        <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: 15, fontWeight: 700, margin: 0, color: 'var(--text-900)' }}>
+          {titulo}
+        </h3>
+        <BotonPdfGrafica titulo={titulo} />
+      </div>
       <div style={scroll ? { maxHeight: 360, overflowY: 'auto', paddingRight: 6 } : undefined}>{children}</div>
     </div>
   );
@@ -359,7 +363,14 @@ function ResumenCompras({ total, totalPrevio, barras, topMarca, topInsumo }: Res
 }
 
 /* ---------- Página ---------- */
-export default function ReportesAdmin() {
+interface ReportesAdminProps {
+  /** Si se indica, la página muestra solo esa sección y oculta el selector "Mostrar". */
+  vista?: Exclude<Vista, 'todo'>;
+  /** Avisa el rango de fechas elegido (para sincronizar tablas de detalle). */
+  onRango?: (desde: string, hasta: string) => void;
+}
+
+export default function ReportesAdmin({ vista: vistaProp, onRango }: ReportesAdminProps = {}) {
   const hoy = aFechaISO(new Date());
 
   const [items, setItems] = useState<Venta[]>([]);
@@ -369,7 +380,10 @@ export default function ReportesAdmin() {
   const [errorCompras, setErrorCompras] = useState(false);
   const [desde, setDesde] = useState(() => sumarDias(aFechaISO(new Date()), -6));
   const [hasta, setHasta] = useState(() => aFechaISO(new Date()));
-  const [vista, setVista] = useState<Vista>('todo');
+  const [vistaEstado, setVista] = useState<Vista>('todo');
+  const vista: Vista = vistaProp ?? vistaEstado;
+
+  useEffect(() => { onRango?.(desde, hasta); }, [desde, hasta, onRango]);
 
   const ver = (v: Exclude<Vista, 'todo'>) => vista === 'todo' || vista === v;
 
@@ -723,7 +737,7 @@ export default function ReportesAdmin() {
     <div className="page-inner reportes-page">
       <div className="page-header">
         <div>
-          <h1>Reportes</h1>
+          <h1>{vistaProp ? `Reporte de ${VISTAS.find((v) => v.id === vistaProp)?.label.toLowerCase()}` : 'Reportes'}</h1>
           <p className="subtitulo">Consulta por rango de fechas · máximo {MAX_DIAS} días por reporte</p>
         </div>
         <button
@@ -735,6 +749,7 @@ export default function ReportesAdmin() {
         >
           EXCEL
         </button>
+        {vistaProp && hayDatos && (<BotonPdfGrafica titulo={`Reporte de ${VISTAS.find((v) => v.id === vistaProp)?.label.toLowerCase()} (${desde} a ${hasta})`} selector="#reporte-contenido" />)}
       </div>
 
       {/* ---------- Filtros ---------- */}
@@ -758,6 +773,7 @@ export default function ReportesAdmin() {
             </div>
           </div>
 
+          {!vistaProp && (
           <div>
             <div style={etiquetaGrupo}>Mostrar</div>
             <div
@@ -796,6 +812,7 @@ export default function ReportesAdmin() {
               })}
             </div>
           </div>
+          )}
         </div>
 
         {/* Fila 2: rango personalizado */}
@@ -844,6 +861,7 @@ export default function ReportesAdmin() {
       )}
 
       {reporte && reporteCompras && (
+        <div id="reporte-contenido">
         <>
           {/* ================= VENTAS ================= */}
           {ver('ventas') && (
@@ -1006,6 +1024,7 @@ export default function ReportesAdmin() {
             </>
           )}
         </>
+        </div>
       )}
     </div>
   );
