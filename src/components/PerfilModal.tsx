@@ -14,6 +14,7 @@ import {
   validarPassword,
 } from '../utils/perfil';
 import { mensajeError } from '../utils/errores';
+import { limpiarDocumento } from '../utils/documentos';
 import SelectOscuro from './SelectOscuro';
 import usuarioPerfil from '../assets/img/usuario-perfil.png';
 
@@ -262,7 +263,7 @@ export default function PerfilModal({ isOpen, onClose }: { isOpen: boolean; onCl
                     id="mp-ndoc"
                     type="text"
                     value={ndoc}
-                    onChange={(e) => setNdoc(e.target.value.replace(/[^0-9A-Za-z]/g, ''))}
+                    onChange={(e) => setNdoc(limpiarDocumento(tdoc, e.target.value))}
                     placeholder="Número de documento"
                     maxLength={maxLenDoc}
                     required={!esCliente}
