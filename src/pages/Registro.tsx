@@ -2,6 +2,14 @@
 import { Link, useNavigate } from 'react-router-dom';
 import AuthLayout from '../layouts/AuthLayout';
 import ModalVerificarCorreo from '../components/ModalVerificarCorreo';
+import {
+  TIPOS_DOCUMENTO,
+  ayudaDocumento,
+  limpiarDocumento,
+  maxLenDocumento,
+  reglaDe,
+  validarNumeroDocumento,
+} from '../utils/documentos';
 import ModalLegal, { type DocumentoLegal } from '../components/ModalLegal';
 import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../components/Toast';
@@ -16,22 +24,11 @@ declare global {
   }
 }
 
-const TIPOS_DOCUMENTO = [
-  'Cédula de Ciudadanía',
-  'Tarjeta de Identidad',
-  'Pasaporte',
-  'Cédula de Extranjería',
-];
-
 function formatearNombre(valor: string): string {
   const soloLetras = valor.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s'-]/g, '');
   const minusculas = soloLetras.toLowerCase();
   const capitalizado = minusculas.replace(/(^|\s|'|-)([a-záéíóúñü])/g, (_m, sep: string, letra: string) => sep + letra.toUpperCase());
   return capitalizado.replace(/\s{2,}/g, ' ');
-}
-
-function soloNumeros(valor: string): string {
-  return valor.replace(/\D/g, '');
 }
 
 type Requisito = {
@@ -149,8 +146,9 @@ export default function Registro() {
       showToast('Selecciona el tipo de documento.', true);
       return;
     }
-    if (!/^[0-9]{6,12}$/.test(numeroDocumento)) {
-      showToast('El número de documento debe tener entre 6 y 12 dígitos (solo números).', true);
+    const errorDocumento = validarNumeroDocumento(tipoDocumento, numeroDocumento);
+    if (errorDocumento) {
+      showToast(errorDocumento, true);
       return;
     }
     if (!correo.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.trim())) {
@@ -292,6 +290,7 @@ export default function Registro() {
                         className={`custom-select-option ${tipoDocumento === tipo ? 'selected' : ''}`}
                         onClick={() => {
                           setTipoDocumento(tipo);
+                          setNumeroDocumento((n) => limpiarDocumento(tipo, n));
                           setTipoOpen(false);
                         }}
                       >
@@ -307,20 +306,21 @@ export default function Registro() {
               <input
                 type="text"
                 id="numeroDocumento"
-                placeholder="Digite su número de documento"
+                placeholder={tipoDocumento ? `Digite su número (${ayudaDocumento(tipoDocumento)})` : 'Digite su número de documento'}
                 value={numeroDocumento}
-                onChange={(e) => setNumeroDocumento(soloNumeros(e.target.value).slice(0, 12))}
+                onChange={(e) => setNumeroDocumento(limpiarDocumento(tipoDocumento, e.target.value))}
                 onKeyDown={(e) => {
-                  if (e.key.length === 1 && !/[0-9]/.test(e.key)) e.preventDefault();
+                  if (reglaDe(tipoDocumento)?.soloNumeros && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !/[0-9]/.test(e.key)) {
+                    e.preventDefault();
+                  }
                 }}
                 onPaste={(e) => {
                   e.preventDefault();
                   const texto = e.clipboardData.getData('text');
-                  setNumeroDocumento(soloNumeros(texto).slice(0, 12));
+                  setNumeroDocumento(limpiarDocumento(tipoDocumento, texto));
                 }}
-                inputMode="numeric"
-                pattern="[0-9]*"
-                maxLength={12}
+                inputMode={reglaDe(tipoDocumento)?.soloNumeros === false ? 'text' : 'numeric'}
+                maxLength={maxLenDocumento(tipoDocumento)}
                 autoComplete="off"
                 required
               />

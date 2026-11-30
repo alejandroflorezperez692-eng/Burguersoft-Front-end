@@ -8,6 +8,7 @@ import '../styles/social-login.css';
 import { rutaInicio } from '../utils/roles';
 import { mensajeError } from '../utils/errores';
 import CaptchaLocal, { type CaptchaLocalRef } from '../components/CaptchaLocal';
+import { isAxiosError } from 'axios';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -15,6 +16,8 @@ export default function Login() {
   const [mostrarPassword, setMostrarPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [captcha, setCaptcha] = useState({ id: '', respuesta: '' });
+  const [intentos, setIntentos] = useState(0);
+  const [segundosRestantes, setSegundosRestantes] = useState(0);
   const captchaRef = useRef<CaptchaLocalRef>(null);
 
   const { login, isAuthenticated, user } = useAuth();
@@ -45,6 +48,12 @@ export default function Login() {
     return () => clearTimeout(t);
   }, [tipoToast]);
 
+  useEffect(() => {
+    if (segundosRestantes <= 0) return;
+    const t = setTimeout(() => setSegundosRestantes((s) => s - 1), 1000);
+    return () => clearTimeout(t);
+  }, [segundosRestantes]);
+
   if (isAuthenticated) {
     return <Navigate to={rutaInicio(user?.role)} replace />;
   }
@@ -52,14 +61,16 @@ export default function Login() {
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
+    if (segundosRestantes > 0) return;
+
     const faltaCorreo = !email.trim();
     const faltaPassword = !password.trim();
 
     if (faltaCorreo || faltaPassword) {
       if (faltaCorreo && faltaPassword) {
-        showToast('Ingresa tu correo electrónico y tu contraseña.', true);
+        showToast('Ingresa tu correo o documento y tu contraseña.', true);
       } else if (faltaCorreo) {
-        showToast('El campo correo electrónico es obligatorio.', true);
+        showToast('El campo correo o documento es obligatorio.', true);
       } else {
         showToast('El campo contraseña es obligatorio.', true);
       }
@@ -79,9 +90,22 @@ export default function Login() {
       const rol = stored ? JSON.parse(stored).role : null;
       navigate(rutaInicio(rol), { replace: true, state: { toast: 'login_ok' } });
     } catch (err) {
-      showToast(mensajeError(err, 'No se pudo iniciar sesión'), true);
+      if (isAxiosError(err) && err.response?.status === 429) {
+        const desdeCuerpo = Number(err.response.data?.segundos);
+        const desdeHeader = Number(err.response.headers['retry-after']);
+        const segundos = desdeCuerpo > 0 ? desdeCuerpo : desdeHeader > 0 ? desdeHeader : 60;
+        setIntentos(0);
+        setSegundosRestantes(segundos);
+        showToast(`Demasiados intentos fallidos. Espera ${segundos} segundos para volver a intentarlo.`, true);
+      } else if (isAxiosError(err) && err.response?.status === 401 && err.response.data?.intentos) {
+        const n = Number(err.response.data.intentos);
+        const max = Number(err.response.data.max) || 5;
+        setIntentos(n);
+        showToast(`Credenciales inválidas. Intento ${n} de ${max}.`, true);
+      } else {
+        showToast(mensajeError(err, 'No se pudo iniciar sesión'), true);
+      }
       captchaRef.current?.recargar();
-    } finally {
       setLoading(false);
     }
   };
@@ -130,16 +154,15 @@ export default function Login() {
       <div className="card">
         <form onSubmit={handleSubmit} noValidate>
           <label htmlFor="email" className="auth-campo-label">
-            CORREO<span className="required-marker">*</span>
+            CORREO O DOCUMENTO<span className="required-marker">*</span>
           </label>
           <input
-            type="email"
+            type="text"
             id="email"
             className="input"
-            placeholder="Correo electrónico"
-            aria-label="Correo electrónico"
-            autoComplete="email"
-            inputMode="email"
+            placeholder="Correo o número de documento"
+            aria-label="Correo o número de documento"
+            autoComplete="username"
             maxLength={150}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -173,13 +196,23 @@ export default function Login() {
             </button>
           </div>
 
+          {segundosRestantes > 0 ? (
+            <p role="alert" style={{ color: '#e53935', fontSize: 13, fontWeight: 600, margin: '8px 0' }}>
+              Cuenta bloqueada. Podrás intentarlo de nuevo en {Math.floor(segundosRestantes / 60)}:{String(segundosRestantes % 60).padStart(2, '0')}
+            </p>
+          ) : intentos > 0 ? (
+            <p role="alert" style={{ color: '#e53935', fontSize: 13, fontWeight: 600, margin: '8px 0' }}>
+              Intentos fallidos: {intentos} de 5
+            </p>
+          ) : null}
+
           <CaptchaLocal
             ref={captchaRef}
             onChange={(id, respuesta) => setCaptcha({ id, respuesta })}
           />
 
-          <button type="submit" className="btn-primario" disabled={loading || !captcha.respuesta}>
-            {loading ? 'INGRESANDO…' : 'INICIAR SESIÓN'}
+          <button type="submit" className="btn-primario" disabled={loading || !captcha.respuesta || segundosRestantes > 0}>
+            {segundosRestantes > 0 ? `ESPERA ${segundosRestantes}s` : loading ? 'INGRESANDO…' : 'INICIAR SESIÓN'}
           </button>
 
           <Link to="/recuperar-contrasena" className="link">

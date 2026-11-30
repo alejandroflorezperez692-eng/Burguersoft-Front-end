@@ -1,22 +1,13 @@
-export const tiposDoc = [
-  'Cédula de Ciudadanía',
-  'Tarjeta de Identidad',
-  'Pasaporte',
-  'Cédula de Extranjería',
-] as const;
+import { TIPOS_DOCUMENTO, maxLenDocumento, validarNumeroDocumento as validarNumeroDoc } from './documentos';
+
+export const tiposDoc = TIPOS_DOCUMENTO;
+
+export { maxLenDocumento };
 
 export function formatearTelefono(v: string): string {
   const limpio = v.replace(/[^0-9]/g, '');
   const partes = [limpio.slice(0, 3), limpio.slice(3, 6), limpio.slice(6, 10)];
   return partes.filter(Boolean).join(' ');
-}
-
-export function maxLenDocumento(tdoc: string): number {
-  if (tdoc === 'Cédula de Ciudadanía') return 10;
-  if (tdoc === 'Tarjeta de Identidad') return 11;
-  if (tdoc === 'Cédula de Extranjería') return 10;
-  if (tdoc === 'Pasaporte') return 9;
-  return 12;
 }
 
 export function validarDatos(d: {
@@ -30,12 +21,8 @@ export function validarDatos(d: {
   if (!d.nombre.trim() || !d.apellido.trim()) return 'Nombre y apellido son obligatorios.';
   if (!d.tdoc) return 'Debes seleccionar un tipo de documento.';
   if (validarNumeroDocumento) {
-    if (!d.ndoc.trim()) return 'El número de documento es obligatorio.';
-    const len = d.ndoc.trim().length;
-    if (d.tdoc === 'Cédula de Ciudadanía' && (len < 6 || len > 10)) return 'La cédula debe tener entre 6 y 10 dígitos.';
-    if (d.tdoc === 'Tarjeta de Identidad' && (len < 10 || len > 11)) return 'La tarjeta de identidad debe tener entre 10 y 11 dígitos.';
-    if (d.tdoc === 'Cédula de Extranjería' && (len < 6 || len > 10)) return 'La cédula de extranjería debe tener entre 6 y 10 dígitos.';
-    if (d.tdoc === 'Pasaporte' && (len < 6 || len > 9)) return 'El pasaporte debe tener entre 6 y 9 caracteres.';
+    const errDoc = validarNumeroDoc(d.tdoc, d.ndoc);
+    if (errDoc) return errDoc;
   }
   if (!d.telefono.trim()) return 'El teléfono es obligatorio.';
   const limpio = d.telefono.replace(/\s/g, '');
