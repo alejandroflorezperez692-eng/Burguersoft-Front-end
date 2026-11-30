@@ -7,6 +7,7 @@ import { ACCESO } from './utils/roles';
 import { ToastProvider } from './components/Toast';
 import TooltipsGlobales from './components/TooltipsGlobales';
 import ScrollToTop from './components/ScrollToTop';
+import ScrollAlInicio from './components/ScrollAlInicio';
 import AvisoComprobanteDevuelto from './components/AvisoComprobanteDevuelto';
 import AdminLoading from './components/AdminLoading';
 import Accesibilidad from './components/Accesibilidad';
@@ -39,7 +40,7 @@ const ComprasAdmin = lazy(() => import('./pages/admin/ComprasAdmin'));
 const PromocionesAdmin = lazy(() => import('./pages/admin/PromocionesAdmin'));
 const VentasAdmin = lazy(() => import('./pages/admin/VentasAdmin'));
 const PedidosTurno = lazy(() => import('./pages/staff/PedidosTurno'));
-const ReportesAdmin = lazy(() => import('./pages/admin/ReportesAdmin'));
+const ReportesTablas = lazy(() => import('./pages/admin/ReportesTablas'));
 const BackupsAdmin = lazy(() => import('./pages/admin/BackupsAdmin'));
 const ConfiguracionAdmin = lazy(() => import('./pages/admin/ConfiguracionAdmin'));
 const AyudaAdmin = lazy(() => import('./pages/admin/AyudaAdmin'));
@@ -126,7 +127,8 @@ export default function App() {
                 <Route path="/copias-de-seguridad" element={<BackupsAdmin />} />
                 <Route path="/backups" element={<Navigate to="/copias-de-seguridad" replace />} />
                 <Route path="/usuarios" element={<UsuariosAdmin />} />
-                <Route path="/reportes" element={<ReportesAdmin />} />
+                <Route path="/reportes" element={<Navigate to="/reportes/ventas" replace />} />
+                <Route path="/reportes/:tipo" element={<ReportesTablas />} />
                 <Route path="/manual-programador" element={<Navigate to="/ayuda-admin" replace />} />
               </Route>
             </Route>
@@ -138,6 +140,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
+      <ScrollAlInicio />
       <ScrollToTop />
       <Accesibilidad />
     </ToastProvider>

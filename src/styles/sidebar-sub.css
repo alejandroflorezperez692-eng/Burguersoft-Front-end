@@ -1,0 +1,59 @@
+/* Submenú desplegable del menú lateral (Reportes) */
+.sidebar-item .sidebar-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 4px 0 8px 27px;
+  padding-left: 12px;
+  border-left: 2px solid rgba(232, 130, 26, 0.35);
+  animation: sidebar-sub-in 0.18s ease-out;
+}
+
+.sidebar-item .sidebar-sub a {
+  padding: 8px 12px;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.sidebar-item .sidebar-sub a::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.sidebar-item:hover .sidebar-sub a {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.sidebar-item .sidebar-sub a:hover {
+  background: rgba(232, 130, 26, 0.12);
+  color: #fff;
+}
+
+.sidebar-item .sidebar-sub a.active,
+.sidebar-item:hover .sidebar-sub a.active {
+  background: rgba(232, 130, 26, 0.16);
+  box-shadow: none;
+  color: #ffb25c;
+}
+
+.sidebar-item .sidebar-sub a.active::before {
+  background: #e8821a;
+  box-shadow: 0 0 0 3px rgba(232, 130, 26, 0.25);
+}
+
+@keyframes sidebar-sub-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}

@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import '../styles/public.css';
 import nosotrosImg1 from '../assets/img/nosotros-1.png';
 import nosotrosImg2 from '../assets/img/nosotros-2.png';
+import '../styles/public.css';
 
 const IMAGENES_NOSOTROS = [nosotrosImg1, nosotrosImg2];
 

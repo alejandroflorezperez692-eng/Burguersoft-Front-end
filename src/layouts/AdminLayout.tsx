@@ -1,15 +1,15 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, startTransition } from 'react';
 import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import logoClaro from '../assets/img/icono1.png';
 import logoOscuro from '../assets/img/icono1-oscuro.png';
+import inventarioIcono from '../assets/img/inventario.svg';
+import cierreInventarioIcono from '../assets/img/cierre-inventario.svg';
+import proveedoresIcono from '../assets/img/proveedores.svg';
 import casa from '../assets/img/casa.png';
 import cena from '../assets/img/cena.png';
 import insignia from '../assets/img/insignia.png';
 import hierbas from '../assets/img/tratamiento-a-base-de-hierbas.png';
 import buy from '../assets/img/buy.png';
-import inventarioIcono from '../assets/img/inventario.svg';
-import cierreInventarioIcono from '../assets/img/cierre-inventario.svg';
-import proveedoresIcono from '../assets/img/proveedores.svg';
 import promocion from '../assets/img/promocion.png';
 import engranaje from '../assets/img/engranaje.png';
 import equipo from '../assets/img/equipo.png';
@@ -21,6 +21,7 @@ import apiClient from '../api/client';
 import { ACCESO, normalizarRol } from '../utils/roles';
 import '../styles/admin.css';
 import '../styles/nu-admin.css';
+import '../styles/sidebar-sub.css';
 import '../styles/dark-fixes.css';
 import '../styles/claro-fixes.css';
 import AdminLoading from '../components/AdminLoading';
@@ -46,6 +47,13 @@ const todosLosItems = [
   { to: '/copias-de-seguridad', label: 'Copias de seguridad', icono: engranaje, roles: ACCESO.soloAdmin },
   { to: '/usuarios', label: 'Usuarios', icono: equipo, roles: ACCESO.soloAdmin },
   { to: '/ayuda-admin', label: 'Ayuda', icono: accesibilidad, roles: ACCESO.personal },
+];
+
+const SUBMENU_REPORTES = [
+  { to: '/reportes/ventas', label: 'Ventas' },
+  { to: '/reportes/productos', label: 'Productos' },
+  { to: '/reportes/compras', label: 'Compras' },
+  { to: '/reportes/clientes', label: 'Clientes' },
 ];
 
 const estiloItemMenu: React.CSSProperties = {
@@ -76,6 +84,7 @@ export default function AdminLayout() {
   const [colapsado, setColapsado] = useState(
     () => localStorage.getItem('sidebarCollapsed') === '1'
   );
+  const [reportesAbierto, setReportesAbierto] = useState(() => location.pathname.startsWith('/reportes'));
   const userMenuRef = useRef<HTMLDivElement>(null);
   const cerrarMenu = () => setMenuOpen(false);
   const rol = normalizarRol(user?.role);
@@ -99,9 +108,16 @@ export default function AdminLayout() {
   const handleSalir = () => {
   setSaliendo(true);
   setTimeout(() => {
-    logout();
-    navigate('/', { replace: true, state: { toast: 'logout_ok' } }); 
-    setSaliendo(false);
+    // logout() y navigate() deben confirmarse en el mismo render.
+    // React Router 7 hace la navegación en una transición de baja prioridad;
+    // si se limpia la sesión antes, ProtectedRoute alcanza a pintar
+    // "Acceso denegado" por un instante. Al agrupar ambos en startTransition
+    // se evita ese estado intermedio.
+    startTransition(() => {
+      logout();
+      navigate('/', { replace: true, state: { toast: 'logout_ok' } });
+      setSaliendo(false);
+    });
   }, 500);
 };
 
@@ -177,19 +193,45 @@ const salirDesdeMenuUsuario = () => {
         </button>
 
         <div className="sidebar-footer">
-          {navItems.map((item) => (
-            <div className="sidebar-item" key={item.to}>
-              <NavLink
-                to={item.to}
-                title={item.label}
-                onClick={cerrarMenu}
-                className={({ isActive }) => (isActive ? 'active' : undefined)}
-              >
-                <img src={item.icono} alt="" className="icono-sidebar" />
-                <span className="sidebar-label">{item.label}</span>
-              </NavLink>
-            </div>
-          ))}
+          {navItems.map((item) =>
+            item.to === '/reportes' ? (
+              <div className="sidebar-item" key={item.to}>
+                <a
+                  href="#reportes"
+                  title={item.label}
+                  className={location.pathname.startsWith('/reportes') ? 'active' : undefined}
+                  aria-expanded={reportesAbierto}
+                  onClick={(e) => { e.preventDefault(); setReportesAbierto((v) => !v); }}
+                >
+                  <img src={item.icono} alt="" className="icono-sidebar" />
+                  <span className="sidebar-label">{item.label}</span>
+                  {!colapsado && <span style={{ marginLeft: 'auto', fontSize: 11 }}>{reportesAbierto ? '▲' : '▼'}</span>}
+                </a>
+                {reportesAbierto && !colapsado && (
+                  <div className="sidebar-sub">
+                    {SUBMENU_REPORTES.map((s) => (
+                      <NavLink key={s.to} to={s.to} onClick={cerrarMenu}
+                        className={({ isActive }) => (isActive ? 'active' : undefined)}>
+                        <span className="sidebar-label">{s.label}</span>
+                      </NavLink>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="sidebar-item" key={item.to}>
+                <NavLink
+                  to={item.to}
+                  title={item.label}
+                  onClick={cerrarMenu}
+                  className={({ isActive }) => (isActive ? 'active' : undefined)}
+                >
+                  <img src={item.icono} alt="" className="icono-sidebar" />
+                  <span className="sidebar-label">{item.label}</span>
+                </NavLink>
+              </div>
+            ),
+          )}
         </div>
       </aside>
       <div className={`sidebar-backdrop${menuOpen ? ' show' : ''}`} onClick={cerrarMenu} />
