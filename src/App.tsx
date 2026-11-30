@@ -7,6 +7,7 @@ import { ACCESO } from './utils/roles';
 import { ToastProvider } from './components/Toast';
 import TooltipsGlobales from './components/TooltipsGlobales';
 import ScrollToTop from './components/ScrollToTop';
+import ScrollAlInicio from './components/ScrollAlInicio';
 import AvisoComprobanteDevuelto from './components/AvisoComprobanteDevuelto';
 import AdminLoading from './components/AdminLoading';
 import Accesibilidad from './components/Accesibilidad';
@@ -132,6 +133,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
+      <ScrollAlInicio />
       <ScrollToTop />
       <Accesibilidad />
     </ToastProvider>

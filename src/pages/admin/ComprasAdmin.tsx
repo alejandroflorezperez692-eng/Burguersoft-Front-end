@@ -439,6 +439,7 @@ export default function ComprasAdmin() {
   const [confirmando, setConfirmando] = useState(false);
   const [guardando, setGuardando] = useState(false);
   const [intentado, setIntentado] = useState(false);
+  const [pasoCompra, setPasoCompra] = useState<1 | 2>(1);
   const [hayBorradorLocal, setHayBorradorLocal] = useState(() => {
     try { return !!localStorage.getItem(CLAVE_BORRADOR); } catch { return false; }
   });
@@ -573,6 +574,7 @@ const load = () => {
   };
 
   const total = lineas.reduce((a, l) => a + (Number(l.precio_unitario) || 0), 0);
+  useEffect(() => { if (showForm) setPasoCompra(1); }, [showForm]);
   const cerrarForm = () => { setIntentado(false); setShowForm(false); setAviso(null); setFechaIA(''); setEditId(null); setRevisando(false); setConfirmando(false); };
 
   const abrirNuevo = () => {
@@ -1176,6 +1178,12 @@ const load = () => {
               <div>{aviso.texto}</div>
             </div>
           )}
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 14, fontSize: 13, fontWeight: 700, color: 'var(--text-700)' }}>
+            <span style={{ color: pasoCompra === 1 ? 'var(--brand)' : 'var(--text-400)' }}>1. Factura</span>
+            <span style={{ opacity: 0.4 }}>›</span>
+            <span style={{ color: pasoCompra === 2 ? 'var(--brand)' : 'var(--text-400)' }}>2. Insumos</span>
+          </div>
+          <div style={{ display: pasoCompra === 1 ? 'grid' : 'none', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
           <div className="form-group" data-invalido={inv('metodo')}>
             <label>Método de pago <span className="mn-req">*</span></label>
             <SelectOscuro value={metodoPago} style={rojo(!metodoPago)} onChange={(e) => setMetodoPago(e.target.value)}>
@@ -1203,6 +1211,9 @@ const load = () => {
             </SelectOscuro>
           </div>
 
+          </div>
+
+          <div style={{ display: pasoCompra === 2 ? 'block' : 'none' }}>
           {lineas.map((l, i) => (
             <div
               key={i}
@@ -1302,10 +1313,21 @@ const load = () => {
             <button className="btn-primary" onClick={addLinea}>+ Agregar insumo</button>
             <span style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 18, color: 'var(--text-900)' }}>Total: ${total.toLocaleString('es-CO')}</span>
           </div>
+          </div>
           <div className="modal-actions" style={{ marginTop: 16 }}>
-            <button className="btn-cancel" onClick={cerrarForm}>Cancelar</button>
-            <button className="btn-cancel" onClick={guardarBorrador} disabled={guardando}>Guardar borrador</button>
-            <button className="btn-save" onClick={irARevision}>Registrar</button>
+            {pasoCompra === 1 ? (
+              <>
+                <button className="btn-cancel" onClick={cerrarForm}>Cancelar</button>
+                <button className="btn-save" onClick={() => { if (!metodoPago) { setIntentado(true); return; } setIntentado(false); setPasoCompra(2); }}>Siguiente</button>
+              </>
+            ) : (
+              <>
+                <button className="btn-cancel" onClick={() => setPasoCompra(1)}>Atrás</button>
+                <button className="btn-cancel" onClick={cerrarForm}>Cancelar</button>
+                <button className="btn-cancel" onClick={guardarBorrador} disabled={guardando}>Guardar borrador</button>
+                <button className="btn-save" onClick={() => { if (!metodoPago) setPasoCompra(1); irARevision(); }}>Registrar</button>
+              </>
+            )}
           </div>
           </div>
         </div>

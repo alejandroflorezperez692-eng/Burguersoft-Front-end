@@ -640,8 +640,8 @@ const cargar = useCallback(async () => {
     const p = eliminar;
     setEliminar(null);
     try {
-      await apiClient.delete(`/promociones/${p.id}`);
-      showToast('Promoción eliminada');
+      const { data } = await apiClient.delete(`/promociones/${p.id}`);
+      showToast(data?.message ?? 'Promoción eliminada');
       if (editId === p.id) limpiarFormulario();
       await cargar();
     } catch (err) {

@@ -41,6 +41,7 @@ export default function ConfiguracionAdmin() {
   const [cargando, setCargando] = useState(true);
   const [verHistorial, setVerHistorial] = useState(false);
   const [guardando, setGuardando] = useState(false);
+  const [pestana, setPestana] = useState<'info' | 'seg'>('info');
 
   const [actual, setActual] = useState('');
   const [nueva, setNueva] = useState('');
@@ -226,7 +227,11 @@ export default function ConfiguracionAdmin() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <form onSubmit={handleInfo} className="cfg-card" noValidate>
+          <div role="tablist" style={{ display: 'flex', borderBottom: '1px solid var(--border)' }}>
+          <button type="button" onClick={() => setPestana('info')} style={{ flex: 1, padding: '10px 16px', border: 0, background: 'transparent', cursor: 'pointer', fontWeight: 700, fontSize: 14, color: pestana === 'info' ? 'var(--brand)' : 'var(--text-500)', borderBottom: pestana === 'info' ? '3px solid var(--brand)' : '3px solid transparent' }}>Información personal</button>
+          <button type="button" onClick={() => setPestana('seg')} style={{ flex: 1, padding: '10px 16px', border: 0, background: 'transparent', cursor: 'pointer', fontWeight: 700, fontSize: 14, color: pestana === 'seg' ? 'var(--brand)' : 'var(--text-500)', borderBottom: pestana === 'seg' ? '3px solid var(--brand)' : '3px solid transparent' }}>Seguridad</button>
+          </div>
+          <form onSubmit={handleInfo} className="cfg-card" noValidate style={{ display: pestana === 'info' ? undefined : 'none' }}>
             <h3 className="cfg-titulo">Información personal</h3>
 
             <div className="grid-2col">
@@ -366,7 +371,7 @@ export default function ConfiguracionAdmin() {
             </div>
           </form>
 
-          <form onSubmit={handlePass} className="cfg-card" noValidate>
+          <form onSubmit={handlePass} className="cfg-card" noValidate style={{ display: pestana === 'seg' ? undefined : 'none' }}>
             <h3 className="cfg-titulo">Seguridad</h3>
 
             <div className="form-group">

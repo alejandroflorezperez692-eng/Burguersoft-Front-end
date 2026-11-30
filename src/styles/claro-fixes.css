@@ -73,7 +73,7 @@ html body:not(.dark-mode) .hist-page :is(input, select) {
   color: #000000 !important;
 }
 
-html body:not(.dark-mode) .hist-page button[style*="var(--brand)"] {
+html body:not(.dark-mode) .hist-page button[style*="background: var(--brand)"] {
   color: #ffffff !important;
 }
 

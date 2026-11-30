@@ -359,8 +359,8 @@
 
 .public-body .hero {
   position: relative;
-  height: 0vh;
-  min-height: 700px;
+  height: 600px; /* las imágenes miden 490px de alto: más altura = más zoom y menos nitidez */
+  min-height: 600px;
   overflow: hidden;
 }
 
@@ -387,7 +387,7 @@
 .public-body .carousel-slide {
   position: absolute;
   inset: 0;
-  background-size: auto 200%;
+  background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
   opacity: 0;
@@ -887,7 +887,31 @@
   list-style: none;
   margin: 0 auto;
   padding: 0;
-  max-width: 260px;
+  width: 100%;
+  max-width: 340px;
+}
+
+/* Día a la izquierda, horario a la derecha, siempre en una sola línea */
+.public-body .footer-section .footer-horarios li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 16px;
+}
+
+.public-body .footer-section .footer-horarios li span:first-child {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.public-body .footer-section .footer-horarios li span:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 360px) {
+  .public-body .footer-section .footer-horarios li { flex-wrap: wrap; }
 }
 
 .public-body .footer-horarios li {

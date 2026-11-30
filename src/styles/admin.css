@@ -6090,7 +6090,7 @@ html body:not(.dark-mode) .hist-page :is(input, select) {
 }
 
 /* Botón activo (ej. "Todo") mantiene fondo naranja y letra blanca */
-html body:not(.dark-mode) .hist-page button[style*="var(--brand)"] {
+html body:not(.dark-mode) .hist-page button[style*="background: var(--brand)"] {
   color: #ffffff !important;
 }
 
