@@ -1488,7 +1488,8 @@ body {
 }
 
 /* ---------- Punto 17: secciones corporativas de Nosotros ---------- */
-.public-body .nosotros-section.nosotros-info {
+.public-body .nosotros-section.nosotros-info,
+.public-body .nosotros-section#quienes-somos {
   min-height: auto;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   scroll-margin-top: 80px;
@@ -1513,7 +1514,7 @@ body {
   padding: 22px;
   border: 1px solid var(--color-secundario, #e8821a);
   border-radius: 10px;
-  background: rgba(232, 130, 26, 0.05);
+  background: #ffffff;
   color: var(--color-primario, #000);
 }
 
@@ -1543,12 +1544,13 @@ body {
   text-decoration: underline;
 }
 
-body.dark-mode .public-body .nosotros-section.nosotros-info {
+body.dark-mode .public-body .nosotros-section.nosotros-info,
+body.dark-mode .public-body .nosotros-section#quienes-somos {
   border-bottom-color: #333;
 }
 
 body.dark-mode .public-body .nosotros-tarjeta {
-  background: #0b0b0b;
+  background: #000000;
   border-color: #e8821a;
   color: #fff;
 }

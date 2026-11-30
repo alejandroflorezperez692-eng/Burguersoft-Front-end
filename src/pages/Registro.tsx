@@ -407,9 +407,8 @@ export default function Registro() {
             />
             <label htmlFor="aceptaTerminos" style={{ fontSize: 13, lineHeight: 1.4, color: 'var(--text-700)' }}>
               He leído y acepto los{' '}
-              <Link to="/politica-legal#terminos" target="_blank" rel="noopener noreferrer" className="auth-legal-link">Términos y Condiciones de Uso</Link>
-              {' '}y autorizo el tratamiento de mis datos personales conforme a la{' '}
-              <Link to="/politica-legal#datos" target="_blank" rel="noopener noreferrer" className="auth-legal-link">Política de Tratamiento de Datos Personales (Habeas Data - Ley 1581 de 2012)</Link>.
+              <Link to="/politica-legal" target="_blank" rel="noopener noreferrer" className="auth-legal-link">Términos, Datos Personales y Condiciones de Uso</Link>
+              {' '}y autorizo el tratamiento de mis datos personales.
             </label>
           </div>
 

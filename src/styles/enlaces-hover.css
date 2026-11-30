@@ -1,0 +1,71 @@
+html body :is(
+  a:not(#__nunca__),
+  button.notif-link,
+  button.link-action,
+  button.pm-link,
+  .otp-reenviar button,
+  .comprobante-modal-cambiar
+) {
+  text-decoration-line: none !important;
+}
+
+html body :is(
+  a:not(#__nunca__),
+  button.notif-link,
+  button.link-action,
+  button.pm-link,
+  .otp-reenviar button,
+  .comprobante-modal-cambiar
+):hover,
+html body :is(
+  a:not(#__nunca__),
+  button.notif-link,
+  button.link-action,
+  button.pm-link,
+  .otp-reenviar button,
+  .comprobante-modal-cambiar
+):focus-visible {
+  text-decoration-line: underline !important;
+}
+
+html body .public-body .header-center a:not(#__nunca__),
+html body .public-body .header-center a:not(#__nunca__):hover,
+html body .public-body .header-center a:not(#__nunca__):focus-visible {
+  text-decoration-line: none !important;
+}
+
+html body .public-body .header-center a.activo:not(#__nunca__)::after {
+  width: 0 !important;
+}
+
+html body .public-body .header-center a:not(#__nunca__):hover::after,
+html body .public-body .header-center a:not(#__nunca__):focus-visible::after {
+  width: 60% !important;
+}
+
+html body a.nav-item:not(#__nunca__),
+html body a.nav-item:not(#__nunca__):hover,
+html body a.nav-item:not(#__nunca__):focus-visible {
+  text-decoration-line: none !important;
+}
+
+html body .nav-item.active::after {
+  transform: scaleX(0) !important;
+}
+
+html body .nav-item:hover::after,
+html body .nav-item:focus-visible::after {
+  transform: scaleX(1) !important;
+}
+
+/* El botón de accesibilidad "Resaltar enlaces" debe poder subrayarlos todos */
+html body.acc-enlaces:not(#_) :is(
+  a:not(#__nunca__),
+  button.notif-link,
+  button.link-action,
+  button.pm-link,
+  .otp-reenviar button,
+  .comprobante-modal-cambiar
+) {
+  text-decoration-line: underline !important;
+}

@@ -231,9 +231,7 @@ export default function Login() {
 
           <p className="auth-aviso-legal">
             Al iniciar sesión o continuar con Google aceptas los{' '}
-            <Link to="/politica-legal#terminos" target="_blank" rel="noopener noreferrer" className="auth-legal-link">Términos y Condiciones de Uso</Link>
-            {' '}y la{' '}
-            <Link to="/politica-legal#datos" target="_blank" rel="noopener noreferrer" className="auth-legal-link">Política de Tratamiento de Datos Personales (Habeas Data)</Link>.
+            <Link to="/politica-legal" target="_blank" rel="noopener noreferrer" className="auth-legal-link">Términos, Datos Personales y Condiciones de Uso</Link>.
           </p>
         </form>
       </div>

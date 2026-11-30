@@ -901,6 +901,10 @@
   padding-bottom: 5px;
 }
 
+.public-body .footer-horarios li > a {
+  margin-inline: auto;
+}
+
 .public-body .footer-brand-text {
   display: inline-block;
   max-width: 300px;
@@ -2419,7 +2423,7 @@ body:not(.dark-mode) .public-body .close-cart { color: #000000; }
   background: #fff; color: #333; border: 1px solid #e8821a;
   transition: background 0.18s, color 0.18s;
 }
-.public-body .menu-pill:hover { background: #fdf0e0; }
+.public-body .menu-pill:hover { background: #e8821a; color: #fff; }
 .public-body .menu-pill.activo { background: #e8821a; color: #fff; }
 /* ===== Filtros del menú público: modo oscuro ===== */
 html body.dark-mode .public-body .menu-buscar {
@@ -2446,7 +2450,8 @@ html body.dark-mode .public-body .menu-pill {
   border: 1px solid #e8821a;
 }
 html body.dark-mode .public-body .menu-pill:hover {
-  background: rgba(232, 130, 26, 0.22);
+  background: #e8821a;
+  color: #ffffff;
 }
 html body.dark-mode .public-body .menu-pill.activo {
   background: #e8821a;

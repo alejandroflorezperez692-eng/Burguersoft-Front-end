@@ -156,7 +156,7 @@ export default function Ayuda() {
                 <button type="button" onClick={() => setDocumentoLegal('terminos')} aria-haspopup="dialog">
                   Términos y condiciones <span>Consulta las condiciones de uso.</span>
                 </button>
-                <button type="button" onClick={() => setDocumentoLegal('privacidad')} aria-haspopup="dialog">
+                <button type="button" onClick={() => setDocumentoLegal('datos')} aria-haspopup="dialog">
                   Política de privacidad <span>Conoce cómo se tratan tus datos.</span>
                 </button>
               </div>
