@@ -474,7 +474,7 @@ a.btn-pagar-ahora {
 .checkout-aviso span { flex-shrink: 0; }
 
 .checkout-required {
-  color: #E8622C;
+  color: #dc2626;
   font-weight: 700;
 }
 
@@ -675,7 +675,8 @@ body.dark-mode .checkout-wrapper .checkout-comprobante-texto,
 body.dark-mode .checkout-wrapper .pago-qr-texto {
   color: #ffffff !important;
 }
-body.dark-mode .checkout-wrapper .checkout-required { color: var(--brand) !important; }
+
+body.dark-mode .checkout-wrapper .checkout-required { color: #f87171 !important; }
 
 /* Campos editables (teléfono, dirección, barrio, referencia, facturación) */
 body.dark-mode .checkout-wrapper .form-group input,
@@ -917,8 +918,8 @@ body:not(.dark-mode) .checkout-wrapper .form-group :is(input, select, textarea):
   box-shadow: 0 0 0 3px rgba(232, 130, 26, 0.18);
 }
 
-/* Se mantienen en naranja: pasos, asterisco y botones */
-body:not(.dark-mode) .checkout-wrapper .checkout-required { color: var(--brand) !important; }
+/* El asterisco de obligatorio siempre va en rojo */
+body:not(.dark-mode) .checkout-wrapper .checkout-required { color: #dc2626 !important; }
 
 /* Métodos de pago (modo claro): fondo naranja y letra blanca al pasar o al elegir */
 body:not(.dark-mode) .checkout-wrapper .pago-chip:hover,

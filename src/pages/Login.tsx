@@ -27,7 +27,7 @@ export default function Login() {
     password_ok: 'Contraseña cambiada correctamente. Inicia sesión con tu nueva contraseña.',
     logout_ok: 'Has cerrado sesión correctamente.',
     sesion_expirada: 'Tu sesión expiró. Inicia sesión de nuevo.',
-    registro_ok: 'Tu cuenta fue creada correctamente. Inicia sesión para continuar.',
+    registro_ok: 'Tu cuenta fue creada. Un administrador debe activarla antes de que puedas iniciar sesión.',
   };
 
   const [aviso, setAviso] = useState<string | null>(null);
@@ -129,28 +129,35 @@ export default function Login() {
 
       <div className="card">
         <form onSubmit={handleSubmit} noValidate>
-          <h2>
+          <label htmlFor="email" className="auth-campo-label">
             CORREO<span className="required-marker">*</span>
-          </h2>
+          </label>
           <input
             type="email"
             id="email"
             className="input"
             placeholder="Correo electrónico"
+            aria-label="Correo electrónico"
+            autoComplete="email"
+            inputMode="email"
+            maxLength={150}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
 
-          <h2>
+          <label htmlFor="password" className="auth-campo-label">
             CONTRASEÑA<span className="required-marker">*</span>
-          </h2>
+          </label>
           <div className="campo-password">
             <input
               type={mostrarPassword ? 'text' : 'password'}
               id="password"
               className="input"
               placeholder="Ingresa tu contraseña"
+              aria-label="Contraseña"
+              autoComplete="current-password"
+              maxLength={64}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required

@@ -491,7 +491,7 @@ body.dark-mode .mn-btn-confirm.mn-btn-salir:hover:not(:disabled) { background: v
 }
 .mn-form-left { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .mn-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.mn-req { color: var(--brand); }
+.mn-req { color: #dc2626; }
 
 .mn-field input,
 .mn-field select,

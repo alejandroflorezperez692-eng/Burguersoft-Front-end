@@ -29,6 +29,7 @@ import AdminFooter from '../components/AdminFooter';
 import AsistenteIA from '../components/AsistenteIA';
 import NotificacionesBoton from '../components/NotificacionesBoton';
 import ConfirmarSalida from '../components/ConfirmarSalida';
+import Breadcrumb from '../components/Breadcrumb';
 import pedidosIcono from '../assets/img/pedidos.svg';
 
 const todosLosItems = [
@@ -172,8 +173,8 @@ const salirDesdeMenuUsuario = () => {
     <div className={`admin-body${colapsado ? ' sidebar-collapsed' : ''}`}>
       <aside className={`sidebar${menuOpen ? ' open' : ''}`}>
         <div className="sidebar-header">
-          <img src={logoClaro} alt="Logo" className="logo logo-claro" />
-          <img src={logoOscuro} alt="Logo" className="logo logo-oscuro" />
+          <img src={logoClaro} alt="Logotipo" className="logo logo-claro" />
+          <img src={logoOscuro} alt="Logotipo" className="logo logo-oscuro" />
           <hr className="sidebar-divider" />
           <span className="nom-local" data-no-fuente>El Oriente</span>
         </div>
@@ -324,6 +325,7 @@ const salirDesdeMenuUsuario = () => {
       {menuOpen && <div className="sidebar-overlay" onClick={() => setMenuOpen(false)} aria-hidden="true" />}
 
       <div className="main-content">
+        <Breadcrumb variante="admin" />
         <Outlet />
         <AdminFooter />
       </div>

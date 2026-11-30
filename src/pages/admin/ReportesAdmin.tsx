@@ -7,6 +7,7 @@ import BotonPdfGrafica from '../../components/BotonPdfGrafica';
 import VentasGraficas from '../../components/VentasGraficas';
 import type { EstadisticasVentas } from '../../types/Ventas';
 import { exportarReporteExcel } from './exportarReporteExcel';
+import logoUrl from '../../assets/img/logo-burguersoft.png';
 
 interface DetalleVenta {
   id: number;
@@ -750,6 +751,17 @@ export default function ReportesAdmin({ vista: vistaProp, onRango }: ReportesAdm
           EXCEL
         </button>
         {vistaProp && hayDatos && (<BotonPdfGrafica titulo={`Reporte de ${VISTAS.find((v) => v.id === vistaProp)?.label.toLowerCase()} (${desde} a ${hasta})`} selector="#reporte-contenido" />)}
+      </div>
+
+      <div className="reporte-marca">
+        <img src={logoUrl} alt="Logotipo de Burguersoft" />
+        <div className="reporte-marca-texto">
+          <span>Burguersoft · El Oriente</span>
+          <strong>Reporte de ventas y compras</strong>
+          <small>
+            Generado el {new Date().toLocaleString('es-CO')} · Periodo: {desde} a {hasta}
+          </small>
+        </div>
       </div>
 
       {/* ---------- Filtros ---------- */}

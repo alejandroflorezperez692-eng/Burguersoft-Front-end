@@ -19,6 +19,7 @@ import "../../styles/ayuda-admin.css";
 import { useAuth } from "../../hooks/useAuth";
 import { normalizarRol } from "../../utils/roles";
 import { ayudaPorRol } from "../../utils/ayudaPorRol";
+import ManualesDescarga, { type ManualId } from "../../components/ManualesDescarga";
 type Articulo = {
   titulo: string;
   contenido: string;
@@ -215,6 +216,17 @@ const AyudaAdmin = () => {
   const [preguntaAbierta, setPreguntaAbierta] = useState<string | null>(null);
   const [verTodas, setVerTodas] = useState(false);
 
+  const manualesDelRol: ManualId[] =
+    rol === "admin"
+      ? ["cliente", "administrador", "cajero", "mesero", "cocinero"]
+      : rol === "cajero"
+        ? ["cajero"]
+        : rol === "mesero"
+          ? ["mesero"]
+          : rol === "cocinero"
+            ? ["cocinero"]
+            : ["administrador"];
+
   const consulta = normalizar(busqueda.trim());
   const estaBuscando = consulta.length > 0;
 
@@ -269,6 +281,16 @@ const AyudaAdmin = () => {
             <p>¿En qué podemos ayudarte?</p>
           </div>
         </div>
+
+        <ManualesDescarga
+          visibles={manualesDelRol}
+          titulo={rol === "admin" ? "Manuales de usuario" : "Tu manual de usuario"}
+          descripcion={
+            rol === "admin"
+              ? "Descarga la guía paso a paso de cada rol para usar los módulos del sistema."
+              : "Descarga la guía de tu rol y consúltala cuando la necesites."
+          }
+        />
 
         <form className="ayuda-buscador" onSubmit={manejarBusqueda}>
           <Search size={20} />

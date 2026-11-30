@@ -10,7 +10,7 @@ export default function PoliticaPrivacidad() {
   return (
     <AuthLayout regresarA="/registro">
       <div className="legal-page">
-        <h1 className="legal-titulo">POLÍTICA DE PRIVACIDAD</h1>
+        <h1 className="legal-titulo">Política de privacidad</h1>
         <p>
           En Burguersoft nos comprometemos a proteger tu privacidad y tus datos personales.
         </p>

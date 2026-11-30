@@ -298,7 +298,7 @@ const load = async (silencioso = false) => {
     <div className="page-inner proveedores-page">
       <div className="page-header">
         <div>
-          <h1>Gestión de Proveedores</h1>
+          <h1>Gestión de proveedores</h1>
           <p className="subtitulo">Administra los proveedores de insumos</p>
         </div>
         {esAdmin && (
@@ -321,6 +321,7 @@ const load = async (silencioso = false) => {
               className="mn-search"
               type="text"
               placeholder="Buscar por nombre, correo o teléfono..."
+              aria-label="Buscar proveedor"
               value={q}
               onChange={(e) => setQ(e.target.value)}
             />
@@ -348,8 +349,8 @@ const load = async (silencioso = false) => {
         
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'flex-end' }}>
           <div className="form-group" style={{ marginBottom: 0, minWidth: 210 }}>
-            <label>Proveedores</label>
-            <SelectOscuro value={filtroProveedor} onChange={(e) => setFiltroProveedor(e.target.value)}>
+            <label htmlFor="prov-f-proveedor">Proveedores</label>
+            <SelectOscuro id="prov-f-proveedor" searchable searchPlaceholder="Buscar proveedor…" value={filtroProveedor} onChange={(e) => setFiltroProveedor(e.target.value)}>
               <option value="">Todos los proveedores</option>
               {proveedoresOrdenados.map((m) => (
                 <option key={m.id} value={String(m.id)}>{m.nombre}</option>
@@ -358,8 +359,9 @@ const load = async (silencioso = false) => {
           </div>
 
           <div className="form-group" style={{ marginBottom: 0, minWidth: 220 }}>
-            <label>Nombre</label>
+            <label htmlFor="prov-f-nombre">Nombre</label>
             <input
+              id="prov-f-nombre"
               type="text"
               placeholder="Filtrar por nombre..."
               value={filtroNombre}

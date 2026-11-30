@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual de usuario — Administrador | Burguersoft</title>
+  <link rel="stylesheet" href="manuales.css" />
+</head>
+<body>
+  <section class="portada">
+    <div class="portada-marca">
+      <img src="../../public/estilos/img/icono1-oscuro.png" alt="Logotipo de El Oriente" />
+      <div>
+        <span>Comidas rápidas</span>
+        <strong>El Oriente · Burguersoft</strong>
+      </div>
+    </div>
+
+    <div class="portada-centro">
+      <span class="portada-etiqueta">Manual de usuario</span>
+      <h1>Guía para <em>administradores</em></h1>
+      <p class="portada-resumen">
+        Administra el panel de inicio, el menú, el inventario, las ventas, los
+        reportes, los usuarios y las copias de seguridad del sistema
+        Burguersoft. Esta guía explica paso a paso cómo usar cada módulo y cómo
+        identificar los campos obligatorios.
+      </p>
+    </div>
+
+    <div class="portada-datos">
+      <div><strong>Dirigido a</strong>Rol Administrador</div>
+      <div><strong>Versión</strong>1.0 · Noviembre de 2026</div>
+      <div><strong>Acceso</strong>Total al sistema</div>
+    </div>
+  </section>
+
+  <main class="contenido">
+    <h2>Contenido</h2>
+    <ul class="indice">
+      <li>1. Ingreso y panel de inicio</li>
+      <li>2. Navegación general</li>
+      <li>3. Menú y promociones</li>
+      <li>4. Pedidos en vivo</li>
+      <li>5. Ventas y cierre de caja</li>
+      <li>6. Compras y proveedores</li>
+      <li>7. Materia prima e inventario</li>
+      <li>8. Reportes personalizados</li>
+      <li>9. Usuarios y roles</li>
+      <li>10. Copias de seguridad</li>
+      <li>11. Perfil y contraseña</li>
+      <li>12. Ayuda, manuales y soporte</li>
+      <li>13. Preguntas frecuentes</li>
+    </ul>
+
+    <div class="aviso">
+      <strong>Campos obligatorios.</strong> En todos los formularios, el
+      asterisco rojo <span class="req">*</span> indica un campo obligatorio.
+      Los campos sin asterisco son opcionales. Cada campo tiene su etiqueta
+      asociada para facilitar la lectura y el uso con lectores de pantalla.
+    </div>
+
+    <h2>1. Ingreso y panel de inicio</h2>
+    <ol class="pasos">
+      <li>Ingresa con tu correo y contraseña desde la pantalla de inicio de sesión.</li>
+      <li>Al entrar verás el <strong>panel de inicio</strong> con el saludo, la fecha y tu rol.</li>
+      <li>Revisa el bloque <strong>Resumen de la empresa</strong> con las estadísticas del negocio.</li>
+      <li>Usa los botones <strong>7 días</strong> y <strong>30 días</strong> para cambiar el periodo.</li>
+      <li>Selecciona <strong>Actualizar</strong> para consultar los datos más recientes.</li>
+    </ol>
+
+    <h3>Indicadores del panel de inicio</h3>
+    <table class="tabla">
+      <thead><tr><th>Indicador</th><th>Qué muestra</th></tr></thead>
+      <tbody>
+        <tr><td>Ingresos de hoy</td><td>Dinero recibido hoy en pedidos pagados.</td></tr>
+        <tr><td>Ventas de hoy</td><td>Cantidad de pedidos entregados y pagados hoy.</td></tr>
+        <tr><td>Ingresos del periodo</td><td>Total del periodo y variación frente al periodo anterior.</td></tr>
+        <tr><td>Pedidos del periodo</td><td>Cantidad de pedidos pagados y promedio por pedido.</td></tr>
+        <tr><td>Ventas históricas</td><td>Total acumulado de ventas e ingresos.</td></tr>
+        <tr><td>Métodos de pago</td><td>Medios de pago activos en el periodo.</td></tr>
+        <tr><td>Ventas por día</td><td>Gráfica de ingresos de los últimos 7 o 30 días.</td></tr>
+        <tr><td>Productos más vendidos</td><td>Clasificación por cantidad vendida.</td></tr>
+        <tr><td>Métodos de pago</td><td>Distribución porcentual de los ingresos.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Debajo del resumen encontrarás los <strong>accesos rápidos</strong> a
+      Ventas, Reportes, Inventario, Usuarios, Pedidos, Menú y Ayuda.
+    </p>
+
+    <h2>2. Navegación general</h2>
+    <ul>
+      <li><strong>Menú lateral:</strong> cambia entre módulos. En pantallas pequeñas se abre con el botón de menú.</li>
+      <li><strong>Barra superior:</strong> muestra tu nombre, el menú de usuario y el cierre de sesión.</li>
+      <li><strong>Alertas IA:</strong> avisan sobre inventario bajo, pedidos o situaciones que requieren atención.</li>
+      <li><strong>Cargador de pantalla completa:</strong> aparece al cambiar de módulo y desaparece cuando la página termina de cargar.</li>
+    </ul>
+    <div class="tip">
+      <strong>Accesibilidad:</strong> puedes activar el botón de accesibilidad
+      para aumentar el contraste o el tamaño del texto.
+    </div>
+
+    <h2>3. Menú y promociones</h2>
+    <h3>Productos</h3>
+    <ol class="pasos">
+      <li>Entra a <strong>Menú</strong> y selecciona <strong>Agregar producto</strong>.</li>
+      <li>Completa nombre <span class="req">*</span>, precio <span class="req">*</span>, categoría <span class="req">*</span>, estado <span class="req">*</span> y descripción <span class="req">*</span>.</li>
+      <li>Agrega la imagen del producto (obligatoria al crear; opcional al editar).</li>
+      <li>Guarda los cambios. El producto aparece en el menú público si está activo.</li>
+    </ol>
+    <h3>Promociones</h3>
+    <ol class="pasos">
+      <li>Entra a <strong>Promociones</strong> y selecciona <strong>Nueva promoción</strong>.</li>
+      <li>Escribe el nombre <span class="req">*</span>, elige los productos del combo <span class="req">*</span>, define el precio <span class="req">*</span> y el estado <span class="req">*</span>.</li>
+      <li>Configura las fechas de vigencia y guarda.</li>
+    </ol>
+
+    <h2>4. Pedidos en vivo</h2>
+    <p>
+      El módulo <strong>Pedidos</strong> muestra el flujo completo. Como
+      administrador puedes ver las vistas de cocina, meseros, cajero y todos.
+    </p>
+    <table class="tabla">
+      <thead><tr><th>Estado</th><th>Acción habitual</th></tr></thead>
+      <tbody>
+        <tr><td>Registrado</td><td>Recibir el pedido.</td></tr>
+        <tr><td>Recepcionado</td><td>Cocina empieza la preparación.</td></tr>
+        <tr><td>En preparación</td><td>Marcar como preparado al terminar.</td></tr>
+        <tr><td>Preparado</td><td>Entregar o servir.</td></tr>
+        <tr><td>Servido</td><td>Registrar el pago.</td></tr>
+        <tr><td>Pendiente de pago</td><td>Registrar el pago.</td></tr>
+        <tr><td>Pagado</td><td>Pedido cerrado y contabilizado.</td></tr>
+        <tr><td>Cancelado / Rechazada / Reembolsada</td><td>Casos especiales con motivo registrado.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5. Ventas y cierre de caja</h2>
+    <ul>
+      <li>En <strong>Ventas</strong> consulta todas las operaciones, filtra por fecha y abre el detalle.</li>
+      <li>Puedes registrar una venta manual con producto <span class="req">*</span> y cantidad <span class="req">*</span>.</li>
+      <li>El detalle muestra productos, totales, datos del cliente y estado del comprobante.</li>
+      <li>Usa <strong>Cierre de caja</strong> para registrar el efectivo contado <span class="req">*</span> y comparar con lo esperado.</li>
+      <li>Exporta la información con la barra de acciones (PDF, Excel, copiar o imprimir).</li>
+    </ul>
+
+    <h2>6. Compras y proveedores</h2>
+    <ol class="pasos">
+      <li>En <strong>Compras</strong> selecciona el método de pago <span class="req">*</span>.</li>
+      <li>Elige un insumo existente <span class="req">*</span> o crea uno nuevo con nombre <span class="req">*</span>, unidad <span class="req">*</span> y precio total <span class="req">*</span>.</li>
+      <li>Indica cantidad <span class="req">*</span> y proveedor <span class="req">*</span>.</li>
+      <li>Guarda la compra: las existencias de materia prima se actualizan.</li>
+      <li>En <strong>Proveedores</strong> administra nombre <span class="req">*</span>, logotipo <span class="req">*</span>, teléfono <span class="req">*</span>, correo <span class="req">*</span> y NIT <span class="req">*</span>.</li>
+    </ol>
+
+    <h2>7. Materia prima e inventario</h2>
+    <ul>
+      <li><strong>Materia prima:</strong> registra nombre <span class="req">*</span>, cantidad real <span class="req">*</span>, precio <span class="req">*</span> y proveedor <span class="req">*</span>.</li>
+      <li><strong>Inventario:</strong> consulta existencias, productos y alertas de existencias.</li>
+      <li><strong>Cierre de inventario:</strong> registra el conteo del turno y las diferencias.</li>
+      <li>Las alertas de existencias bajas se muestran en el inicio y en el módulo de inventario.</li>
+    </ul>
+
+    <h2>8. Reportes personalizados</h2>
+    <p>
+      El módulo <strong>Reportes</strong> genera documentos con el nombre del
+      reporte, el nombre de la empresa, la fecha de generación, los filtros
+      aplicados y el logotipo de la aplicación.
+    </p>
+    <ol class="pasos">
+      <li>Selecciona el tipo de reporte y el rango de fechas.</li>
+      <li>Elige qué información mostrar y aplica los filtros.</li>
+      <li>Revisa la vista previa: debe incluir el logotipo, la empresa, la fecha y datos relevantes.</li>
+      <li>Exporta con la barra de acciones: <strong>PDF</strong>, <strong>Excel</strong>, <strong>Copiar</strong> o <strong>Imprimir</strong>.</li>
+    </ol>
+    <div class="aviso">
+      <strong>Importante:</strong> los documentos que ya están formateados, como
+      las facturas o los comprobantes, no muestran la barra de exportación.
+    </div>
+
+    <h2>9. Usuarios y roles</h2>
+    <ol class="pasos">
+      <li>Entra a <strong>Usuarios</strong> y selecciona <strong>Nuevo usuario</strong>.</li>
+      <li>Completa nombre <span class="req">*</span>, apellido <span class="req">*</span>, correo <span class="req">*</span>, documento, teléfono, rol <span class="req">*</span> y estado <span class="req">*</span>.</li>
+      <li>Guarda la cuenta. El usuario podrá iniciar sesión con la contraseña asignada.</li>
+      <li>Para desactivar una cuenta, edítala y cambia su estado a <strong>Inactivo</strong>; el historial se conserva.</li>
+      <li>Los correos y documentos duplicados se detectan sin distinguir mayúsculas.</li>
+    </ol>
+    <h3>Roles disponibles</h3>
+    <table class="tabla">
+      <thead><tr><th>Rol</th><th>Acceso principal</th></tr></thead>
+      <tbody>
+        <tr><td>Administrador</td><td>Todo el sistema: panel de inicio, menú, inventario, ventas, reportes, usuarios y copias de seguridad.</td></tr>
+        <tr><td>Cajero</td><td>Pedidos, ventas, inventario y cierre de inventario.</td></tr>
+        <tr><td>Cocinero</td><td>Pedidos de cocina, menú, materia prima e inventario.</td></tr>
+        <tr><td>Mesero</td><td>Pedidos del local, menú y consulta de mesas.</td></tr>
+        <tr><td>Cliente</td><td>Tienda virtual, carrito, compras y perfil.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>10. Copias de seguridad</h2>
+    <ol class="pasos">
+      <li>Entra a <strong>Copias de seguridad</strong>.</li>
+      <li>Escribe la contraseña de tu cuenta <span class="req">*</span> y genera el respaldo.</li>
+      <li>Descarga el archivo generado y guárdalo en un lugar seguro.</li>
+      <li>Para restaurar, selecciona la copia, escribe la contraseña <span class="req">*</span> y confirma.</li>
+      <li>Opcionalmente puedes subir o descargar la copia desde Google Drive.</li>
+    </ol>
+    <div class="aviso">
+      <strong>Precaución:</strong> restaurar una copia reemplaza la información
+      actual. Hazlo solo si estás seguro y, preferiblemente, fuera del horario
+      de atención.
+    </div>
+
+    <h2>11. Perfil y contraseña</h2>
+    <ul>
+      <li>En <strong>Mi perfil</strong> actualiza nombre <span class="req">*</span>, apellido <span class="req">*</span>, tipo de documento <span class="req">*</span> y teléfono <span class="req">*</span>.</li>
+      <li>En la pestaña de contraseña ingresa la actual <span class="req">*</span>, la nueva <span class="req">*</span> y su confirmación <span class="req">*</span>.</li>
+      <li>La contraseña debe tener mínimo 8 caracteres, una mayúscula, un número y un símbolo.</li>
+    </ul>
+
+    <h2>12. Ayuda, manuales y soporte</h2>
+    <ul>
+      <li><strong>Ayuda</strong> contiene el centro de ayuda, preguntas frecuentes y la sección de <strong>manuales descargables</strong>.</li>
+      <li>Como administrador puedes descargar los manuales de administrador, cajero, mesero, cocinero y cliente.</li>
+      <li>Cada manual explica paso a paso cómo usar los módulos del rol correspondiente.</li>
+      <li>Para reportar un problema usa el botón de soporte o escribe a burguersoft@gmail.com.</li>
+    </ul>
+    <h3>Recuperación de contraseña</h3>
+    <p>
+      <strong>En línea:</strong> código de 6 dígitos al correo registrado.
+      <strong>Sin conexión:</strong> validación con preguntas de seguridad,
+      código temporal o restablecimiento por otro administrador; también puedes
+      usar los datos de soporte.
+    </p>
+
+    <h2>13. Preguntas frecuentes</h2>
+    <div class="faq"><strong>¿Por qué no veo las estadísticas del panel de inicio?</strong><p>El resumen es exclusivo del rol Administrador. Si no carga, usa Actualizar y verifica la conexión.</p></div>
+    <div class="faq"><strong>¿Qué significa la variación del periodo?</strong><p>Es la diferencia porcentual entre los ingresos del periodo actual y el periodo inmediatamente anterior de la misma duración.</p></div>
+    <div class="faq"><strong>¿Los reportes incluyen logotipo y empresa?</strong><p>Sí. Los reportes personalizados muestran el logotipo, el nombre del reporte, empresa, fecha y los datos relevantes.</p></div>
+    <div class="faq"><strong>¿Puedo recuperar un usuario eliminado?</strong><p>El sistema conserva el historial mediante borrado lógico. Si necesitas reactivar una cuenta, edita su estado.</p></div>
+    <div class="faq"><strong>¿Los manuales explican cómo usar el sistema?</strong><p>Sí. Cada PDF está dirigido a un rol y describe paso a paso cómo usar sus módulos: pedidos, ventas, inventario, reportes, usuarios y copias de seguridad, entre otros.</p></div>
+    <div class="faq"><strong>¿Cada cuánto debo hacer una copia de seguridad?</strong><p>Se recomienda al menos una vez por semana y antes de cambios importantes en productos, usuarios o inventario.</p></div>
+
+    <p class="pie">
+      Burguersoft · Manual de usuario para administradores · Versión 1.0 · Noviembre de 2026<br />
+      Soporte: burguersoft@gmail.com
+    </p>
+  </main>
+</body>
+</html>

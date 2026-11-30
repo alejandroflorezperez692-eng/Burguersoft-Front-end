@@ -605,7 +605,7 @@ export default function MisCompras() {
       <PublicHeader />
       <div className="mis-pedidos-page">
         <div className="mis-pedidos-header">
-          <h1>Mis Compras</h1>
+          <h1>Mis compras</h1>
           <p>
             Hola{user?.name ? `, ${user.name}` : ''}, aquí puedes ver el estado de tus compras.
           </p>
@@ -852,7 +852,7 @@ export default function MisCompras() {
                 </div>
 
                 {p.items.length > 0 && (
-                  <table className="pedido-table">
+                  <table className="pedido-table" data-sin-acciones>
                     <thead>
                       <tr>
                         <th>Producto</th>

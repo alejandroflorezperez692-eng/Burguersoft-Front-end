@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 export default function Footer() {
   return (
     <footer>
@@ -14,7 +16,7 @@ export default function Footer() {
                 marginTop: -30,
               }}
             >
-              <img src="/estilos/img/icono1-oscuro.png" alt="Logo de El Oriente" className="footer-logo" />
+              <img src="/estilos/img/icono1-oscuro.png" alt="Logotipo de El Oriente" className="footer-logo" />
               <hr />
               <h3 style={{ margin: 6 }}>El Oriente</h3>
             </div>
@@ -34,6 +36,13 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <p>&copy; 2026 BURGUERSOFT – EL ORIENTE. Todos los derechos reservados.</p>
+        <nav className="footer-legal" aria-label="Enlaces legales">
+          <Link to="/terminos">Términos y condiciones</Link>
+          <span aria-hidden="true">·</span>
+          <Link to="/privacidad">Política de privacidad</Link>
+          <span aria-hidden="true">·</span>
+          <Link to="/creditos">Créditos y licencias</Link>
+        </nav>
       </div>
     </footer>
   );

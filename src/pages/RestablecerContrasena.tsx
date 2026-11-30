@@ -97,7 +97,7 @@ export default function RestablecerContrasena() {
         </div>
         <p className="descripcion">Ingresa y confirma tu nueva contraseña.</p>
         <form onSubmit={handleSubmit} noValidate>
-          <h2>NUEVA CONTRASEÑA<span className="required-marker">*</span></h2>
+          <label htmlFor="password" className="auth-campo-label">NUEVA CONTRASEÑA<span className="required-marker">*</span></label>
           <div className="campo-password">
             <input
               type={show1 ? 'text' : 'password'}
@@ -131,7 +131,7 @@ export default function RestablecerContrasena() {
             ))}
           </ul>
 
-          <h2 style={{ marginTop: 18 }}>CONFIRMAR CONTRASEÑA<span className="required-marker">*</span></h2>
+          <label htmlFor="confirmar-password" className="auth-campo-label" style={{ marginTop: 18 }}>CONFIRMAR CONTRASEÑA<span className="required-marker">*</span></label>
           <div className="campo-password">
             <input
               type={show2 ? 'text' : 'password'}

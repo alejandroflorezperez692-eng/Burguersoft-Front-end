@@ -189,7 +189,9 @@ body:not(.dark-mode) .btn-regresar:active {
   object-fit: contain;
 }
 
-.card h2 {
+.card h2,
+.card label.auth-campo-label {
+  display: block;
   font-family: var(--font-cuerpo);
   font-size: var(--fs-xs);
   font-weight: 900;
@@ -2197,4 +2199,161 @@ body:not(.dark-mode) #registroForm .campo .custom-select-trigger.placeholder,
 body:not(.dark-mode) #registroForm .campo .custom-select-trigger:focus,
 body:not(.dark-mode) #registroForm .campo .custom-select-trigger.open {
   border: 1.5px solid var(--color-primario) !important;
+}
+
+/* ---------- Métodos de recuperación de contraseña ---------- */
+.rec-metodos {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.rec-metodos > h3 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--color-oscuro, #2c1810);
+}
+
+.rec-metodo {
+  border: 1px solid var(--border, #eadfd4);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: rgba(232, 130, 26, 0.04);
+}
+
+.rec-metodo-online {
+  border-left: 4px solid #16a34a;
+  background: rgba(22, 163, 74, 0.07);
+}
+
+.rec-metodo-offline {
+  border-left: 4px solid #b45309;
+  background: rgba(180, 83, 9, 0.07);
+}
+
+.rec-metodo-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.rec-metodo-cabecera strong {
+  font-size: 14px;
+}
+
+.rec-metodo-icono {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.rec-metodo-etiqueta {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #166534;
+  background: #dcfce7;
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+.rec-metodo-etiqueta-offline {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.rec-metodo p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.rec-metodo ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.rec-metodo-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.rec-metodo-enlaces a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #b45309;
+  border: 1px solid rgba(180, 83, 9, 0.35);
+  border-radius: 999px;
+  padding: 6px 12px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.rec-metodo-enlaces a:hover {
+  background: #b45309;
+  color: #fff;
+}
+
+body.dark-mode .rec-metodos > h3 {
+  color: #ffffff;
+}
+
+body.dark-mode .rec-metodo {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .rec-metodo-online {
+  border-left-color: #4ade80;
+  background: rgba(74, 222, 128, 0.1);
+}
+
+body.dark-mode .rec-metodo-offline {
+  border-left-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.1);
+}
+
+body.dark-mode .rec-metodo-etiqueta {
+  color: #052e16;
+  background: #86efac;
+}
+
+body.dark-mode .rec-metodo-etiqueta-offline {
+  color: #451a03;
+  background: #fcd34d;
+}
+
+body.dark-mode .rec-metodo-enlaces a {
+  color: #fcd34d;
+  border-color: rgba(252, 211, 77, 0.5);
+}
+
+body.dark-mode .rec-metodo-enlaces a:hover {
+  background: #fcd34d;
+  color: #451a03;
+}
+
+@media (max-width: 520px) {
+  .rec-metodo-etiqueta {
+    margin-left: 0;
+  }
 }

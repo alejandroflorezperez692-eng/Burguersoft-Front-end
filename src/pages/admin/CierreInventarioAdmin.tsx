@@ -321,7 +321,7 @@ export default function CierreInventarioAdmin() {
         observacion: observacion.trim() || null,
         conteos: contados.map((f) => ({ materia_prima_id: f.id, conteo_real: n(conteos[f.id]) })),
       });
-      showToast('Cierre guardado: el stock arranca desde el conteo real');
+      showToast('Cierre guardado: las existencias arrancan desde el conteo real');
       limpiarFiltrosConteo();
       load();
     } catch (e) {
@@ -557,7 +557,7 @@ export default function CierreInventarioAdmin() {
             </label>
             <label style={estiloEtiqueta}>
               Responsable
-              <SelectOscuro style={estiloFiltro} value={fResponsable} onChange={(e) => setFResponsable(e.target.value)}>
+              <SelectOscuro searchable searchPlaceholder="Buscar responsable…" style={estiloFiltro} value={fResponsable} onChange={(e) => setFResponsable(e.target.value)}>
                 <option value="">Todos</option>
                 {responsables.map((r) => <option key={r} value={r}>{r}</option>)}
               </SelectOscuro>

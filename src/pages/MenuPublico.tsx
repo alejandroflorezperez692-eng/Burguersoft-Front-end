@@ -122,7 +122,7 @@ export default function MenuPublico() {
       <HeroCarousel />
 
       <section className="promociones">
-        <h2>Nuestro Menú</h2>
+        <h2>Nuestro menú</h2>
         <p>Descubre todos nuestros productos, preparados al momento para ti.</p>
 
         {items !== null && disponibles.length > 0 && (

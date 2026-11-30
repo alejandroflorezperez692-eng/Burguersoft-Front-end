@@ -776,7 +776,7 @@
   font-size: var(--fs-3xl);
   font-weight: 900;
   color: var(--color-acento);
-  letter-spacing: 1.5px;
+  letter-spacing: normal;
   margin-bottom: 20px;
 }
 
@@ -937,6 +937,35 @@
   color: #ffffff;
 }
 
+.public-body .footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.public-body .footer-legal a {
+  color: #ffffff;
+  text-decoration: underline;
+  font-size: 0.78rem;
+}
+
+.public-body .footer-legal a:hover,
+.public-body .footer-legal a:focus-visible {
+  color: #e8821a;
+}
+
+body.dark-mode .public-body .footer-legal a {
+  color: #ffffff;
+}
+
+body.dark-mode .public-body .footer-legal a:hover,
+body.dark-mode .public-body .footer-legal a:focus-visible {
+  color: #e8821a;
+}
+
 /* ================================================= */
 /*                 RESPONSIVE                        */
 /* ================================================= */
@@ -953,6 +982,51 @@
 
   .public-body .nosotros-img {
     margin-right: 24px;
+  }
+}
+
+/* Pantallas medianas (portátiles pequeños y tabletas anchas):
+   el menú se desplaza en horizontal y no se monta encima del
+   nombre del local ni del perfil del usuario. */
+@media screen and (max-width: 1280px) and (min-width: 769px) {
+  .public-body header {
+    gap: 12px;
+    padding: 0 24px;
+  }
+
+  .public-body .header-left,
+  .public-body .header-right {
+    flex: 0 0 auto;
+    gap: 12px;
+  }
+
+  .public-body .logo {
+    width: 72px;
+    height: 72px;
+  }
+
+  .public-body .nom-local {
+    font-size: 21px;
+  }
+
+  .public-body .header-center {
+    flex: 1 1 0;
+    justify-content: flex-start;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .public-body .header-center::-webkit-scrollbar {
+    display: none;
+  }
+
+  .public-body .header-center a {
+    flex: 0 0 auto;
+    font-size: 14px;
+    letter-spacing: 0.7px;
+    padding: 7px 11px;
+    white-space: nowrap;
   }
 }
 
@@ -1781,9 +1855,9 @@ body:not(.dark-mode) .public-body .cart-cuando-opcion:focus-visible {
 .mp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
 .mp-full { grid-column: 1/-1; }
 .mp-field { display: flex; flex-direction: column; gap: 5px; }
-.mp-label { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #000; }
-.mp-req { color: #EF9F27; }
-.mp-hint { font-size: var(--fs-xs); color: #000000; margin-top: 2px; }
+.mp-label { font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #000; }
+.mp-req { color: #dc2626; }
+.mp-hint { font-size: 11px; color: #000000; margin-top: 2px; }
 .mp-panel input[type=text], .mp-panel input[type=email], .mp-panel input[type=password], .mp-panel input[type=tel], .mp-panel select {
   width: 100%; padding: 10px 13px; font-family: inherit; font-size: var(--fs-xs); color: #000; background: #ffffff; border: 1.5px solid var(--color-primario); border-radius: 10px; outline: none; appearance: none; -webkit-appearance: none; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; box-sizing: border-box;
 }

@@ -129,6 +129,58 @@ export default function RecuperarContrasena() {
             <button type="submit" className="btn-primario" disabled={loading || bloqueado || !captcha.respuesta}>
               {bloqueado ? `ESPERA ${bloqueo}s` : loading ? 'ENVIANDO…' : 'Enviar código de recuperación'}
             </button>
+
+            <div className="rec-metodos" aria-labelledby="rec-metodos-titulo">
+              <h3 id="rec-metodos-titulo">Métodos de recuperación</h3>
+
+              <div className="rec-metodo rec-metodo-online">
+                <div className="rec-metodo-cabecera">
+                  <span className="rec-metodo-icono" aria-hidden="true">✉️</span>
+                  <strong>En línea (necesitas internet)</strong>
+                  <span className="rec-metodo-etiqueta">Método activo</span>
+                </div>
+                <p>
+                  Te enviamos un <strong>código de 6 dígitos</strong> al correo
+                  electrónico registrado en tu cuenta. El código vence en 30
+                  minutos y admite máximo 3 intentos.
+                </p>
+                <ul>
+                  <li>Correo electrónico registrado: método principal y disponible.</li>
+                  <li>Correo alternativo o mensaje de texto (SMS): se habilitan desde soporte si no tienes acceso a tu correo principal.</li>
+                  <li>Si el código no llega, revisa la carpeta de correo no deseado y espera el tiempo indicado para solicitar otro.</li>
+                </ul>
+              </div>
+
+              <div className="rec-metodo rec-metodo-offline">
+                <div className="rec-metodo-cabecera">
+                  <span className="rec-metodo-icono" aria-hidden="true">🤝</span>
+                  <strong>Sin conexión o sin acceso al correo</strong>
+                  <span className="rec-metodo-etiqueta rec-metodo-etiqueta-offline">Alternativa</span>
+                </div>
+                <p>
+                  Si no tienes internet o perdiste el acceso a tu correo,
+                  comunícate con nosotros. Te verificaremos por un canal seguro.
+                </p>
+                <ul>
+                  <li><strong>Preguntas de seguridad:</strong> validación de datos personales registrados (documento, teléfono y nombre).</li>
+                  <li><strong>Código temporal:</strong> el equipo de soporte genera uno y te lo entrega por el canal acordado.</li>
+                  <li><strong>Restablecimiento por administrador:</strong> el administrador puede asignarte una contraseña provisional desde el módulo Usuarios.</li>
+                  <li><strong>Datos de soporte:</strong> WhatsApp, correo electrónico y el formulario de Contáctanos.</li>
+                </ul>
+                <div className="rec-metodo-enlaces">
+                  <a
+                    href="https://wa.link/h48kng"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WhatsApp 311 538 7534
+                  </a>
+                  <a href="mailto:burguersoft@gmail.com">burguersoft@gmail.com</a>
+                  <Link to="/contactanos">Ir a Contáctanos</Link>
+                </div>
+              </div>
+            </div>
+
             <p className="descripcion-recuperacion">¿No puedes cambiar la contraseña?</p>
             <div className="separador-contenedor">
               <div className="linea" />

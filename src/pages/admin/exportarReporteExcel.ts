@@ -1,4 +1,5 @@
 import type { Row, Workbook, Worksheet } from 'exceljs';
+import { agregarPortada } from '../../utils/portadaExcel';
 
 
 export interface VentaExport {
@@ -139,9 +140,14 @@ export async function exportarReporteExcel(op: OpcionesReporte) {
   const hayC = compras.length > 0;
 
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'Reportes';
+  wb.creator = 'Burguersoft';
   wb.created = new Date();
 
+  await agregarPortada(
+    wb,
+    'Reporte general de ventas, compras y márgenes',
+    `Periodo: ${op.desde} a ${op.hasta}`,
+  );
 
   const wsRes = wb.addWorksheet('Resumen');
   wsRes.views = [{ showGridLines: false }];
@@ -488,7 +494,7 @@ export async function exportarReporteExcel(op: OpcionesReporte) {
 
   
   if (hayP) {
-    seccion('Productos más vendidos (top 10)');
+    seccion('Productos más vendidos (10 primeros)');
     tabla(
       ['Producto', 'Unidades', 'Total vendido'],
       productos.slice(0, 10),
@@ -557,8 +563,8 @@ export async function exportarReporteExcel(op: OpcionesReporte) {
         [undefined, FMT_MONEDA, FMT_PCT]
       );
     };
-    topDetalle('Insumos con más gasto (top 10)', 'Insumo', paresInsumo, 'C');
-    topDetalle('Marcas / proveedores con más gasto (top 10)', 'Marca', paresMarca, 'D');
+    topDetalle('Insumos con más gasto (10 primeros)', 'Insumo', paresInsumo, 'C');
+    topDetalle('Marcas o proveedores con más gasto (10 primeros)', 'Marca', paresMarca, 'D');
   }
 
   

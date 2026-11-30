@@ -10,7 +10,7 @@ export default function TerminosCondiciones() {
   return (
     <AuthLayout regresarA="/registro">
       <div className="legal-page">
-        <h1 className="legal-titulo">TÉRMINOS Y CONDICIONES DE USO</h1>
+        <h1 className="legal-titulo">Términos y condiciones de uso</h1>
         <p>
           Bienvenido a Burguersoft. Al registrarte y usar nuestra plataforma aceptas los
           siguientes términos y condiciones. Si no estás de acuerdo, no utilices el servicio.

@@ -1,5 +1,6 @@
 
 import type { Row, Workbook, Worksheet } from 'exceljs';
+import { agregarPortada } from './portadaExcel';
 
 /* ---------- Tipos ---------- */
 export interface InsumoExport {
@@ -168,8 +169,14 @@ export async function exportarHistorialInsumoExcel(op: {
   const unidad = insumo.unidad_medida ? ` (${insumo.unidad_medida})` : '';
 
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'Reportes';
+  wb.creator = 'Burguersoft';
   wb.created = new Date();
+
+  await agregarPortada(
+    wb,
+    `Historial de insumo · ${insumo.nombre}`,
+    'Compras y cierres de inventario del insumo',
+  );
 
   /* ===== Resumen (va primero) ===== */
   const wsRes = wb.addWorksheet('Resumen');
@@ -215,7 +222,7 @@ export async function exportarHistorialInsumoExcel(op: {
   dato('Tipo', insumo.tipo || '—');
   dato('Proveedor', insumo.proveedor || '—');
   dato('Estado', insumo.estado || '—');
-  dato(`Stock actual${unidad}`, num(insumo.cantidad), FMT_NUM);
+  dato(`Existencias actuales${unidad}`, num(insumo.cantidad), FMT_NUM);
   dato('Precio por unidad', num(insumo.valor), FMT_MONEDA);
   dato('Valor total en inventario', Math.round(num(insumo.valor) * num(insumo.cantidad)), FMT_MONEDA);
   f++;
@@ -278,7 +285,7 @@ export async function exportarHistorialInsumoExcel(op: {
   const cabeceras = [
     'Período', 'Desde', 'Hasta',
     '# Compras', `Cantidad${unidad}`, 'Total gastado',
-    'Stock inicial', 'Esperado', 'Conteo real', 'Diferencia',
+    'Existencias iniciales', 'Esperado', 'Conteo real', 'Diferencia',
     'Registró', 'Observación',
   ];
   const hRow = wsV.getRow(2);
@@ -324,7 +331,7 @@ export async function exportarHistorialInsumoExcel(op: {
       } else {
         wsV.mergeCells(`G${r.number}:J${r.number}`);
         const c = wsV.getCell(`G${r.number}`);
-        c.value = `Pendiente de cierre · stock actual ${num(insumo.cantidad).toLocaleString('es-CO')}${insumo.unidad_medida ? ` ${insumo.unidad_medida}` : ''}`;
+        c.value = `Pendiente de cierre · existencias actuales ${num(insumo.cantidad).toLocaleString('es-CO')}${insumo.unidad_medida ? ` ${insumo.unidad_medida}` : ''}`;
         c.font = { italic: true, color: { argb: 'FF8C7B67' } };
         c.alignment = { horizontal: 'center' };
       }

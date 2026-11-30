@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { LifeBuoy } from 'lucide-react';
 import PublicHeader from '../components/PublicHeader';
 import Footer from '../components/Footer';
+import ManualesDescarga from '../components/ManualesDescarga';
+import '../styles/public.css';
 import '../styles/ayuda.css';
 
 const TEMAS = [
@@ -36,6 +38,12 @@ export default function AyudaCliente() {
             </p>
           </div>
         </section>
+
+        <ManualesDescarga
+          visibles={['cliente']}
+          titulo="Manual del cliente"
+          descripcion="Lleva la guía completa de la tienda virtual contigo, en formato PDF."
+        />
 
         <div className="ayuda-temas">
           <section className="ayuda-seccion" id="ayuda-menu">
@@ -110,10 +118,10 @@ export default function AyudaCliente() {
                     <li>Revisa los datos de tu pedido. Para domicilio, completa la dirección y el barrio; puedes usar tu ubicación actual o escribirlos manualmente.</li>
                     <li>Verifica tus datos y agrega un teléfono de contacto. Si necesitas otros datos en la factura, desmarca la opción de usar tu información.</li>
                     <li>Escoge pago por <strong>Nequi</strong>, <strong>Daviplata</strong>, <strong>Bancolombia</strong> o <strong>efectivo contra entrega</strong>.</li>
-                    <li>Selecciona <strong>Pagar ahora</strong>. Si pagaste con <strong>Nequi</strong>, <strong>Daviplata</strong> o <strong>Bancolombia</strong>, envía el comprobante por el chat de WhatsApp que se abre al confirmar el pedido.</li>
+                    <li>Selecciona <strong>Pagar ahora</strong>. Si pagaste con <strong>Nequi</strong>, <strong>Daviplata</strong> o <strong>Bancolombia</strong>, envía el comprobante por la conversación de WhatsApp que se abre al confirmar el pedido.</li>
                   </ol>
                   <p className="ayuda-nota">
-                    Si el navegador bloquea WhatsApp, usa el botón para volver a abrir el chat en la pantalla de confirmación. La factura también puede enviarse al correo mostrado allí.
+                    Si el navegador bloquea WhatsApp, usa el botón para volver a abrir la conversación en la pantalla de confirmación. La factura también puede enviarse al correo mostrado allí.
                   </p>
                   <Link className="ayuda-enlace" to="/checkout">Ir a finalizar pedido <span aria-hidden="true" /></Link>
                 </div>

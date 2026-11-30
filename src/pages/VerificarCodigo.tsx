@@ -204,6 +204,7 @@ export default function VerificarCodigo() {
                 disabled={bloqueado || loading || exito}
                 value={d}
                 className={`otp-slot${d ? ' otp-slot--lleno' : ''}${exito ? ' otp-slot--ok' : ''}`}
+                aria-label={`Dígito ${i + 1} de 6 del código de verificación`}
                 onChange={(e) => setDigito(i, e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === 'Backspace' && !digitos[i] && i > 0) inputsRef.current[i - 1]?.focus();
