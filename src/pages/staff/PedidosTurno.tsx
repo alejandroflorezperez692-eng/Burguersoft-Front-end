@@ -586,11 +586,10 @@ export default function PedidosTurno() {
         texto: v.tipo_entrega === 'Domicilio' ? 'Entregar al domiciliario' : 'Entregar al cliente',
       };
     }
-        
     if (vista === 'cajero' && accion && accion.sig === 'Pagado' && yaPagado(v)) {
       accion = { ...accion, texto: 'Cerrar pedido' };
     }
-    
+
     const esOcupado = ocupadoId === v.id;
     const min = minutosDesde(v.fecha_programada ?? v.fecha ?? '');
     const enMesa = v.tipo_entrega === 'Consumir' && !!v.mesa;
@@ -607,14 +606,15 @@ export default function PedidosTurno() {
         : undefined;
 
     const estadoTerminal = ['Cancelado', 'Rechazada', 'Reembolsada'].includes(v.estado ?? '');
+    const yaEmpezoPreparacion = ['En preparación', 'Preparado', 'Servido', 'Pendiente de pago', 'Pagado'].includes(v.estado ?? '');
     const tActual = transiciones?.[v.estado ?? ''];
     const permiteRechazo = !!tActual && (tActual.directas.includes('Rechazada') || tActual.con_motivo.includes('Rechazada'));
     
     let puedeRechazar = false;
-    if (!estadoTerminal && permiteRechazo) {
+    if (!estadoTerminal && !yaEmpezoPreparacion && permiteRechazo) {
       if (rol === 'admin') {
         puedeRechazar = true;
-      } else if (rol === 'cocinero' && ['Recepcionado', 'En preparación'].includes(v.estado ?? '')) {
+      } else if (rol === 'cocinero' && v.estado === 'Recepcionado') {
         puedeRechazar = true;
       }
     }
