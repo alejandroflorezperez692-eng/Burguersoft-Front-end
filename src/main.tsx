@@ -7,6 +7,8 @@ import './styles/responsive.css';
 import './styles/claro-fixes.css';
 import './styles/X-centradas.css';
 import './styles/oscuro-fixes.css';
+import './styles/enlaces-hover.css';
+import ProveedorModalLegal from './components/ProveedorModalLegal.tsx';
 import { AuthProvider } from './context/AuthContext.tsx';
 import { CartProvider } from './context/CartContext.tsx';
 
@@ -29,7 +31,9 @@ createRoot(document.getElementById('root')!).render(
   <BrowserRouter>
     <AuthProvider>
       <CartProvider>
-        <App />
+        <ProveedorModalLegal>
+          <App />
+        </ProveedorModalLegal>
       </CartProvider>
     </AuthProvider>
   </BrowserRouter>,

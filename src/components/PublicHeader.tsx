@@ -10,6 +10,7 @@ import AdminLoading from './AdminLoading';
 import Breadcrumb from './Breadcrumb';
 import { normalizarRol } from '../utils/roles';
 import ConfirmarSalida from './ConfirmarSalida';
+import { LogOut as LogOutIcon } from 'lucide-react';
 
 export default function PublicHeader() {
   const { isAuthenticated, user, logout } = useAuth();
@@ -143,7 +144,7 @@ export default function PublicHeader() {
                     </span>
                     Mis compras
                   </button>
-                  <button type="button" className="cerrar-sesion" data-tooltip="Cerrar sesión" onClick={() => { setMenuAbierto(false); setConfirmarSalida(true); }}>
+                  <button type="button" className="cerrar-sesion" data-tooltip="Cerrar sesión" onClick={() => { setMenuAbierto(false); setConfirmarSalida(true); }}><LogOutIcon size={16} className="btn-ico" aria-hidden="true" />
                     <span style={{ width: 18, height: 18, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>↪</span>
 
                     Cerrar sesión
@@ -156,8 +157,10 @@ export default function PublicHeader() {
               <button
                 type="button"
                 className="btn-sesion"
+                aria-label="Iniciar sesión"
+                data-tooltip="Iniciar sesión"
               >
-                <img src={iconoPersona} alt="Iniciar sesión" />
+                <img src={iconoPersona} alt="" />
               </button>
             </Link>
           )}

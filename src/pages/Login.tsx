@@ -1,5 +1,6 @@
 ﻿import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Eye, EyeOff, LogIn as LogInIcon } from 'lucide-react';
 import AuthLayout from '../layouts/AuthLayout';
 import { useAuth } from '../hooks/useAuth';
 import AdminLoading from '../components/AdminLoading';
@@ -188,11 +189,12 @@ export default function Login() {
             <button
               type="button"
               className="boton-mostrar-password"
+              data-tooltip={mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
               onClick={() => setMostrarPassword((visible) => !visible)}
               aria-label={mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
               title={mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
             >
-              {mostrarPassword ? 'Ocultar' : 'Mostrar'}
+              {mostrarPassword ? <EyeOff size={16} /> : <Eye size={16} />}
             </button>
           </div>
 
@@ -212,6 +214,7 @@ export default function Login() {
           />
 
           <button type="submit" className="btn-primario" disabled={loading || !captcha.respuesta || segundosRestantes > 0}>
+            <LogInIcon size={16} className="btn-ico" aria-hidden="true" />
             {segundosRestantes > 0 ? `ESPERA ${segundosRestantes}s` : loading ? 'INGRESANDO…' : 'INICIAR SESIÓN'}
           </button>
 
@@ -263,6 +266,11 @@ export default function Login() {
             ¿No tienes una cuenta?
             <Link to="/registro">Crear cuenta</Link>
           </div>
+
+          <p className="auth-aviso-legal">
+            Al iniciar sesión o continuar con Google aceptas los{' '}
+            <Link to="/politica-legal" target="_blank" rel="noopener noreferrer" className="auth-legal-link">Términos, Datos Personales y Condiciones de Uso</Link>.
+          </p>
         </form>
       </div>
     </AuthLayout>

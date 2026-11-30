@@ -5,6 +5,8 @@ import { useEscape } from '../hooks/useEscape';
 import { mensajeError } from '../utils/errores';
 import { comprimirImagen } from '../utils/comprimirImagen';
 import AdminLoading from './AdminLoading';
+import Boton from './Boton';
+import { Upload as UploadIcon } from 'lucide-react';
 import '../styles/comprobante-modal.css';
 
 interface ComprobanteModalProps {
@@ -143,15 +145,22 @@ export default function ComprobanteModal({
           {error && <div className="comprobante-modal-error">{error}</div>}
 
           <div className="comprobante-modal-actions">
-            <button type="button" className="comprobante-modal-btn cancelar" onClick={onClose} disabled={enviando}>
+            <Boton
+              variante="cancelar"
+              type="button"
+              className="comprobante-modal-btn cancelar"
+              onClick={onClose}
+              disabled={enviando}
+            >
               Cancelar
-            </button>
+            </Boton>
             <button
               type="button"
               className="comprobante-modal-btn subir"
               onClick={() => void enviar(archivo)}
               disabled={enviando || !archivo}
             >
+              <UploadIcon size={16} className="btn-ico" aria-hidden="true" />
               {enviando ? 'Verificando con IA…' : error ? 'Reintentar' : 'Subir comprobante'}
             </button>
           </div>

@@ -186,8 +186,8 @@ export default function SelectOscuro(props: SelectOscuroProps) {
     else abrir();
   };
 
-  const alTeclear = (e: ReactKeyboardEvent<HTMLSelectElement>) => {
-    onKeyDown?.(e);
+  const alTeclear = (e: ReactKeyboardEvent<HTMLElement>) => {
+    onKeyDown?.(e as ReactKeyboardEvent<HTMLSelectElement>);
     if (e.defaultPrevented) return;
 
     if (!panel) {
