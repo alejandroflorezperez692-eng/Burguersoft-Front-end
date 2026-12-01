@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import apiClient from '../../api/client';
 import proveedorFallback from '../../assets/img/marca-comercial.png';
 import AdminLoading from '../../components/AdminLoading';
@@ -10,8 +10,9 @@ import { normalizarRol } from '../../utils/roles';
 import { mensajeError } from '../../utils/errores';
 import SelectOscuro from '../../components/SelectOscuro';
 import Paginacion, { paginar } from '../../components/Paginacion';
+import DataTable, { type DataTableColumn } from '../../components/DataTable';
 import Boton from '../../components/Boton';
-import { Save as SaveIcon, Trash2 as Trash2Icon } from 'lucide-react';
+import { Trash2 as Trash2Icon } from 'lucide-react';
 
 interface Proveedor {
   id: number;
@@ -40,6 +41,26 @@ export default function ProveedoresAdmin() {
 
   const [modal, setModal] = useState(false);
   const [form, setForm] = useState(empty);
+  const [archivo, setArchivo] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
+
+  const limpiarLogo = () => {
+    setArchivo(null);
+    setPreview(null);
+    if (fileRef.current) fileRef.current.value = '';
+  };
+
+  const elegirLogo = (e: ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    if (!f.type.startsWith('image/')) { showToast('El archivo debe ser una imagen (PNG, JPG o WEBP)', true); e.target.value = ''; return; }
+    if (f.size > 4 * 1024 * 1024) { showToast('La imagen no puede pesar más de 4 MB', true); e.target.value = ''; return; }
+    setArchivo(f);
+    setPreview(URL.createObjectURL(f));
+  };
   const [editId, setEditId] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [detalle, setDetalle] = useState<Proveedor | null>(null);
@@ -111,9 +132,10 @@ const load = async (silencioso = false) => {
 
   const { visibles: proveedoresPagina, paginaActual: paginaProveedores } = paginar(filtered, pagina);
 
-  const openNew = () => { setForm(empty); setEditId(null); setIntentado(false); setModal(true); };
+  const openNew = () => { setForm(empty); limpiarLogo(); setEditId(null); setIntentado(false); setModal(true); };
 
   const openEdit = (m: Proveedor) => {
+    limpiarLogo();
     setForm({
       nombre: m.nombre,
       img: m.img,
@@ -136,7 +158,7 @@ const load = async (silencioso = false) => {
 
   const errores = {
     nombre: !form.nombre.trim(),
-    img: !form.img.trim(),
+    img: !form.img.trim() && !archivo,
     telefono: form.telefono.replace(/\D/g, '').length < 7 || form.telefono.replace(/\D/g, '').length > 10,
     correo: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.correo.trim()),
     nit: !editId && ![8, 9].includes(soloNitNum(form.nit).length),
@@ -148,17 +170,28 @@ const load = async (silencioso = false) => {
   const save = async () => {
     setIntentado(true);
     if (errores.nombre) { showToast('El nombre es obligatorio', true); return; }
-    if (errores.img) { showToast('El logotipo (URL) es obligatorio', true); return; }
+    if (errores.img) { showToast('Selecciona el logo del proveedor', true); return; }
     if (errores.telefono) { showToast('Escribe un teléfono válido (entre 7 y 10 dígitos, celular o línea fija)', true); return; }
     if (errores.correo) { showToast('Escribe un correo válido', true); return; }
     if (errores.nit) { showToast('El NIT debe tener 8 o 9 dígitos (sin contar el dígito de verificación)', true); return; }
     try {
       if (editId) {
-        const { nit: _nit, ...body } = form;
-        await apiClient.put(`/marcas/${editId}`, { ...body, nombre: body.nombre.trim(), img: body.img.trim(), telefono: body.telefono.trim(), correo: body.correo.trim() });
+        const fd = new FormData();
+        fd.append('nombre', form.nombre.trim());
+        fd.append('telefono', form.telefono.trim());
+        fd.append('correo', form.correo.trim());
+        if (archivo) fd.append('imagen', archivo); else fd.append('img', form.img.trim());
+        fd.append('_method', 'PUT');
+        await apiClient.post(`/marcas/${editId}`, fd, { headers: { 'Content-Type': 'multipart/form-data' } });
         showToast('Proveedor actualizado correctamente');
       } else {
-        await apiClient.post('/marcas', { ...form, nombre: form.nombre.trim(), img: form.img.trim(), telefono: form.telefono.trim(), correo: form.correo.trim(), nit: Number(soloNitNum(form.nit)) });
+        const fd = new FormData();
+        fd.append('nombre', form.nombre.trim());
+        fd.append('telefono', form.telefono.trim());
+        fd.append('correo', form.correo.trim());
+        fd.append('nit', String(Number(soloNitNum(form.nit))));
+        if (archivo) fd.append('imagen', archivo);
+        await apiClient.post('/marcas', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
         showToast('Proveedor creado correctamente');
       }
       setModal(false);
@@ -204,6 +237,64 @@ const load = async (silencioso = false) => {
     [modal, () => setModal(false)],
     [!!detalle, closeDetail],
   ]);
+
+  const columnas: DataTableColumn<Proveedor>[] = [
+    {
+      id: 'proveedor',
+      header: 'Proveedor',
+      accessor: (m) => m.nombre ?? '',
+      cell: (m) => (
+        <div className="mn-table-prod">
+          <div className="mn-table-img">
+            <img
+              src={m.img || proveedorFallback}
+              alt={m.nombre}
+              loading="lazy"
+              decoding="async"
+              style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+              onError={(e) => { (e.target as HTMLImageElement).src = proveedorFallback; }}
+            />
+          </div>
+          <strong>{m.nombre}</strong>
+        </div>
+      ),
+    },
+    {
+      id: 'nit',
+      header: 'NIT',
+      accessor: (m) => m.nit ?? '',
+      cell: (m) => m.nit || '—',
+    },
+    {
+      id: 'telefono',
+      header: 'Teléfono',
+      accessor: (m) => m.telefono ?? '',
+      cell: (m) => m.telefono || '—',
+    },
+    {
+      id: 'correo',
+      header: 'Correo',
+      accessor: (m) => m.correo ?? '',
+      cell: (m) => m.correo || '—',
+    },
+    ...(esAdmin
+      ? [{
+          id: 'acciones',
+          header: 'Acciones',
+          accessor: () => '',
+          sortable: false,
+          searchable: false,
+          exportable: false,
+          align: 'center' as const,
+          cell: (m: Proveedor) => (
+            <div className="mn-table-actions">
+              <button type="button" className="mn-btn-edit" onClick={() => openEdit(m)} data-tooltip="Editar">Editar</button>
+              <button type="button" className="mn-btn-del" onClick={() => pedirEliminar(m.id)} data-tooltip="Eliminar">Eliminar</button>
+            </div>
+          ),
+        }]
+      : []),
+  ];
 
   return (
     <div className="page-inner proveedores-page">
@@ -293,55 +384,19 @@ const load = async (silencioso = false) => {
       {loading ? (
         <AdminLoading area texto="Cargando proveedores" subtexto="Listando tus proveedores" />
       ) : vista === 'lista' ? (
-        filtered.length === 0 ? (
-          <div className="empty-state">No se encontraron proveedores</div>
-        ) : (
-          <div className="mn-table-wrap">
-            <table className="mn-table">
-              <thead>
-                <tr>
-                  <th>Proveedor</th>
-                  <th>NIT</th>
-                  <th>Teléfono</th>
-                  <th>Correo</th>
-                  <th className="th-acciones">Acciones</th>
-                </tr>
-              </thead>
-              <tbody>
-                {proveedoresPagina.map((m) => (
-                  <tr key={m.id}>
-                    <td>
-                      <div className="mn-table-prod">
-                        <div className="mn-table-img">
-                          <img
-                            src={m.img || proveedorFallback}
-                            alt={m.nombre}
-                            loading="lazy"
-                            decoding="async"
-                            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                            onError={(e) => { (e.target as HTMLImageElement).src = proveedorFallback; }}
-                          />
-                        </div>
-                        <strong>{m.nombre}</strong>
-                      </div>
-                    </td>
-                    <td>{m.nit || '—'}</td>
-                    <td>{m.telefono || '—'}</td>
-                    <td>{m.correo || '—'}</td>
-                    <td>
-                      {esAdmin && (
-                        <div className="mn-table-actions">
-                          <Boton variante="editar" type="button" className="mn-btn-edit" onClick={() => openEdit(m)} data-tooltip="Editar">Editar</Boton>
-                          <Boton variante="eliminar" type="button" className="mn-btn-del" onClick={() => pedirEliminar(m.id)} data-tooltip="Eliminar">Eliminar</Boton>
-                        </div>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )
+        <DataTable
+          columnas={columnas}
+          datos={filtered}
+          obtenerId={(m) => m.id}
+          tituloExportar="Listado de Proveedores"
+          archivoExportar="proveedores"
+          etiqueta="proveedor"
+          etiquetaPlural="proveedores"
+          busqueda={false}
+          ordenInicial={[{ id: 'proveedor', desc: false }]}
+          mensajeVacio="No se encontraron proveedores"
+          minWidth={760}
+        />
       ) : (
         <div className="marcas-grid">
           {proveedoresPagina.map((m) => (
@@ -369,7 +424,7 @@ const load = async (silencioso = false) => {
         </div>
       )}
 
-      {!loading && filtered.length > 0 && (
+      {!loading && vista === 'tarjetas' && filtered.length > 0 && (
         <Paginacion
           total={filtered.length}
           pagina={paginaProveedores}
@@ -410,86 +465,105 @@ const load = async (silencioso = false) => {
       </div>
 
       {modal && (
-        <div className="modal-overlay open" onClick={() => setModal(false)}>
-          <div className="modal-box" style={{ maxWidth: 560, padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }} onClick={(e) => e.stopPropagation()}>
-            <div style={{ background: 'var(--text-900)', padding: '18px 28px', flexShrink: 0 }}>
-              <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 700, margin: 0, color: 'var(--surface)' }}>{editId ? 'Editar proveedor' : 'Nuevo proveedor'}</h3>
-              <button type="button" className="mn-form-cerrar" onClick={() => setModal(false)} aria-label="Cerrar">×</button>
-            </div>
-            <div style={{ padding: '24px 32px 28px', overflowY: 'auto', flex: 1, minHeight: 0 }}>
-
-            <div className="form-group" style={{ marginBottom: 14 }}>
-              <label htmlFor="prov-nombre">Nombre <span className="mn-req">*</span></label>
-              <input id="prov-nombre" style={bordeError(errores.nombre)} value={form.nombre} required minLength={2} maxLength={80} onChange={(e) => setForm({ ...form, nombre: e.target.value })} placeholder="Ej. Postobón" />
-            </div>
-
-            <div style={{ display: 'flex', gap: 14, alignItems: 'flex-end', marginBottom: 14 }}>
-              <div
-                className="logo-preview-wrap"
-                style={{ width: 84, height: 84, minHeight: 0, padding: 6, marginBottom: 0, flexShrink: 0 }}
-              >
-                {form.img ? (
-                  <img
-                    src={form.img}
-                    alt="Vista previa"
-                    style={{ maxHeight: 70 }}
-                    onError={(e) => { (e.target as HTMLImageElement).src = proveedorFallback; }}
-                  />
-                ) : (
-                  <span style={{ color: 'var(--text-400)', fontSize: 11 }}>Sin logotipo</span>
-                )}
+        <div className="mn-modal-overlay" onClick={() => setModal(false)}>
+          <div
+            className="mn-modal-box"
+            style={{ maxWidth: 980, width: '95%', maxHeight: '92vh', overflowY: 'auto', padding: 0, textAlign: 'left' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mn-form-panel" style={{ marginBottom: 0, border: 0, boxShadow: 'none' }}>
+              <div className="mn-form-header">
+                <h3>{editId ? 'Editar proveedor' : 'Nuevo proveedor'}</h3>
+                <button type="button" className="mn-form-cerrar" onClick={() => setModal(false)} aria-label="Cerrar">×</button>
               </div>
-              <div className="form-group" style={{ marginBottom: 0, flex: 1 }}>
-                <label htmlFor="prov-img">Logotipo (URL) <span className="mn-req">*</span></label>
-                <input id="prov-img" style={bordeError(errores.img)} type="url" value={form.img} required maxLength={500} onChange={(e) => setForm({ ...form, img: e.target.value })} placeholder="https://..." />
-              </div>
-            </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
-              <div className="form-group" style={{ marginBottom: 0 }}>
-                <label htmlFor="prov-telefono">Teléfono <span className="mn-req">*</span></label>
-                <input
-                  id="prov-telefono"
-                  style={bordeError(errores.telefono)}
-                  type="tel"
-                  inputMode="numeric"
-                  required
-                  minLength={7}
-                  maxLength={10}
-                  pattern="[0-9]{7,10}"
-                  title="Entre 7 y 10 dígitos"
-                  placeholder="Ej. 3001234567"
-                  value={form.telefono}
-                  onChange={(e) => setForm({ ...form, telefono: e.target.value.replace(/\D/g, '').slice(0, 10) })}
-                />
-              </div>
-              <div className="form-group" style={{ marginBottom: 0 }}>
-                <label htmlFor="prov-correo">Correo <span className="mn-req">*</span></label>
-                <input id="prov-correo" style={bordeError(errores.correo)} type="email" required maxLength={150} value={form.correo} onChange={(e) => setForm({ ...form, correo: e.target.value })} />
-              </div>
-            </div>
+              <div className="mn-form-body">
+                <div className="mn-form-grid">
+                  <div className="mn-form-left">
+                    <div className="mn-field">
+                      <label>Nombre <span className="mn-req">*</span></label>
+                      <input style={bordeError(errores.nombre)} value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} placeholder="Ej. Postobón" />
+                    </div>
 
-            {!editId && (
-              <div className="form-group" style={{ marginBottom: 14, maxWidth: 260 }}>
-                <label htmlFor="prov-nit">NIT <span className="mn-req">*</span></label>
-                <input
-                  id="prov-nit"
-                  style={bordeError(errores.nit)}
-                  inputMode="numeric"
-                  pattern="[0-9\-]*"
-                  maxLength={11}
-                  required
-                  placeholder="Ej. 830047819-9"
-                  value={form.nit}
-                  onChange={(e) => setForm({ ...form, nit: limpiarNit(e.target.value) })}
-                />
-              </div>
-            )}
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+                      <div className="mn-field">
+                        <label>Teléfono <span className="mn-req">*</span></label>
+                        <input
+                          style={bordeError(errores.telefono)}
+                          inputMode="numeric"
+                          maxLength={10}
+                          placeholder="Ej. 3001234567"
+                          value={form.telefono}
+                          onChange={(e) => setForm({ ...form, telefono: e.target.value.replace(/\D/g, '').slice(0, 10) })}
+                        />
+                      </div>
+                      <div className="mn-field">
+                        <label>Correo <span className="mn-req">*</span></label>
+                        <input style={bordeError(errores.correo)} type="email" value={form.correo} onChange={(e) => setForm({ ...form, correo: e.target.value })} />
+                      </div>
+                    </div>
 
-            <div className="modal-actions">
-              <Boton variante="cancelar" type="button" className="btn-cancel" onClick={() => setModal(false)}>Cancelar</Boton>
-              <button type="button" className="btn-save" onClick={save}><SaveIcon size={16} className="btn-ico" aria-hidden="true" />{editId ? 'Actualizar' : 'Crear'}</button>
-            </div>
+                    {!editId && (
+                      <div className="mn-field" style={{ maxWidth: 260 }}>
+                        <label>NIT <span className="mn-req">*</span></label>
+                        <input
+                          style={bordeError(errores.nit)}
+                          inputMode="numeric"
+                          maxLength={11}
+                          placeholder="Ej. 830047819-9"
+                          value={form.nit}
+                          onChange={(e) => setForm({ ...form, nit: limpiarNit(e.target.value) })}
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="mn-form-right">
+                    <div className="mn-field">
+                      <label>Logo <span className="mn-req">*</span></label>
+                      <div
+                        className={`mn-upload${preview || form.img ? ' has-img' : ''}`}
+                        style={bordeError(errores.img)}
+                        onClick={() => fileRef.current?.click()}
+                      >
+                        {preview || form.img ? (
+                          <img
+                            className="mn-upload-img"
+                            src={preview ?? form.img}
+                            alt="Vista previa"
+                            onError={(e) => { (e.target as HTMLImageElement).src = proveedorFallback; }}
+                          />
+                        ) : (
+                          <div className="mn-upload-empty">
+                            <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor"
+                              strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <rect x="3" y="3" width="18" height="18" rx="3" />
+                              <circle cx="8.5" cy="8.5" r="1.5" />
+                              <path d="M21 15l-5-5L5 21" />
+                            </svg>
+                            <strong>Haz clic para subir una imagen</strong>
+                            <small>PNG, JPG o WEBP · máx. 4 MB</small>
+                          </div>
+                        )}
+                      </div>
+                      <div className="mn-upload-bar">
+                        <span className="mn-upload-name">
+                          {archivo ? archivo.name : form.img ? 'Logo actual' : 'Ningún archivo seleccionado'}
+                        </span>
+                        <button type="button" className="mn-btn-pick" onClick={() => fileRef.current?.click()}>
+                          {preview || form.img ? 'Cambiar' : 'Seleccionar'}
+                        </button>
+                      </div>
+                      <input ref={fileRef} className="mn-file-input" type="file" accept="image/*" onChange={elegirLogo} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mn-form-footer">
+                <button type="button" className="mn-btn-submit" onClick={save}>{editId ? 'Actualizar' : 'Guardar Proveedor'}</button>
+                <button type="button" className="mn-btn-cancel" onClick={() => setModal(false)}>Cancelar</button>
+              </div>
             </div>
           </div>
         </div>

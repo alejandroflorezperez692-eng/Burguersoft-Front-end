@@ -3,13 +3,13 @@ import { validarCamposVisibles } from '../../utils/validarCampos';
 import axios from 'axios';
 import apiClient from '../../api/client';
 import AdminLoading from '../../components/AdminLoading';
-import Paginacion, { paginar } from '../../components/Paginacion';
+import DataTable, { type DataTableColumn } from '../../components/DataTable';
 import { useToast } from '../../components/Toast';
 import { Eye, EyeOff } from 'lucide-react';
 import { MENSAJE_DESCONOCIDO, mensajeSeguro } from '../../utils/errores';
 import { useEscape } from '../../hooks/useEscape';
 import Boton from '../../components/Boton';
-import { Cloud as CloudIcon, CloudDownload as CloudDownloadIcon, CloudUpload as CloudUploadIcon, Database as DatabaseIcon, FolderOpen as FolderOpenIcon, RotateCcw as RotateCcwIcon, Unplug as UnplugIcon } from 'lucide-react';
+import { Cloud as CloudIcon, Database as DatabaseIcon, FolderOpen as FolderOpenIcon, RotateCcw as RotateCcwIcon, Unplug as UnplugIcon } from 'lucide-react';
 
 const BACKUPS_CSS = `
 .bk-pw{position:relative}
@@ -183,9 +183,6 @@ export default function BackupsAdmin() {
   const [loading, setLoading] = useState(true);
 
 
-  const [pagina, setPagina] = useState(1);
-
- 
   const [modalGen, setModalGen] = useState(false);
   const [passGen, setPassGen] = useState('');
   const [verPassGen, setVerPassGen] = useState(false);
@@ -198,7 +195,7 @@ export default function BackupsAdmin() {
   const [verRestorePass, setVerRestorePass] = useState(false);
   const [restaurando, setRestaurando] = useState(false);
 
- 
+
   const [descargandoId, setDescargandoId] = useState<number | null>(null);
   const [subiendoDrive, setSubiendoDrive] = useState<number | null>(null);
 
@@ -207,7 +204,7 @@ export default function BackupsAdmin() {
   const [subirAlGenerar, setSubirAlGenerar] = useState(false);
   const [desconectando, setDesconectando] = useState(false);
 
-  
+
   const [modalDrive, setModalDrive] = useState(false);
   useEscape([
     [modalGen && !generando, () => setModalGen(false)],
@@ -222,9 +219,6 @@ export default function BackupsAdmin() {
       .toLowerCase()
       .includes(buscar.toLowerCase())
   );
-
-
-  const { visibles: copiasVisibles, paginaActual } = paginar(filteredItems, pagina);
 
   const load = () => {
     return Promise.all([
@@ -283,7 +277,7 @@ export default function BackupsAdmin() {
     return { texto: lista[0] ?? '—', titulo: lista[0] ?? '' };
   };
 
- 
+
   const abrirModalGen = () => {
     setPassGen('');
     setVerPassGen(false);
@@ -474,7 +468,7 @@ export default function BackupsAdmin() {
     }
   };
 
-  
+
   const del = async (b: Backup) => {
     const ok = await confirmar(
       b.subido_drive
@@ -531,6 +525,127 @@ export default function BackupsAdmin() {
     </div>
   );
 
+  const columnas: DataTableColumn<Backup>[] = [
+    {
+      id: 'id',
+      header: '#',
+      accessor: (b) => b.id,
+      width: 70,
+    },
+    {
+      id: 'contenido',
+      header: 'Contenido',
+      accessor: (b) => {
+        const { texto, titulo } = resumenContenido(b);
+        return `${texto} ${titulo ?? ''}`.trim();
+      },
+      exportValue: (b) => resumenContenido(b).texto,
+      cell: (b) => {
+        const { texto, titulo } = resumenContenido(b);
+        return <span style={{ fontWeight: 600 }} title={titulo || undefined}>{texto}</span>;
+      },
+    },
+    {
+      id: 'fecha',
+      header: 'Fecha y hora',
+      accessor: (b) => (b.fecha ? new Date(b.fecha) : null),
+      exportValue: (b) => (b.fecha ? new Date(b.fecha).toLocaleString() : ''),
+      cell: (b) => (b.fecha ? new Date(b.fecha).toLocaleString() : '—'),
+    },
+    {
+      id: 'tamano',
+      header: 'Tamaño',
+      accessor: (b) => b.tamano_bytes ?? 0,
+      exportValue: (b) => formatBytes(b.tamano_bytes),
+      align: 'right',
+      cell: (b) => formatBytes(b.tamano_bytes),
+    },
+    {
+      id: 'registros',
+      header: 'Registros',
+      accessor: (b) => Number(b.total_registros ?? 0),
+      align: 'right',
+      cell: (b) => (b.total_registros != null ? Number(b.total_registros).toLocaleString('es-MX') : '—'),
+    },
+    ...(drive.configurada
+      ? [{
+          id: 'drive',
+          header: 'Drive',
+          accessor: (b: Backup) => (b.subido_drive ? 'En Drive' : 'Solo servidor'),
+          cell: (b: Backup) => {
+            const enDrive = Boolean(b.subido_drive);
+            return (
+              <span className={`bk-badge ${enDrive ? 'bk-badge-yes' : 'bk-badge-no'}`}>
+                {enDrive ? 'En Drive' : 'Solo servidor'}
+              </span>
+            );
+          },
+        }]
+      : []),
+    {
+      id: 'acciones',
+      header: 'Acciones',
+      accessor: () => '',
+      sortable: false,
+      searchable: false,
+      exportable: false,
+      align: 'center',
+      cell: (b) => {
+        const ocupado = restaurando || generando;
+        const enDrive = Boolean(b.subido_drive);
+        return (
+          <div style={{ display: 'flex', gap: 6, justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button
+              className="btn-icon btn-icon-restore btn-accion"
+              onClick={() => abrirModalRestore(b)}
+              disabled={ocupado}
+              title="Restaurar"
+            >
+              Restaurar
+            </button>
+            <button
+              className="btn-icon btn-icon-edit btn-accion"
+              onClick={() => descargarCifrado(b)}
+              disabled={ocupado || descargandoId === b.id}
+              title="Descargar esta copia cifrada a tu PC"
+            >
+              Descargar
+            </button>
+            {drive.conectada && (
+              !enDrive ? (
+                <button
+                  className="btn-accion"
+                  onClick={() => subirDrive(b)}
+                  disabled={ocupado || subiendoDrive === b.id}
+                  title="A Drive"
+                >
+                  {subiendoDrive === b.id ? 'Subiendo…' : 'A Drive'}
+                </button>
+              ) : (
+                <button
+                  className="btn-accion"
+                  onClick={() => descargarDeDrive(b)}
+                  disabled={ocupado || descargandoId === b.id}
+                  title="De Drive"
+                >
+                  {descargandoId === b.id ? 'Descargando…' : 'De Drive'}
+                </button>
+              )
+            )}
+            <button
+              className="btn-icon btn-icon-del btn-accion"
+              onClick={() => del(b)}
+              disabled={ocupado}
+              title="Eliminar"
+            >
+              Eliminar
+            </button>
+          </div>
+        );
+      },
+    },
+  ];
+
   return (
     <div className="page-inner backups-page">
       <style>{BACKUPS_CSS}</style>
@@ -547,12 +662,12 @@ export default function BackupsAdmin() {
             <circle cx="11" cy="11" r="7" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
-          <input 
-            className="mn-search" 
-            type="text" 
-            placeholder="Buscar copia..." 
-            value={buscar} 
-            onChange={(e) => { setBuscar(e.target.value); setPagina(1); }} 
+          <input
+            className="mn-search"
+            type="text"
+            placeholder="Buscar copia..."
+            value={buscar}
+            onChange={(e) => setBuscar(e.target.value)}
            maxLength={100}/>
         </div>
       </div>
@@ -579,97 +694,18 @@ export default function BackupsAdmin() {
       {loading ? (
         <AdminLoading area texto="Cargando copias" subtexto="Revisando tus respaldos" />
       ) : (
-        <>
-          <div className="tabla-responsive">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Contenido</th>
-                  <th>Fecha y hora</th>
-                  <th>Tamaño</th>
-                  <th>Registros</th>
-                  {drive.configurada && <th>Drive</th>}
-                  <th className="th-acciones">Acciones</th>
-                </tr>
-              </thead>
-              <tbody>
-                {copiasVisibles.map((b) => {
-                  const { texto, titulo } = resumenContenido(b);
-                  const ocupado = restaurando || generando;
-                  const enDrive = Boolean(b.subido_drive);
-                  return (
-                    <tr key={b.id}>
-                      <td>{b.id}</td>
-                      <td style={{ fontWeight: 600 }} title={titulo || undefined}>{texto}</td>
-                      <td>{b.fecha ? new Date(b.fecha).toLocaleString(undefined, { hour12: true }) : '—'}</td>
-                      <td>{formatBytes(b.tamano_bytes)}</td>
-                      <td>{b.total_registros != null ? Number(b.total_registros).toLocaleString('es-MX') : '—'}</td>
-                      {drive.configurada && (
-                        <td>
-                          <span className={`bk-badge ${enDrive ? 'bk-badge-yes' : 'bk-badge-no'}`}>
-                            {enDrive ? 'En Drive' : 'Solo servidor'}
-                          </span>
-                        </td>
-                      )}
-                      <td className="td-acciones">
-                        <div style={{ display: 'flex', gap: 6, justifyContent: 'center', flexWrap: 'wrap' }}>
-                          <Boton variante="restaurar"
-                            className="btn-icon btn-icon-restore btn-accion"
-                            onClick={() => abrirModalRestore(b)}
-                            disabled={ocupado}
-                            title="Restaurar"
-                          >Restaurar</Boton>
-                          <Boton variante="descargar"
-                            className="btn-icon btn-icon-edit btn-accion"
-                            onClick={() => descargarCifrado(b)}
-                            disabled={ocupado || descargandoId === b.id}
-                            title="Descargar esta copia cifrada a tu PC"
-                          >Descargar</Boton>
-                          {drive.conectada && (
-                            !enDrive ? (
-                              <button
-                                type="button"
-                                className="btn-accion"
-                                onClick={() => subirDrive(b)}
-                                disabled={ocupado || subiendoDrive === b.id}
-                                title="A Drive"
-                              ><CloudUploadIcon size={16} className="btn-ico" aria-hidden="true" />
-                                {subiendoDrive === b.id ? 'Subiendo…' : 'A Drive'}
-                              </button>
-                            ) : (
-                              <button
-                                type="button"
-                                className="btn-accion"
-                                onClick={() => descargarDeDrive(b)}
-                                disabled={ocupado || descargandoId === b.id}
-                                title="De Drive"
-                              ><CloudDownloadIcon size={16} className="btn-ico" aria-hidden="true" />
-                                {descargandoId === b.id ? 'Descargando…' : 'De Drive'}
-                              </button>
-                            )
-                          )}
-                          <Boton variante="eliminar"
-                            className="btn-icon btn-icon-del btn-accion"
-                            onClick={() => del(b)}
-                            disabled={ocupado}
-                            title="Eliminar"
-                          >Eliminar</Boton>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-                {filteredItems.length === 0 && (
-                  <tr><td colSpan={drive.configurada ? 7 : 6} style={{ textAlign: 'center', padding: 30, color: 'var(--text-400)' }}>{items.length === 0 ? 'No hay registros de copias de seguridad' : 'No hay copias que coincidan con tu búsqueda'}</td></tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-          
-          {/* Componente de paginación */}
-          <Paginacion total={filteredItems.length} pagina={paginaActual} onCambiar={setPagina} siempre />
-        </>
+        <DataTable
+          columnas={columnas}
+          datos={filteredItems}
+          obtenerId={(b) => b.id}
+          tituloExportar="Copias de seguridad"
+          archivoExportar="backups"
+          etiqueta="copia"
+          etiquetaPlural="copias"
+          busqueda={false}
+          mensajeVacio={items.length === 0 ? 'No hay registros de copias de seguridad' : 'No hay copias que coincidan con tu búsqueda'}
+          minWidth={860}
+        />
       )}
 
       {/* ===================== Google Drive ===================== */}
@@ -705,7 +741,7 @@ export default function BackupsAdmin() {
         )}
       </div>
 
-     
+
       {modalGen && (
         <div className="modal-overlay open" onClick={() => { if (!generando) setModalGen(false); }}>
           <div
@@ -750,7 +786,7 @@ export default function BackupsAdmin() {
         </div>
       )}
 
-     
+
       {restoreSel && (
         <div className="modal-overlay open" onClick={() => { if (!restaurando) setRestoreSel(null); }}>
           <div
@@ -826,7 +862,7 @@ export default function BackupsAdmin() {
         </div>
       )}
 
-     
+
       {modalDrive && (
         <div className="modal-overlay open" onClick={() => setModalDrive(false)}>
           <div

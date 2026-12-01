@@ -1,0 +1,33 @@
+/* Zona de carga del logo del proveedor */
+.prov-drop {
+  display: flex; align-items: center; gap: 16px; padding: 14px 16px; cursor: pointer;
+  border: 2px dashed rgba(232, 130, 26, .55); border-radius: 16px;
+  background: linear-gradient(135deg, rgba(232, 130, 26, .06), rgba(232, 130, 26, .02));
+  transition: border-color .2s, background .2s, transform .2s, box-shadow .2s;
+}
+.prov-drop:hover { border-color: #e8821a; background: rgba(232, 130, 26, .1); }
+.prov-drop.arrastrando { border-style: solid; border-color: #e8821a; background: rgba(232, 130, 26, .16); transform: scale(1.01); box-shadow: 0 8px 22px rgba(232, 130, 26, .2); }
+.prov-drop.error { border-color: var(--danger, #d32f2f); background: rgba(211, 47, 47, .05); }
+
+.prov-drop-prev {
+  width: 92px; height: 92px; flex-shrink: 0; border-radius: 14px; display: grid; place-items: center; overflow: hidden;
+  background: #fff; border: 1px solid rgba(0, 0, 0, .08); box-shadow: 0 4px 12px rgba(0, 0, 0, .08); color: #e8821a;
+}
+.prov-drop-prev img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+
+.prov-drop-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.prov-drop-txt strong { font-size: 14px; color: var(--text-900, #2b1d12); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prov-drop-txt small { font-size: 12px; color: var(--text-500, #8a7a6a); line-height: 1.35; }
+
+.prov-drop-acc { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.prov-drop-btn {
+  border: 0; border-radius: 99px; padding: 7px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
+  background: #e8821a; color: #fff; transition: background .2s, transform .15s;
+}
+.prov-drop-btn:hover { background: #c96d10; transform: translateY(-1px); }
+.prov-drop-btn.sec { background: transparent; color: var(--text-600, #5a4a3a); border: 1px solid rgba(0, 0, 0, .18); }
+.prov-drop-btn.sec:hover { background: rgba(0, 0, 0, .05); }
+
+body.dark-mode .prov-drop-prev { background: #2a211b; border-color: rgba(255, 255, 255, .1); }
+body.dark-mode .prov-drop-btn.sec { color: #e8dccd; border-color: rgba(255, 255, 255, .25); }
+body.dark-mode .prov-drop-btn.sec:hover { background: rgba(255, 255, 255, .08); }

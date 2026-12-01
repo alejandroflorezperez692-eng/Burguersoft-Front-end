@@ -1,0 +1,55 @@
+/* Mesas de madera con sillas (vista frontal) */
+.np-mesas.mv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 4px 2px; }
+
+.mv {
+  --c: #2e9e5b;
+  position: relative; display: block; width: 100%; min-width: 0; padding: 8px 4px 4px;
+  border: 2px solid transparent; border-radius: 16px; background: transparent; cursor: pointer;
+  transition: transform .18s ease, background .18s, border-color .18s;
+}
+.mv-ocupada { --c: #e8821a; }
+.mv-por-cobrar { --c: #d64b3a; }
+.mv-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mv-silla rect { fill: var(--c); }
+.mv-cartel { fill: var(--c); }
+.mv-num { font-size: 17px; font-weight: 800; fill: #2b1d12; font-family: inherit; }
+
+.mv:hover, .mv:focus-visible { transform: translateY(-3px); background: rgba(232,130,26,.08); outline: none; }
+.mv:hover .mv-svg { filter: drop-shadow(0 6px 6px rgba(0,0,0,.18)); }
+.mv.sel { border-color: #e8821a; background: rgba(232,130,26,.12); }
+.mv.sel::after {
+  content: '✓'; position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; border-radius: 50%;
+  background: #e8821a; color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center;
+}
+.mv-por-cobrar .mv-cuenta { animation: mv-parpadeo 1.2s infinite; }
+@keyframes mv-parpadeo { 50% { opacity: .35; } }
+
+/* Tarjeta de información (siempre oscura para leerse en ambos temas) */
+.mv-tip {
+  position: fixed; z-index: 99999; width: 230px; transform: translate(-50%, -100%); pointer-events: none;
+  background: #1f1a17; color: #fff; border-radius: 14px; padding: 12px 14px; font-size: 13px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.1); animation: mv-in .14s ease-out;
+}
+.mv-tip.abajo { transform: translate(-50%, 0); }
+.mv-tip::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; background: #1f1a17; transform: translateX(-50%) rotate(45deg); border-right: 1px solid rgba(255,255,255,.1); border-bottom: 1px solid rgba(255,255,255,.1); }
+.mv-tip.abajo::after { bottom: auto; top: -6px; transform: translateX(-50%) rotate(225deg); }
+@keyframes mv-in { from { opacity: 0; } to { opacity: 1; } }
+.mv-tip-cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.mv-tip-cab strong { font-size: 15px; }
+.mv-tip-estado { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: rgba(46,158,91,.2); color: #6fdc9a; }
+.mv-tip-estado i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.mv-tip-ocupada .mv-tip-estado { background: rgba(232,130,26,.22); color: #ffb25c; }
+.mv-tip-por-cobrar .mv-tip-estado { background: rgba(214,75,58,.25); color: #ff8f80; }
+.mv-tip-fila { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; color: rgba(255,255,255,.65); }
+.mv-tip-fila b { color: #fff; font-weight: 700; text-align: right; }
+.mv-tip ul { list-style: none; margin: 6px 0; padding: 7px 0; border-block: 1px dashed rgba(255,255,255,.18); }
+.mv-tip li { padding: 1px 0; color: rgba(255,255,255,.85); } .mv-tip li b { color: #ffb25c; } .mv-tip li.mas { color: rgba(255,255,255,.5); }
+.mv-tip-total { display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
+.mv-tip-total b { font-size: 17px; color: #ffb25c; }
+.mv-tip-vacia { margin: 6px 0 2px; color: rgba(255,255,255,.7); }
+.mv-tip-pie { display: block; margin-top: 8px; font-size: 11px; color: rgba(255,255,255,.45); text-align: center; }
+
+/* Leyenda */
+.mv-leyenda { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; font-weight: 700; margin: 0 0 8px; opacity: .85; }
+.mv-leyenda span { display: inline-flex; align-items: center; gap: 5px; }
+.mv-leyenda i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }

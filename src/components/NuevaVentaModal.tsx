@@ -1,3 +1,4 @@
+import MesaVisual from './MesaVisual';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { validarCamposVisibles } from '../utils/validarCampos';
 import apiClient from '../api/client';
@@ -330,21 +331,16 @@ export default function NuevaVentaModal({ abierto, onClose, onCreada, mesaInicia
             {tipoEntrega === 'Consumir' ? (
               <>
                 <h5 className="np-sub">Mesas</h5>
+                <div className="mv-leyenda">
+                  <span style={{ ['--c' as string]: '#2e9e5b' }}><i />Libre</span>
+                  <span style={{ ['--c' as string]: '#e8821a' }}><i />Ocupada</span>
+                  <span style={{ ['--c' as string]: '#d64b3a' }}><i />Por cobrar</span>
+                </div>
                 {mesas.length === 0 && <p className="np-hint">Cargando mesas…</p>}
                 <div className="np-scroll">
-                  <div className="np-mesas">
+                  <div className="np-mesas mv-grid">
                     {mesas.map((m) => (
-                      <button
-                        type="button"
-                        key={m.numero}
-                        className={`np-mesa ${m.estado.toLowerCase().replace(' ', '-')}${mesa === m.numero ? ' sel' : ''}`}
-                        onClick={() => setMesa(m.numero)}
-                      >
-                        <strong>Mesa {m.numero}</strong>
-                        <span className="np-pill"><i />{m.estado}</span>
-                        {m.mesero && <small>Mesero: {m.mesero.nombre} {m.mesero.apellido}</small>}
-                        {m.estado !== 'Libre' && <small>{money(Number(m.total) || 0)}</small>}
-                      </button>
+                      <MesaVisual key={m.numero} mesa={m} seleccionada={mesa === m.numero} onSelect={() => setMesa(m.numero)} money={money} />
                     ))}
                     {esAdmin && (
                       <Boton variante="agregar" type="button" className="np-mesa np-nueva" onClick={crearMesa}>Nueva mesa</Boton>

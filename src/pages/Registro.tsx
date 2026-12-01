@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, type FormEvent } from 'react';
+﻿import { useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
 import AuthLayout from '../layouts/AuthLayout';
@@ -16,19 +16,9 @@ import { useToast } from '../components/Toast';
 import { mensajeError } from '../utils/errores';
 import { UserPlus as UserPlusIcon } from 'lucide-react';
 import SelectBuscable from '../components/SelectBuscable';
-
-// En local el backend no exige captcha; cargarlo aquí solo mete errores de
-// permisos de Google en la consola. En producción se mantiene la protección.
-const RECAPTCHA_SITE_KEY = import.meta.env.PROD
-  ? import.meta.env.VITE_RECAPTCHA_SITE_KEY
-  : undefined;
+import CaptchaLocal, { type CaptchaLocalRef } from '../components/CaptchaLocal';
 
 
-declare global {
-  interface Window {
-    grecaptcha: any;
-  }
-}
 
 function formatearNombre(valor: string): string {
   const soloLetras = valor.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s'-]/g, '');
@@ -63,40 +53,12 @@ export default function Registro() {
   const [loading, setLoading] = useState(false);
   const [modalAbierto, setModalAbierto] = useState(false);
   const [aceptaTerminos, setAceptaTerminos] = useState(false);
+  const captchaRef = useRef<CaptchaLocalRef>(null);
+  const [captcha, setCaptcha] = useState({ id: '', respuesta: '' });
 
   const { register } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (!RECAPTCHA_SITE_KEY) {
-      console.warn('VITE_RECAPTCHA_SITE_KEY no está definida en las variables de entorno.');
-      return;
-    }
-    if (window.grecaptcha) return;
-
-    const script = document.createElement('script');
-    script.async = true;
-    script.defer = true;
-    script.src = `https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`;
-    document.head.appendChild(script);
-
-    return () => {
-      script.remove();
-    };
-  }, []);
-  
-  useEffect(() => {
-    if (!window.grecaptcha) return;
-    const container = document.getElementById('recaptcha-container');
-    if (container && !container.dataset.recaptchaRendered) {
-      window.grecaptcha.render(container, {
-        'sitekey': RECAPTCHA_SITE_KEY,
-        'callback': () => { /* widget rendered, can be captured on submit */ }
-      });
-      container.dataset.recaptchaRendered = 'true';
-    }
-  }, [RECAPTCHA_SITE_KEY, window.grecaptcha]);
 
   const requisitos: Requisito[] = [
     { ...TEXTO_REQUISITOS[0], cumple: password.length >= 8 },
@@ -155,17 +117,11 @@ export default function Registro() {
       return;
     }
 
-    let recaptchaToken = '';
-    try {
-      if (window.grecaptcha && RECAPTCHA_SITE_KEY) {
-        await new Promise((resolve) => window.grecaptcha.ready(resolve));
-        recaptchaToken = await window.grecaptcha.execute(RECAPTCHA_SITE_KEY, { action: 'registro' });
-      }
-    } catch (error) {
-      console.error('Error al ejecutar reCAPTCHA:', error);
+    if (!captcha.respuesta) {
+      showToast('Confirma que no eres un robot para continuar.', true);
+      return;
     }
 
-    sessionStorage.setItem('recaptcha_token', recaptchaToken);
     setModalAbierto(true);
   };
 
@@ -174,7 +130,6 @@ export default function Registro() {
     setLoading(true);
 
     try {
-      const token = sessionStorage.getItem('recaptcha_token') ?? '';
       await register(
         nombre,
         apellido,
@@ -182,12 +137,14 @@ export default function Registro() {
         password,
         tipoDocumento,
         numeroDocumento,
-        token,
+        captcha.id,
+        captcha.respuesta,
         aceptaTerminos
       );
       sessionStorage.setItem('aviso_login', 'registro_ok');
       navigate('/login', { replace: true, state: { toast: 'registro_ok' } });
     } catch (err) {
+      captchaRef.current?.recargar();
       showToast(mensajeError(err, 'No fue posible completar el registro'), true);
     } finally {
       setLoading(false);
@@ -415,7 +372,9 @@ export default function Registro() {
             </label>
           </div>
 
-          <button type="submit" className="boton-registro" disabled={loading}><UserPlusIcon size={16} className="btn-ico" aria-hidden="true" />
+          <CaptchaLocal ref={captchaRef} onChange={(id, respuesta) => setCaptcha({ id, respuesta })} />
+
+          <button type="submit" className="boton-registro" disabled={loading || !captcha.respuesta}><UserPlusIcon size={16} className="btn-ico" aria-hidden="true" />
             {loading ? 'REGISTRANDO…' : 'Registrarse'}
           </button>
         </div>
