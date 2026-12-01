@@ -1,4 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
+import { validarCamposVisibles } from '../../utils/validarCampos';
+import { Eye, EyeOff } from 'lucide-react';
 import apiClient from '../../api/client';
 import { useToast } from '../../components/Toast';
 import AdminLoading from '../../components/AdminLoading';
@@ -9,6 +11,7 @@ import { useAuth } from '../../hooks/useAuth';
 import { mensajeError } from '../../utils/errores';
 import SelectOscuro from '../../components/SelectOscuro';
 import usuarioPerfil from '../../assets/img/usuario-perfil.png';
+import Boton from '../../components/Boton';
 
 interface Usuario {
   id: number;
@@ -198,6 +201,7 @@ const load = async (silencioso = false) => {
   };
 
   const guardar = async () => {
+    if (!validarCamposVisibles()) return;
     if (!sel) return;
     setIntentado(true);
     if (errs.length > 0) {
@@ -366,6 +370,8 @@ const load = async (silencioso = false) => {
         </div>
       </div>
 
+
+    
       {loading ? (
         <AdminLoading area texto="Cargando usuarios" subtexto="Listando tu equipo" />
       ) : (
@@ -494,6 +500,7 @@ const load = async (silencioso = false) => {
                 />
                 <button
                   type="button"
+                  data-tooltip={verPass ? 'Ocultar contraseña' : 'Mostrar contraseña'}
                   onClick={() => setVerPass((v) => !v)}
                   aria-label={verPass ? 'Ocultar contraseña' : 'Mostrar contraseña'}
                   title={verPass ? 'Ocultar contraseña' : 'Mostrar contraseña'}
@@ -505,7 +512,7 @@ const load = async (silencioso = false) => {
                     color: 'var(--text-600)',
                   }}
                 >
-                  {verPass ? 'Ocultar' : 'Mostrar'}
+                  {verPass ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
               {msgCampo('password')}
@@ -557,8 +564,8 @@ const load = async (silencioso = false) => {
             </div>
 
             <div className="modal-actions">
-              <button type="button" className="btn-cancel" onClick={() => setModal(false)}>Cancelar</button>
-              <button type="button" className="btn-save" onClick={guardar}>Actualizar</button>
+              <Boton variante="cancelar" className="btn-cancel" onClick={() => setModal(false)}>Cancelar</Boton>
+              <Boton variante="actualizar" className="btn-save" onClick={guardar}>Actualizar</Boton>
             </div>
           </div>
         </div>

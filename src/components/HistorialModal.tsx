@@ -3,6 +3,8 @@ import apiClient from '../api/client';
 import SelectOscuro from './SelectOscuro';
 import AdminDatePicker from './AdminDatePicker';
 import Paginacion, { paginar } from './Paginacion';
+import Boton from './Boton';
+import { Eraser as EraserIcon } from 'lucide-react';
 
 
 interface Movimiento {
@@ -353,14 +355,7 @@ export default function HistorialPage({ onVolver }: { onVolver?: () => void }) {
           Historial de movimientos
         </h2>
         {onVolver && (
-          <button
-            type="button"
-            className="btn-cancel"
-            onClick={onVolver}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
-          >
-            ← Volver
-          </button>
+          <Boton variante="volver" type="button" onClick={onVolver}>Volver</Boton>
         )}
       </div>
 
@@ -380,7 +375,7 @@ export default function HistorialPage({ onVolver }: { onVolver?: () => void }) {
           placeholder="Buscar por usuario, rol, apartado o acción..."
           value={q}
           onChange={(e) => setQ(e.target.value)}
-        />
+         maxLength={100}/>
 
         <div
           style={{
@@ -491,9 +486,7 @@ export default function HistorialPage({ onVolver }: { onVolver?: () => void }) {
           </div>
 
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button type="button" style={chip(esRango(0))} onClick={() => rangoRapido(0)}>
-              Hoy
-            </button>
+            <Boton variante="hoy" type="button" style={chip(esRango(0))} onClick={() => rangoRapido(0)}>Hoy</Boton>
             <button type="button" style={chip(esRango(7))} onClick={() => rangoRapido(7)}>
               7 días
             </button>
@@ -555,7 +548,7 @@ export default function HistorialPage({ onVolver }: { onVolver?: () => void }) {
               textDecoration: 'underline',
               cursor: 'pointer',
             }}
-          >
+          ><EraserIcon size={16} className="btn-ico" aria-hidden="true" />
             Limpiar {filtrosActivos} filtro{filtrosActivos !== 1 ? 's' : ''}
           </button>
         )}
@@ -569,17 +562,13 @@ export default function HistorialPage({ onVolver }: { onVolver?: () => void }) {
         ) : error ? (
           <div className="hist-card" style={{ textAlign: 'center', padding: 30 }}>
             <p style={{ color: 'var(--danger)', margin: '0 0 12px' }}>No se pudo cargar el historial.</p>
-            <button type="button" className="btn-cancel" onClick={cargar}>
-              Reintentar
-            </button>
+            <Boton variante="actualizar" type="button" className="btn-cancel" onClick={cargar}>Reintentar</Boton>
           </div>
         ) : filtrados.length === 0 ? (
           <div className="hist-card" style={{ textAlign: 'center', padding: 30 }}>
             <p style={{ color: 'var(--text-400)', margin: '0 0 12px' }}>No hay movimientos para mostrar.</p>
             {filtrosActivos > 0 && (
-              <button type="button" className="btn-cancel" onClick={limpiar}>
-                Limpiar filtros
-              </button>
+              <Boton variante="limpiar" type="button" className="btn-cancel" onClick={limpiar}>Limpiar filtros</Boton>
             )}
           </div>
         ) : (

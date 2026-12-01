@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
+import { validarCamposVisibles } from '../../utils/validarCampos';
 import axios from 'axios';
 import apiClient from '../../api/client';
 import AdminLoading from '../../components/AdminLoading';
 import DataTable, { type DataTableColumn } from '../../components/DataTable';
 import { useToast } from '../../components/Toast';
+import { Eye, EyeOff } from 'lucide-react';
 import { MENSAJE_DESCONOCIDO, mensajeSeguro } from '../../utils/errores';
 import { useEscape } from '../../hooks/useEscape';
+import Boton from '../../components/Boton';
+import { Cloud as CloudIcon, Database as DatabaseIcon, FolderOpen as FolderOpenIcon, RotateCcw as RotateCcwIcon, Unplug as UnplugIcon } from 'lucide-react';
 
 const BACKUPS_CSS = `
 .bk-pw{position:relative}
@@ -178,7 +182,7 @@ export default function BackupsAdmin() {
   const [buscar, setBuscar] = useState<string>('');
   const [loading, setLoading] = useState(true);
 
-  
+
   const [modalGen, setModalGen] = useState(false);
   const [passGen, setPassGen] = useState('');
   const [verPassGen, setVerPassGen] = useState(false);
@@ -191,7 +195,7 @@ export default function BackupsAdmin() {
   const [verRestorePass, setVerRestorePass] = useState(false);
   const [restaurando, setRestaurando] = useState(false);
 
- 
+
   const [descargandoId, setDescargandoId] = useState<number | null>(null);
   const [subiendoDrive, setSubiendoDrive] = useState<number | null>(null);
 
@@ -200,7 +204,7 @@ export default function BackupsAdmin() {
   const [subirAlGenerar, setSubirAlGenerar] = useState(false);
   const [desconectando, setDesconectando] = useState(false);
 
-  
+
   const [modalDrive, setModalDrive] = useState(false);
   useEscape([
     [modalGen && !generando, () => setModalGen(false)],
@@ -273,7 +277,7 @@ export default function BackupsAdmin() {
     return { texto: lista[0] ?? '—', titulo: lista[0] ?? '' };
   };
 
- 
+
   const abrirModalGen = () => {
     setPassGen('');
     setVerPassGen(false);
@@ -334,6 +338,7 @@ export default function BackupsAdmin() {
   };
 
   const confirmarRestaurar = async () => {
+    if (!validarCamposVisibles()) return;
     if (!restoreSel) return;
     if (!restorePass.trim()) {
       showToast('Ingresa la contraseña de tu cuenta o la usada al crear la copia.', true);
@@ -463,7 +468,7 @@ export default function BackupsAdmin() {
     }
   };
 
-  
+
   const del = async (b: Backup) => {
     const ok = await confirmar(
       b.subido_drive
@@ -510,11 +515,12 @@ export default function BackupsAdmin() {
       <button
         type="button"
         className="bk-pw-toggle"
+        data-tooltip={ver ? 'Ocultar contraseña' : 'Mostrar contraseña'}
         onClick={() => setVer(!ver)}
         aria-label={ver ? 'Ocultar contraseña' : 'Mostrar contraseña'}
         title={ver ? 'Ocultar contraseña' : 'Mostrar contraseña'}
       >
-        {ver ? 'Ocultar' : 'Mostrar'}
+        {ver ? <EyeOff size={16} /> : <Eye size={16} />}
       </button>
     </div>
   );
@@ -661,13 +667,13 @@ export default function BackupsAdmin() {
             <circle cx="11" cy="11" r="7" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
-          <input 
-            className="mn-search" 
-            type="text" 
-            placeholder="Buscar copia..." 
-            value={buscar} 
-            onChange={(e) => setBuscar(e.target.value)} 
-          />
+          <input
+            className="mn-search"
+            type="text"
+            placeholder="Buscar copia..."
+            value={buscar}
+            onChange={(e) => setBuscar(e.target.value)}
+           maxLength={100}/>
         </div>
       </div>
 
@@ -685,7 +691,7 @@ export default function BackupsAdmin() {
           onClick={abrirModalGen}
           disabled={generando}
           style={{ width: '100%', padding: '13px 20px', fontSize: 14 }}
-        >
+        ><DatabaseIcon size={16} className="btn-ico" aria-hidden="true" />
           {generando ? 'Generando copia…' : 'Generar copia de seguridad'}
         </button>
       </div>
@@ -725,13 +731,13 @@ export default function BackupsAdmin() {
         {drive.configurada && (
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             {!drive.conectada ? (
-              <button type="button" className="btn-save" onClick={conectarDrive}>Conectar con Google Drive</button>
+              <button type="button" className="btn-save" onClick={conectarDrive}><CloudIcon size={16} className="btn-ico" aria-hidden="true" />Conectar con Google Drive</button>
             ) : (
               <>
-                <button type="button" className="btn-cancel" onClick={verCopiasDrive} disabled={cargandoDrive}>
+                <button type="button" className="btn-cancel" onClick={verCopiasDrive} disabled={cargandoDrive}><FolderOpenIcon size={16} className="btn-ico" aria-hidden="true" />
                   {cargandoDrive ? 'Cargando…' : 'Ver copias en Drive'}
                 </button>
-                <button type="button" className="btn-cancel" onClick={desconectarDrive} disabled={desconectando}>
+                <button type="button" className="btn-cancel" onClick={desconectarDrive} disabled={desconectando}><UnplugIcon size={16} className="btn-ico" aria-hidden="true" />
                   {desconectando ? 'Desconectando…' : 'Desconectar'}
                 </button>
               </>
@@ -740,7 +746,7 @@ export default function BackupsAdmin() {
         )}
       </div>
 
-     
+
       {modalGen && (
         <div className="modal-overlay open" onClick={() => { if (!generando) setModalGen(false); }}>
           <div
@@ -776,8 +782,8 @@ export default function BackupsAdmin() {
               </label>
             )}
             <div className="modal-actions">
-              <button type="button" className="btn-cancel" onClick={() => setModalGen(false)} disabled={generando}>Cancelar</button>
-              <button type="button" className="btn-save" onClick={generar} disabled={generando}>
+              <Boton variante="cancelar" className="btn-cancel" onClick={() => setModalGen(false)} disabled={generando}>Cancelar</Boton>
+              <button type="button" className="btn-save" onClick={generar} disabled={generando}><DatabaseIcon size={16} className="btn-ico" aria-hidden="true" />
                 {generando ? 'Generando...' : 'Generar copia'}
               </button>
             </div>
@@ -785,7 +791,7 @@ export default function BackupsAdmin() {
         </div>
       )}
 
-     
+
       {restoreSel && (
         <div className="modal-overlay open" onClick={() => { if (!restaurando) setRestoreSel(null); }}>
           <div
@@ -800,7 +806,7 @@ export default function BackupsAdmin() {
             <h2 id="bk-titulo-restaurar">Restaurar copia de seguridad</h2>
             <p className="bk-desc">
               Copia <strong>#{restoreSel.id}</strong> — {resumenContenido(restoreSel).texto}, del{' '}
-              {restoreSel.fecha ? new Date(restoreSel.fecha).toLocaleString() : '—'}.
+              {restoreSel.fecha ? new Date(restoreSel.fecha).toLocaleString(undefined, { hour12: true }) : '—'}.
             </p>
 
             <label className={`bk-modo ${restoreModo === 'replace' ? 'activo' : ''}`}>
@@ -846,14 +852,14 @@ export default function BackupsAdmin() {
             </div>
 
             <div className="modal-actions">
-              <button type="button" className="btn-cancel" onClick={() => setRestoreSel(null)} disabled={restaurando}>Cancelar</button>
+              <Boton variante="cancelar" className="btn-cancel" onClick={() => setRestoreSel(null)} disabled={restaurando}>Cancelar</Boton>
               <button
                 type="button"
                 className="btn-save bk-confirmar"
                 onClick={confirmarRestaurar}
                 disabled={restaurando}
                 style={restoreModo === 'replace' ? { background: 'var(--danger)', boxShadow: '0 4px 14px rgba(200,56,42,.3)' } : undefined}
-              >
+              ><RotateCcwIcon size={16} className="btn-ico" aria-hidden="true" />
                 {restaurando ? 'Restaurando...' : 'Confirmar restauración'}
               </button>
             </div>
@@ -861,7 +867,7 @@ export default function BackupsAdmin() {
         </div>
       )}
 
-     
+
       {modalDrive && (
         <div className="modal-overlay open" onClick={() => setModalDrive(false)}>
           <div
@@ -895,7 +901,7 @@ export default function BackupsAdmin() {
 
             )}
             <div className="modal-actions">
-              <button type="button" className="btn-cancel" onClick={() => setModalDrive(false)}>Cerrar</button>
+              <Boton variante="volver" className="btn-cancel" onClick={() => setModalDrive(false)}>Cerrar</Boton>
             </div>
           </div>
         </div>

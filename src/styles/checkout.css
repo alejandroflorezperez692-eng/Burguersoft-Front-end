@@ -675,7 +675,6 @@ body.dark-mode .checkout-wrapper .checkout-comprobante-texto,
 body.dark-mode .checkout-wrapper .pago-qr-texto {
   color: #ffffff !important;
 }
-
 body.dark-mode .checkout-wrapper .checkout-required { color: #f87171 !important; }
 
 /* Campos editables (teléfono, dirección, barrio, referencia, facturación) */

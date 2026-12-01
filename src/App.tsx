@@ -23,6 +23,7 @@ const MenuPublico = lazy(() => import('./pages/MenuPublico'));
 const Login = lazy(() => import('./pages/Login'));
 const SocialCallback = lazy(() => import('./pages/SocialCallback'));
 const Registro = lazy(() => import('./pages/Registro'));
+const PoliticaLegal = lazy(() => import('./pages/PoliticaLegal'));
 const TerminosCondiciones = lazy(() => import('./pages/TerminosCondiciones'));
 const PoliticaPrivacidad = lazy(() => import('./pages/PoliticaPrivacidad'));
 const RecuperarContrasena = lazy(() => import('./pages/RecuperarContrasena'));
@@ -46,7 +47,6 @@ const ConfiguracionAdmin = lazy(() => import('./pages/admin/ConfiguracionAdmin')
 const AyudaAdmin = lazy(() => import('./pages/admin/AyudaAdmin'));
 const Checkout = lazy(() => import('./pages/Checkout'));
 const CierreInventarioAdmin = lazy(() => import('./pages/admin/CierreInventarioAdmin'));
-const TerminosPrivacidad = lazy(() => import('./pages/TerminosPrivacidad'));
 const Ayuda = lazy(() => import('./pages/admin/Ayuda'));
 const AyudaCliente = lazy(() => import('./pages/AyudaCliente'));
 const InventarioAdmin = lazy(() => import('./pages/admin/InventarioAdmin'));
@@ -69,13 +69,14 @@ export default function App() {
               <Route path="/nosotros" element={<Nosotros />} />
               <Route path="/menu-publico" element={<MenuPublico />} />
               <Route path="/contactanos" element={<Contactanos />} />
-              <Route path="/terminos-y-condiciones" element={<TerminosPrivacidad />} />
+              <Route path="/terminos-y-condiciones" element={<Navigate to="/politica-legal" replace />} />
             </Route>
           </Route>
 
           <Route path="/login" element={<Login />} />
           <Route path="/social-callback" element={<SocialCallback />} />
           <Route path="/registro" element={<Registro />} />
+          <Route path="/politica-legal" element={<PoliticaLegal />} />
           <Route path="/terminos" element={<TerminosCondiciones />} />
           <Route path="/privacidad" element={<PoliticaPrivacidad />} />
           <Route path="/creditos" element={<Creditos />} />

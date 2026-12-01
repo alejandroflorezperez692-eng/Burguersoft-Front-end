@@ -8,6 +8,7 @@ import VentasGraficas from '../../components/VentasGraficas';
 import type { EstadisticasVentas } from '../../types/Ventas';
 import { exportarReporteExcel } from './exportarReporteExcel';
 import logoUrl from '../../assets/img/logo-burguersoft.png';
+import Boton from '../../components/Boton';
 
 interface DetalleVenta {
   id: number;
@@ -194,7 +195,7 @@ function PanelProductosVendidos({ productos }: { productos: ProductoVendido[] })
           onChange={(e) => setBusqueda(e.target.value)}
           placeholder="Buscar producto..."
           style={{ width: '100%', paddingRight: busqueda ? 34 : undefined }}
-        />
+         maxLength={100}/>
         {busqueda && (
           <button
             type="button"
@@ -741,15 +742,13 @@ export default function ReportesAdmin({ vista: vistaProp, onRango }: ReportesAdm
           <h1>{vistaProp ? `Reporte de ${VISTAS.find((v) => v.id === vistaProp)?.label.toLowerCase()}` : 'Reportes'}</h1>
           <p className="subtitulo">Consulta por rango de fechas · máximo {MAX_DIAS} días por reporte</p>
         </div>
-        <button
+        <Boton variante="excel"
           type="button"
           className="btn-primary"
           onClick={exportarExcel}
           disabled={!hayDatos}
           style={{ opacity: hayDatos ? 1 : 0.5, cursor: hayDatos ? 'pointer' : 'not-allowed' }}
-        >
-          EXCEL
-        </button>
+        >EXCEL</Boton>
         {vistaProp && hayDatos && (<BotonPdfGrafica titulo={`Reporte de ${VISTAS.find((v) => v.id === vistaProp)?.label.toLowerCase()} (${desde} a ${hasta})`} selector="#reporte-contenido" />)}
       </div>
 

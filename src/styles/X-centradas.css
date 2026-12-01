@@ -1,9 +1,11 @@
-/* X de cerrar / quitar: centradas en el cuadro (SOLO modo claro) */
-html body:not(.dark-mode):not(#_) :is(
+/* =====================================================================
+   X de cerrar / quitar: centradas en el cuadro (modo claro Y oscuro)
+   ===================================================================== */
+html body:not(#_) :is(
   .modal-x, .mn-form-cerrar, .modal-box .mm-cerrar, .np-close, .mp-close,
   .close-cart, .detalle-close, .verify-modal-close, .pers-cerrar,
   .mp-detalle-cerrar, .legal-modal-cerrar,
-  .mn-adic-del, .grid-lineas > .btn-icon-del
+  .mn-adic-del, .grid-lineas > .btn-icon-del, .tv-errorbox > button
 ) {
   display: inline-grid !important;
   place-items: center !important;
@@ -12,19 +14,21 @@ html body:not(.dark-mode):not(#_) :is(
   padding: 0 !important;
   font-size: 0 !important;
   line-height: 0 !important;
+  text-indent: 0 !important;
 }
 
-html body:not(.dark-mode):not(#_) :is(
+/* Las dos rayas de la X, dibujadas con CSS (no dependen de la fuente) */
+html body:not(#_) :is(
   .modal-x, .mn-form-cerrar, .modal-box .mm-cerrar, .np-close, .mp-close,
   .close-cart, .detalle-close, .verify-modal-close, .pers-cerrar,
   .mp-detalle-cerrar, .legal-modal-cerrar,
-  .mn-adic-del, .grid-lineas > .btn-icon-del
+  .mn-adic-del, .grid-lineas > .btn-icon-del, .tv-errorbox > button
 )::before,
-html body:not(.dark-mode):not(#_) :is(
+html body:not(#_) :is(
   .modal-x, .mn-form-cerrar, .modal-box .mm-cerrar, .np-close, .mp-close,
   .close-cart, .detalle-close, .verify-modal-close, .pers-cerrar,
   .mp-detalle-cerrar, .legal-modal-cerrar,
-  .mn-adic-del, .grid-lineas > .btn-icon-del
+  .mn-adic-del, .grid-lineas > .btn-icon-del, .tv-errorbox > button
 )::after {
   content: "" !important;
   grid-area: 1 / 1 !important;
@@ -33,25 +37,614 @@ html body:not(.dark-mode):not(#_) :is(
   display: block !important;
   width: 14px !important;
   height: 2px !important;
+  margin: 0 !important;
   border-radius: 2px;
   background: currentColor !important;
   font-size: 0 !important;
 }
 
-html body:not(.dark-mode):not(#_) :is(
+html body:not(#_) :is(
   .modal-x, .mn-form-cerrar, .modal-box .mm-cerrar, .np-close, .mp-close,
   .close-cart, .detalle-close, .verify-modal-close, .pers-cerrar,
   .mp-detalle-cerrar, .legal-modal-cerrar,
-  .mn-adic-del, .grid-lineas > .btn-icon-del
+  .mn-adic-del, .grid-lineas > .btn-icon-del, .tv-errorbox > button
 )::before {
   transform: rotate(45deg) !important;
 }
 
-html body:not(.dark-mode):not(#_) :is(
+html body:not(#_) :is(
   .modal-x, .mn-form-cerrar, .modal-box .mm-cerrar, .np-close, .mp-close,
   .close-cart, .detalle-close, .verify-modal-close, .pers-cerrar,
   .mp-detalle-cerrar, .legal-modal-cerrar,
-  .mn-adic-del, .grid-lineas > .btn-icon-del
+  .mn-adic-del, .grid-lineas > .btn-icon-del, .tv-errorbox > button
 )::after {
   transform: rotate(-45deg) !important;
+}
+
+
+/* =====================================================================
+   Ojito de contraseña: centrado vertical en TODOS los campos
+   (modo claro y oscuro)
+   ===================================================================== */
+
+/* 1) El margen del input pasa al contenedor, para que el 50% sea el del input */
+html body:not(#_) .campo-password > input,
+html body:not(#_) .campo-password > .input {
+  margin-bottom: 0 !important;
+}
+html body:not(#_) .campo-password {
+  position: relative !important;
+  margin-bottom: 20px;
+}
+
+/* 2) El botón del ojo, centrado respecto al input */
+html body:not(#_) :is(
+  .boton-mostrar-password,
+  .mp-pw-toggle,
+  .cfg-pw-toggle,
+  .bk-pw-toggle,
+  .password-toggle,
+  button[aria-label="Mostrar contraseña"],
+  button[aria-label="Ocultar contraseña"]
+):has(svg) {
+  position: absolute !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 28px !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+
+/* 3) El SVG no debe comportarse como texto en línea */
+html body:not(#_) :is(
+  .boton-mostrar-password,
+  .mp-pw-toggle,
+  .cfg-pw-toggle,
+  .bk-pw-toggle,
+  .password-toggle,
+  button[aria-label="Mostrar contraseña"],
+  button[aria-label="Ocultar contraseña"]
+):has(svg) svg {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+
+
+/* =====================================================================
+   X con estilos en línea (sin clase): centradas en claro y oscuro
+   (Reportes limpiar búsqueda, Factura, quitar producto en Ventas,
+   quitar línea en Compras)
+   ===================================================================== */
+html body:not(#_) :is(
+  button[aria-label="Limpiar búsqueda"],
+  button[title="Quitar producto"],
+  button[aria-label="Quitar"],
+  button[aria-label="Cerrar"][style*="border-radius: 50%"]
+):not(:has(svg)) {
+  display: inline-grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+html body:not(#_) :is(
+  button[aria-label="Limpiar búsqueda"],
+  button[title="Quitar producto"],
+  button[aria-label="Quitar"],
+  button[aria-label="Cerrar"][style*="border-radius: 50%"]
+):not(:has(svg))::before,
+html body:not(#_) :is(
+  button[aria-label="Limpiar búsqueda"],
+  button[title="Quitar producto"],
+  button[aria-label="Quitar"],
+  button[aria-label="Cerrar"][style*="border-radius: 50%"]
+):not(:has(svg))::after {
+  content: "" !important;
+  grid-area: 1 / 1 !important;
+  display: block !important;
+  width: 12px !important;
+  height: 2px !important;
+  border-radius: 2px;
+  background: currentColor !important;
+}
+
+html body:not(#_) :is(
+  button[aria-label="Limpiar búsqueda"],
+  button[title="Quitar producto"],
+  button[aria-label="Quitar"],
+  button[aria-label="Cerrar"][style*="border-radius: 50%"]
+):not(:has(svg))::before { transform: rotate(45deg) !important; }
+
+html body:not(#_) :is(
+  button[aria-label="Limpiar búsqueda"],
+  button[title="Quitar producto"],
+  button[aria-label="Quitar"],
+  button[aria-label="Cerrar"][style*="border-radius: 50%"]
+):not(:has(svg))::after { transform: rotate(-45deg) !important; }
+
+
+/* =====================================================================
+   X de iconos (lucide) en los selectores: centrar el svg en su botón
+   ===================================================================== */
+html body:not(#_) :is(.select-buscable, .select-oscuro, [class*="select"]) button[aria-label="Limpiar búsqueda"]:has(svg),
+html body:not(#_) button[aria-label="Limpiar búsqueda"]:has(svg) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+
+html body:not(#_) button[aria-label="Limpiar búsqueda"]:has(svg) svg {
+  display: block !important;
+  margin: 0 !important;
+  flex: 0 0 auto !important;
+}
+
+/* ===== Barras de desplazamiento naranja: modo claro y oscuro ===== */
+
+/* Chrome, Edge, Safari: página y todos los contenedores con scroll */
+html:not(#_)::-webkit-scrollbar,
+html body:not(#_) *::-webkit-scrollbar {
+  width: 10px !important;
+  height: 10px !important;
+}
+
+/* Pista (fondo de la barra) */
+html:not(#_)::-webkit-scrollbar-track,
+html body:not(#_) *::-webkit-scrollbar-track,
+html:not(#_)::-webkit-scrollbar-corner,
+html body:not(#_) *::-webkit-scrollbar-corner {
+  background: #fff3e6 !important;
+}
+html:has(body.dark-mode):not(#_)::-webkit-scrollbar-track,
+html:has(body.dark-mode):not(#_)::-webkit-scrollbar-corner,
+html body.dark-mode:not(#_) *::-webkit-scrollbar-track,
+html body.dark-mode:not(#_) *::-webkit-scrollbar-corner {
+  background: #000000 !important;
+}
+
+/* Barra (la parte que se mueve) */
+html:not(#_)::-webkit-scrollbar-thumb,
+html body:not(#_) *::-webkit-scrollbar-thumb {
+  background-color: #e8821a !important;
+  border-radius: 999px !important;
+}
+html:not(#_)::-webkit-scrollbar-thumb:hover,
+html body:not(#_) *::-webkit-scrollbar-thumb:hover,
+html:not(#_)::-webkit-scrollbar-thumb:active,
+html body:not(#_) *::-webkit-scrollbar-thumb:active {
+  background-color: #d4761a !important;
+}
+
+/* Flechitas de arriba/abajo: se ocultan para que no queden grises */
+html:not(#_)::-webkit-scrollbar-button,
+html body:not(#_) *::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Firefox (y navegadores que no soportan ::-webkit-scrollbar) */
+@supports not selector(::-webkit-scrollbar) {
+  html:not(#_),
+  html body:not(#_) * {
+    scrollbar-width: thin !important;
+    scrollbar-color: #e8821a #fff3e6 !important;
+  }
+  html:has(body.dark-mode):not(#_),
+  html body.dark-mode:not(#_) * {
+    scrollbar-color: #e8821a #000000 !important;
+  }
+}
+
+/* =====================================================================
+   Barras de desplazamiento naranja con flechitas naranja
+   (modo claro y oscuro)
+   ===================================================================== */
+
+/* 1) Chrome / Edge / Safari: scrollbar-width y scrollbar-color hacen que el
+      navegador ignore ::-webkit-scrollbar, así que se anulan
+      (excepto en las barras que se ocultan a propósito). */
+@supports selector(::-webkit-scrollbar) {
+  html:not(#_),
+  html body:not(#_) *:not(.acc-panel):not(.tv-cols):not(.header-center) {
+    scrollbar-width: auto !important;
+    scrollbar-color: auto !important;
+  }
+}
+
+/* 2) Tamaño */
+html:not(#_)::-webkit-scrollbar,
+html body:not(#_) *::-webkit-scrollbar {
+  width: 12px !important;
+  height: 12px !important;
+}
+
+/* 3) Pista (fondo): crema en claro, negra en oscuro */
+html:not(#_)::-webkit-scrollbar-track,
+html:not(#_)::-webkit-scrollbar-corner,
+html body:not(#_) *::-webkit-scrollbar-track,
+html body:not(#_) *::-webkit-scrollbar-corner {
+  background: #fff3e6 !important;
+  margin: 0 !important;
+}
+html:has(body.dark-mode):not(#_)::-webkit-scrollbar-track,
+html:has(body.dark-mode):not(#_)::-webkit-scrollbar-corner,
+html body.dark-mode:not(#_) *::-webkit-scrollbar-track,
+html body.dark-mode:not(#_) *::-webkit-scrollbar-corner {
+  background: #000000 !important;
+}
+
+/* 4) Barra (la parte que se mueve) */
+html:not(#_)::-webkit-scrollbar-thumb,
+html body:not(#_) *::-webkit-scrollbar-thumb {
+  background-color: #e8821a !important;
+  border-radius: 999px !important;
+}
+html:not(#_)::-webkit-scrollbar-thumb:hover,
+html:not(#_)::-webkit-scrollbar-thumb:active,
+html body:not(#_) *::-webkit-scrollbar-thumb:hover,
+html body:not(#_) *::-webkit-scrollbar-thumb:active {
+  background-color: #d4761a !important;
+}
+
+/* 5) Flechitas: solo el triángulo naranja, sin cuadro de fondo */
+html:not(#_)::-webkit-scrollbar-button:single-button,
+html body:not(#_) *::-webkit-scrollbar-button:single-button {
+  display: block !important;
+  width: 12px !important;
+  height: 12px !important;
+  background-color: transparent !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 10px 10px !important;
+}
+
+/* Arriba */
+html:not(#_)::-webkit-scrollbar-button:single-button:vertical:decrement,
+html body:not(#_) *::-webkit-scrollbar-button:single-button:vertical:decrement {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M5 2 L9 8 L1 8 Z' fill='%23e8821a'/></svg>") !important;
+}
+/* Abajo */
+html:not(#_)::-webkit-scrollbar-button:single-button:vertical:increment,
+html body:not(#_) *::-webkit-scrollbar-button:single-button:vertical:increment {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M5 8 L9 2 L1 2 Z' fill='%23e8821a'/></svg>") !important;
+}
+/* Izquierda */
+html:not(#_)::-webkit-scrollbar-button:single-button:horizontal:decrement,
+html body:not(#_) *::-webkit-scrollbar-button:single-button:horizontal:decrement {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M2 5 L8 1 L8 9 Z' fill='%23e8821a'/></svg>") !important;
+}
+/* Derecha */
+html:not(#_)::-webkit-scrollbar-button:single-button:horizontal:increment,
+html body:not(#_) *::-webkit-scrollbar-button:single-button:horizontal:increment {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M8 5 L2 1 L2 9 Z' fill='%23e8821a'/></svg>") !important;
+}
+
+/* 6) Firefox: no admite flechitas personalizadas, solo color y grosor */
+@supports not selector(::-webkit-scrollbar) {
+  html:not(#_),
+  html body:not(#_) * {
+    scrollbar-width: thin !important;
+    scrollbar-color: #e8821a #fff3e6 !important;
+  }
+  html:has(body.dark-mode):not(#_),
+  html body.dark-mode:not(#_) * {
+    scrollbar-color: #e8821a #000000 !important;
+  }
+}
+
+/* =====================================================================
+   X de cerrar / quitar: centradas en el cuadro (modo claro Y oscuro)
+   ===================================================================== */
+html body:not(#_) :is(
+  .modal-x, .mn-form-cerrar, .modal-box .mm-cerrar, .np-close, .mp-close,
+  .close-cart, .detalle-close, .verify-modal-close, .pers-cerrar,
+  .mp-detalle-cerrar, .legal-modal-cerrar,
+  .mn-adic-del, .grid-lineas > .btn-icon-del, .tv-errorbox > button
+) {
+  display: inline-grid !important;
+  place-items: center !important;
+  align-content: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  text-indent: 0 !important;
+}
+
+/* Las dos rayas de la X, dibujadas con CSS (no dependen de la fuente) */
+html body:not(#_) :is(
+  .modal-x, .mn-form-cerrar, .modal-box .mm-cerrar, .np-close, .mp-close,
+  .close-cart, .detalle-close, .verify-modal-close, .pers-cerrar,
+  .mp-detalle-cerrar, .legal-modal-cerrar,
+  .mn-adic-del, .grid-lineas > .btn-icon-del, .tv-errorbox > button
+)::before,
+html body:not(#_) :is(
+  .modal-x, .mn-form-cerrar, .modal-box .mm-cerrar, .np-close, .mp-close,
+  .close-cart, .detalle-close, .verify-modal-close, .pers-cerrar,
+  .mp-detalle-cerrar, .legal-modal-cerrar,
+  .mn-adic-del, .grid-lineas > .btn-icon-del, .tv-errorbox > button
+)::after {
+  content: "" !important;
+  grid-area: 1 / 1 !important;
+  position: static !important;
+  inset: auto !important;
+  display: block !important;
+  width: 14px !important;
+  height: 2px !important;
+  margin: 0 !important;
+  border-radius: 2px;
+  background: currentColor !important;
+  font-size: 0 !important;
+}
+
+html body:not(#_) :is(
+  .modal-x, .mn-form-cerrar, .modal-box .mm-cerrar, .np-close, .mp-close,
+  .close-cart, .detalle-close, .verify-modal-close, .pers-cerrar,
+  .mp-detalle-cerrar, .legal-modal-cerrar,
+  .mn-adic-del, .grid-lineas > .btn-icon-del, .tv-errorbox > button
+)::before {
+  transform: rotate(45deg) !important;
+}
+
+html body:not(#_) :is(
+  .modal-x, .mn-form-cerrar, .modal-box .mm-cerrar, .np-close, .mp-close,
+  .close-cart, .detalle-close, .verify-modal-close, .pers-cerrar,
+  .mp-detalle-cerrar, .legal-modal-cerrar,
+  .mn-adic-del, .grid-lineas > .btn-icon-del, .tv-errorbox > button
+)::after {
+  transform: rotate(-45deg) !important;
+}
+
+
+/* =====================================================================
+   Ojito de contraseña: centrado vertical en TODOS los campos
+   (modo claro y oscuro)
+   ===================================================================== */
+
+/* 1) El margen del input pasa al contenedor, para que el 50% sea el del input */
+html body:not(#_) .campo-password > input,
+html body:not(#_) .campo-password > .input {
+  margin-bottom: 0 !important;
+}
+html body:not(#_) .campo-password {
+  position: relative !important;
+  margin-bottom: 20px;
+}
+
+/* 2) El botón del ojo, centrado respecto al input */
+html body:not(#_) :is(
+  .boton-mostrar-password,
+  .mp-pw-toggle,
+  .cfg-pw-toggle,
+  .bk-pw-toggle,
+  .password-toggle,
+  button[aria-label="Mostrar contraseña"],
+  button[aria-label="Ocultar contraseña"]
+):has(svg) {
+  position: absolute !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 28px !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+
+/* 3) El SVG no debe comportarse como texto en línea */
+html body:not(#_) :is(
+  .boton-mostrar-password,
+  .mp-pw-toggle,
+  .cfg-pw-toggle,
+  .bk-pw-toggle,
+  .password-toggle,
+  button[aria-label="Mostrar contraseña"],
+  button[aria-label="Ocultar contraseña"]
+):has(svg) svg {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+
+
+/* =====================================================================
+   X con estilos en línea (sin clase): centradas en claro y oscuro
+   (Reportes limpiar búsqueda, Factura, quitar producto en Ventas,
+   quitar línea en Compras)
+   ===================================================================== */
+html body:not(#_) :is(
+  button[aria-label="Limpiar búsqueda"],
+  button[title="Quitar producto"],
+  button[aria-label="Quitar"],
+  button[aria-label="Cerrar"][style*="border-radius: 50%"]
+):not(:has(svg)) {
+  display: inline-grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+html body:not(#_) :is(
+  button[aria-label="Limpiar búsqueda"],
+  button[title="Quitar producto"],
+  button[aria-label="Quitar"],
+  button[aria-label="Cerrar"][style*="border-radius: 50%"]
+):not(:has(svg))::before,
+html body:not(#_) :is(
+  button[aria-label="Limpiar búsqueda"],
+  button[title="Quitar producto"],
+  button[aria-label="Quitar"],
+  button[aria-label="Cerrar"][style*="border-radius: 50%"]
+):not(:has(svg))::after {
+  content: "" !important;
+  grid-area: 1 / 1 !important;
+  display: block !important;
+  width: 12px !important;
+  height: 2px !important;
+  border-radius: 2px;
+  background: currentColor !important;
+}
+
+html body:not(#_) :is(
+  button[aria-label="Limpiar búsqueda"],
+  button[title="Quitar producto"],
+  button[aria-label="Quitar"],
+  button[aria-label="Cerrar"][style*="border-radius: 50%"]
+):not(:has(svg))::before { transform: rotate(45deg) !important; }
+
+html body:not(#_) :is(
+  button[aria-label="Limpiar búsqueda"],
+  button[title="Quitar producto"],
+  button[aria-label="Quitar"],
+  button[aria-label="Cerrar"][style*="border-radius: 50%"]
+):not(:has(svg))::after { transform: rotate(-45deg) !important; }
+
+
+/* =====================================================================
+   X de iconos (lucide) en los selectores: centrar el svg en su botón
+   ===================================================================== */
+html body:not(#_) :is(.select-buscable, .select-oscuro, [class*="select"]) button[aria-label="Limpiar búsqueda"]:has(svg),
+html body:not(#_) button[aria-label="Limpiar búsqueda"]:has(svg) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+
+html body:not(#_) button[aria-label="Limpiar búsqueda"]:has(svg) svg {
+  display: block !important;
+  margin: 0 !important;
+  flex: 0 0 auto !important;
+}
+
+
+/* =====================================================================
+   Barras de desplazamiento naranja con flechitas naranja
+   (modo claro y oscuro)
+   ===================================================================== */
+
+/* 1) Chrome / Edge / Safari: scrollbar-width y scrollbar-color hacen que el
+      navegador ignore ::-webkit-scrollbar, así que se anulan
+      (excepto en las barras que se ocultan a propósito). */
+@supports selector(::-webkit-scrollbar) {
+  html:not(#_),
+  html body:not(#_) *:not(.acc-panel):not(.tv-cols):not(.header-center) {
+    scrollbar-width: auto !important;
+    scrollbar-color: auto !important;
+  }
+}
+
+/* 2) Tamaño */
+html:not(#_)::-webkit-scrollbar,
+html body:not(#_) *::-webkit-scrollbar {
+  width: 12px !important;
+  height: 12px !important;
+}
+
+/* 3) Pista (fondo): crema en claro, negra en oscuro */
+html:not(#_)::-webkit-scrollbar-track,
+html:not(#_)::-webkit-scrollbar-corner,
+html body:not(#_) *::-webkit-scrollbar-track,
+html body:not(#_) *::-webkit-scrollbar-corner {
+  background: #fff3e6 !important;
+  margin: 0 !important;
+}
+html:has(body.dark-mode):not(#_)::-webkit-scrollbar-track,
+html:has(body.dark-mode):not(#_)::-webkit-scrollbar-corner,
+html body.dark-mode:not(#_) *::-webkit-scrollbar-track,
+html body.dark-mode:not(#_) *::-webkit-scrollbar-corner {
+  background: #000000 !important;
+}
+
+/* 4) Barra (la parte que se mueve) */
+html:not(#_)::-webkit-scrollbar-thumb,
+html body:not(#_) *::-webkit-scrollbar-thumb {
+  background-color: #e8821a !important;
+  border-radius: 999px !important;
+}
+html:not(#_)::-webkit-scrollbar-thumb:hover,
+html:not(#_)::-webkit-scrollbar-thumb:active,
+html body:not(#_) *::-webkit-scrollbar-thumb:hover,
+html body:not(#_) *::-webkit-scrollbar-thumb:active {
+  background-color: #d4761a !important;
+}
+
+/* 5) Flechitas: solo el triángulo naranja, sin cuadro de fondo */
+html:not(#_)::-webkit-scrollbar-button:single-button,
+html body:not(#_) *::-webkit-scrollbar-button:single-button {
+  display: block !important;
+  width: 12px !important;
+  height: 12px !important;
+  background-color: transparent !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 10px 10px !important;
+}
+
+/* Arriba */
+html:not(#_)::-webkit-scrollbar-button:single-button:vertical:decrement,
+html body:not(#_) *::-webkit-scrollbar-button:single-button:vertical:decrement {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M5 2 L9 8 L1 8 Z' fill='%23e8821a'/></svg>") !important;
+}
+/* Abajo */
+html:not(#_)::-webkit-scrollbar-button:single-button:vertical:increment,
+html body:not(#_) *::-webkit-scrollbar-button:single-button:vertical:increment {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M5 8 L9 2 L1 2 Z' fill='%23e8821a'/></svg>") !important;
+}
+/* Izquierda */
+html:not(#_)::-webkit-scrollbar-button:single-button:horizontal:decrement,
+html body:not(#_) *::-webkit-scrollbar-button:single-button:horizontal:decrement {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M2 5 L8 1 L8 9 Z' fill='%23e8821a'/></svg>") !important;
+}
+/* Derecha */
+html:not(#_)::-webkit-scrollbar-button:single-button:horizontal:increment,
+html body:not(#_) *::-webkit-scrollbar-button:single-button:horizontal:increment {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M8 5 L2 1 L2 9 Z' fill='%23e8821a'/></svg>") !important;
+}
+
+/* 6) Firefox: no admite flechitas personalizadas, solo color y grosor */
+@supports not selector(::-webkit-scrollbar) {
+  html:not(#_),
+  html body:not(#_) * {
+    scrollbar-width: thin !important;
+    scrollbar-color: #e8821a #fff3e6 !important;
+  }
+  html:has(body.dark-mode):not(#_),
+  html body.dark-mode:not(#_) * {
+    scrollbar-color: #e8821a #000000 !important;
+  }
+}
+
+
+/* =====================================================================
+   Sin migas de pan (Inicio > Nosotros) en ninguna página
+   ===================================================================== */
+html body:not(#_) :is(.public-breadcrumbs, .admin-breadcrumbs, .breadcrumbs-wrap) {
+  display: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 0 !important;
 }

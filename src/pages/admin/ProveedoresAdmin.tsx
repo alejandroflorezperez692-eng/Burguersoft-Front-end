@@ -11,6 +11,8 @@ import { mensajeError } from '../../utils/errores';
 import SelectOscuro from '../../components/SelectOscuro';
 import Paginacion, { paginar } from '../../components/Paginacion';
 import DataTable, { type DataTableColumn } from '../../components/DataTable';
+import Boton from '../../components/Boton';
+import { Trash2 as Trash2Icon } from 'lucide-react';
 
 interface Proveedor {
   id: number;
@@ -302,7 +304,7 @@ const load = async (silencioso = false) => {
           <p className="subtitulo">Administra los proveedores de insumos</p>
         </div>
         {esAdmin && (
-          <button className="btn-primary" onClick={openNew}>+ Nuevo proveedor</button>
+          <Boton variante="agregar" className="btn-primary" onClick={openNew}>Nuevo proveedor</Boton>
         )}
       </div>
 
@@ -324,7 +326,7 @@ const load = async (silencioso = false) => {
               aria-label="Buscar proveedor"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-            />
+             maxLength={100}/>
           </div>
 
           <div className="mn-view-toggle" role="group" aria-label="Cambiar vista">
@@ -366,13 +368,11 @@ const load = async (silencioso = false) => {
               placeholder="Filtrar por nombre..."
               value={filtroNombre}
               onChange={(e) => setFiltroNombre(e.target.value)}
-            />
+             maxLength={100}/>
           </div>
 
           {hayFiltros && (
-            <button type="button" className="btn-cancel" onClick={limpiarFiltros} style={{ height: 42 }}>
-              Limpiar filtros
-            </button>
+            <Boton variante="limpiar" type="button" className="btn-cancel" onClick={limpiarFiltros} style={{ height: 42 }}>Limpiar filtros</Boton>
           )}
         </div>
       </div>
@@ -448,8 +448,8 @@ const load = async (silencioso = false) => {
               <span className="detalle-estado dot-activo">ID {detalle.id}</span>
               {esAdmin && (
                 <div className="detalle-actions">
-                  <button className="btn-det-editar" onClick={() => openEdit(detalle)} data-tooltip="Editar">Editar</button>
-                  <button className="btn-det-eliminar" onClick={() => pedirEliminar(detalle.id)} data-tooltip="Eliminar">Eliminar</button>
+                  <Boton variante="editar" className="btn-det-editar" onClick={() => openEdit(detalle)} data-tooltip="Editar">Editar</Boton>
+                  <Boton variante="eliminar" className="btn-det-eliminar" onClick={() => pedirEliminar(detalle.id)} data-tooltip="Eliminar">Eliminar</Boton>
                 </div>
               )}
             </div>
@@ -576,8 +576,8 @@ const load = async (silencioso = false) => {
               ¿Eliminar el proveedor "{confirmDel.nombre}"? Esta acción no se puede deshacer.
             </p>
             <div className="mn-modal-actions">
-              <button type="button" className="mn-btn-cancel" onClick={() => setConfirmDel(null)} disabled={eliminando}>Cancelar</button>
-              <button type="button" className="mn-btn-confirm" onClick={del} disabled={eliminando}>
+              <Boton variante="cancelar" type="button" className="mn-btn-cancel" onClick={() => setConfirmDel(null)} disabled={eliminando}>Cancelar</Boton>
+              <button type="button" className="mn-btn-confirm" onClick={del} disabled={eliminando}><Trash2Icon size={16} className="btn-ico" aria-hidden="true" />
                 {eliminando ? 'Eliminando...' : 'Sí, eliminar'}
               </button>
             </div>

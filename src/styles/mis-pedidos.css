@@ -498,8 +498,6 @@ body.dark-mode .btn-cancelar-pedido:hover:not(:disabled) {
 body.dark-mode .pedido-comprobante { background: #241d18; border-color: #3a3028; }
 body.dark-mode .pedido-comprobante-texto strong { color: #f5e6d8; }
 body.dark-mode .pedido-comprobante-texto span { color: #cbb8a4; }
-body.dark-mode .comprobante-modal-adjuntar,
-body.dark-mode .comprobante-modal-preview { background: #241d18; border-color: #4a3b2f; color: #f5e6d8; }
 
 @media (max-width: 540px) {
   .pedido-comprobante { flex-direction: column; align-items: flex-start; }

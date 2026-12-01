@@ -87,13 +87,13 @@
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: var(--font-sans);
   --font-cuerpo: var(--font-sans);
-  --fs-xs: 0.75rem;   
-  --fs-sm: 0.875rem;  
-  --fs-md: 1rem;     
-  --fs-lg: 1.125rem;  
-  --fs-xl: 1.25rem;   
-  --fs-2xl: 1.5rem;   
-  --fs-3xl: 2rem;     
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.25rem;
+  --fs-2xl: 1.5rem;
+  --fs-3xl: 2rem;
 
   --color-primario: #E8821A;
   --color-acento: #f5a623;
@@ -885,7 +885,7 @@ body.dark-mode .checkout-required,
 body.dark-mode .cfg-req,
 body.dark-mode .mn-req,
 body.dark-mode .mp-req {
-color: #f87171 !important;
+  color: #f87171 !important;
 }
 
 
@@ -2034,6 +2034,31 @@ body:not(.dark-mode) .acc-btn-tile.activa:active {
 }
 body:not(.dark-mode) .acc-btn-tile:focus:not(:focus-visible) {
   box-shadow: none !important;
+}
+
+
+
+/* Botones con icono (punto 9) */
+.btn-con-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-con-icono svg {
+  flex-shrink: 0;
+}
+
+/* Icono que acompaña al texto de un botón (punto 9) */
+.btn-ico {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.45em;
+  vertical-align: -0.17em;
+  stroke-width: 2;
+  pointer-events: none;
 }
 
 /* Títulos de página unificados (todos los módulos) */
