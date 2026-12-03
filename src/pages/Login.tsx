@@ -210,6 +210,7 @@ export default function Login() {
 
           <CaptchaLocal
             ref={captchaRef}
+            action="login"
             onChange={(id, respuesta) => setCaptcha({ id, respuesta })}
           />
 

@@ -42,6 +42,7 @@ export default function Contactanos() {
       const { data } = await apiClient.post<{ message?: string }>('/contacto', {
         ...form,
         captcha_id: captchaValido.current.id,
+        captcha_respuesta: captchaValido.current.respuesta,
       });
       showToast(data?.message ?? '¡Mensaje enviado! Te responderemos pronto.', false);
       setForm(FORM_VACIO);
@@ -234,6 +235,7 @@ export default function Contactanos() {
 
           <CaptchaLocal
             ref={captchaRef}
+            action="contact"
             onChange={(id, respuesta) => {
               captchaValido.current = { id, respuesta };
             }}
