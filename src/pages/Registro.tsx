@@ -372,7 +372,7 @@ export default function Registro() {
             </label>
           </div>
 
-          <CaptchaLocal ref={captchaRef} onChange={(id, respuesta) => setCaptcha({ id, respuesta })} />
+          <CaptchaLocal accion="register" ref={captchaRef} onChange={(id, respuesta) => setCaptcha({ id, respuesta })} />
 
           <button type="submit" className="boton-registro" disabled={loading || !captcha.respuesta}><UserPlusIcon size={16} className="btn-ico" aria-hidden="true" />
             {loading ? 'REGISTRANDO…' : 'Registrarse'}

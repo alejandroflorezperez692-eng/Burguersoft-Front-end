@@ -2,9 +2,12 @@ import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useSta
 import apiClient from '../api/client';
 
 export type CaptchaLocalRef = { recargar: () => void };
-type Props = { onChange: (id: string, respuesta: string) => void };
+type Props = {
+  accion: 'login' | 'register' | 'contact';
+  onChange: (id: string, respuesta: string) => void;
+};
 
-const CaptchaLocal = forwardRef<CaptchaLocalRef, Props>(({ onChange }, ref) => {
+const CaptchaLocal = forwardRef<CaptchaLocalRef, Props>(({ accion, onChange }, ref) => {
   const [id, setId] = useState('');
   const [estado, setEstado] = useState<'idle' | 'cargando' | 'ok' | 'error'>('idle');
   const [honeypot, setHoneypot] = useState('');
@@ -19,12 +22,12 @@ const CaptchaLocal = forwardRef<CaptchaLocalRef, Props>(({ onChange }, ref) => {
     setId('');
     onChangeRef.current('', '');
     try {
-      const { data } = await apiClient.get<{ id: string }>('/captcha');
+      const { data } = await apiClient.get<{ id: string }>('/captcha', { params: { accion } });
       setId(data.id);
     } catch {
       setEstado('error');
     }
-  }, []);
+  }, [accion]);
 
   useEffect(() => { cargar(); }, [cargar]);
   useImperativeHandle(ref, () => ({ recargar: cargar }), [cargar]);
@@ -34,7 +37,7 @@ const CaptchaLocal = forwardRef<CaptchaLocalRef, Props>(({ onChange }, ref) => {
     let cancelado = false;
     const t = setTimeout(async () => {
       try {
-        await apiClient.post('/captcha/verificar', { id, website: honeypotRef.current });
+        await apiClient.post('/captcha/verificar', { id, accion, website: honeypotRef.current });
         if (cancelado) return;
         setEstado('ok');
         onChangeRef.current(id, 'ok');
@@ -43,7 +46,7 @@ const CaptchaLocal = forwardRef<CaptchaLocalRef, Props>(({ onChange }, ref) => {
       }
     }, 1200);
     return () => { cancelado = true; clearTimeout(t); };
-  }, [id]);
+  }, [id, accion]);
 
   const marcar = (e: React.MouseEvent) => {
     if (!e.isTrusted || estado !== 'error') return;
