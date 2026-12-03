@@ -57,3 +57,60 @@
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: none; }
 }
+
+/* Al desplegar Reportes aparece la barra de scroll y "Copias de seguridad" saltaba a dos líneas.
+   Se reserva el espacio de la barra y se ajusta un poco el espaciado para que todo quepa en una línea. */
+.sidebar-footer {
+  scrollbar-gutter: stable;
+}
+
+.sidebar-item > a {
+  gap: 10px;
+  padding: 11px 12px;
+  letter-spacing: 0.6px;
+}
+
+.sidebar-item > a .sidebar-label {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Submenú de Reportes cuando el menú lateral está contraído: panel flotante junto al icono */
+.sidebar-flotante {
+  position: fixed;
+  z-index: 200;
+  min-width: 180px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--header-bg, #1a0d08);
+  border: 1px solid rgba(232, 130, 26, 0.45);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  animation: sidebar-sub-in 0.15s ease-out;
+}
+
+.sidebar-flotante a {
+  display: block;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.sidebar-flotante a:hover {
+  background: rgba(232, 130, 26, 0.14);
+  color: #fff;
+}
+
+.sidebar-flotante a.active {
+  background: rgba(232, 130, 26, 0.2);
+  color: #ffb25c;
+}

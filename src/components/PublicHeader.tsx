@@ -6,7 +6,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useCart } from '../hooks/useCart';
 import PerfilModal from './PerfilModal';
 import CartPanel from './CartPanel';
-import AdminLoading from './AdminLoading';
+import { forzarCarga } from '../utils/cargaGlobal';
 import Breadcrumb from './Breadcrumb';
 import { normalizarRol } from '../utils/roles';
 import ConfirmarSalida from './ConfirmarSalida';
@@ -29,7 +29,6 @@ export default function PublicHeader() {
   const [menuAbierto, setMenuAbierto] = useState(false);
   const [confirmarSalida, setConfirmarSalida] = useState(false);
   const [perfilOpen, setPerfilOpen] = useState(false);
-  const [saliendo, setSaliendo] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -44,25 +43,16 @@ export default function PublicHeader() {
 
   const handleSalir = () => {
     setMenuAbierto(false);
-    setSaliendo(true);
+    forzarCarga('Cerrando sesión', 'Hasta pronto');
     setTimeout(() => {
       // Igual que en el panel: limpiar sesión y navegar en la misma transición
       // para no renderizar un estado intermedio a mitad del cierre.
       startTransition(() => {
         logout();
         navigate('/', { replace: true, state: { toast: 'logout_ok' } });
-        setSaliendo(false);
       });
-    }, 500);
+    }, 300);
   };
-
-  if (saliendo) {
-    return (
-      <div style={{ position: 'fixed', inset: 0, zIndex: 9999, background: '#fff' }}>
-        <AdminLoading texto="Cerrando sesión" subtexto="Hasta pronto" />
-      </div>
-    );
-  }
 
   return (
     <>

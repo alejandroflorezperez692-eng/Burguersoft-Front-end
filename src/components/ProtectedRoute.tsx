@@ -19,8 +19,10 @@ export default function ProtectedRoute({
   if (loading) return null;
 
   if (!isAuthenticated) {
+    // Páginas públicas: se muestran de inmediato (antes quedaban en blanco mientras se cerraba la sesión).
+    if (allowGuest) return <Outlet />;
     if (cerrandoSesion) return null;
-    return allowGuest ? <Outlet /> : <AccesoDenegado />;
+    return <AccesoDenegado />;
   }
 
   const rol = normalizarRol(user?.role);

@@ -25,7 +25,7 @@ import '../styles/nu-admin.css';
 import '../styles/sidebar-sub.css';
 import '../styles/dark-fixes.css';
 import '../styles/claro-fixes.css';
-import AdminLoading from '../components/AdminLoading';
+import { forzarCarga } from '../utils/cargaGlobal';
 import AdminFooter from '../components/AdminFooter';
 import AsistenteIA from '../components/AsistenteIA';
 import NotificacionesBoton from '../components/NotificacionesBoton';
@@ -93,12 +93,34 @@ export default function AdminLayout() {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
-  const [saliendo, setSaliendo] = useState(false);
   const [confirmarSalida, setConfirmarSalida] = useState(false);
   const [colapsado, setColapsado] = useState(
     () => localStorage.getItem('sidebarCollapsed') === '1'
   );
   const [reportesAbierto, setReportesAbierto] = useState(() => location.pathname.startsWith('/reportes'));
+  // Con el menú contraído, Reportes abre un panel flotante junto al icono.
+  const [flotante, setFlotante] = useState<{ top: number; left: number } | null>(null);
+
+  useEffect(() => {
+    if (!flotante) return;
+    const cerrar = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent) {
+        if (e.key === 'Escape') setFlotante(null);
+        return;
+      }
+      if (!(e.target as HTMLElement).closest('.sidebar-flotante, .sidebar-reportes-btn')) setFlotante(null);
+    };
+    document.addEventListener('mousedown', cerrar);
+    document.addEventListener('keydown', cerrar);
+    return () => {
+      document.removeEventListener('mousedown', cerrar);
+      document.removeEventListener('keydown', cerrar);
+    };
+  }, [flotante]);
+
+  useEffect(() => {
+    if (!colapsado) setFlotante(null);
+  }, [colapsado]);
   const userMenuRef = useRef<HTMLDivElement>(null);
   const cerrarMenu = () => setMenuOpen(false);
   const rol = normalizarRol(user?.role);
@@ -120,7 +142,7 @@ export default function AdminLayout() {
     }, []);
 
   const handleSalir = () => {
-  setSaliendo(true);
+  forzarCarga('Cerrando sesión', 'Hasta pronto');
   setTimeout(() => {
     // logout() y navigate() deben confirmarse en el mismo render.
     // React Router 7 hace la navegación en una transición de baja prioridad;
@@ -130,9 +152,8 @@ export default function AdminLayout() {
     startTransition(() => {
       logout();
       navigate('/', { replace: true, state: { toast: 'logout_ok' } });
-      setSaliendo(false);
     });
-  }, 500);
+  }, 300);
 };
 
 const irAMiPerfil = () => {
@@ -175,14 +196,6 @@ const salirDesdeMenuUsuario = () => {
     };
   }, [userMenuOpen]);
 
-  if (saliendo) {
-    return (
-      <div style={{ position: 'fixed', inset: 0, zIndex: 9999, background: '#fff' }}>
-        <AdminLoading texto="Cerrando sesión" subtexto="Hasta pronto" />
-      </div>
-    );
-  }
-
   return (
     <div className={`admin-body${colapsado ? ' sidebar-collapsed' : ''}`}>
       <aside className={`sidebar${menuOpen ? ' open' : ''}`}>
@@ -213,14 +226,33 @@ const salirDesdeMenuUsuario = () => {
                 <a
                   href="#reportes"
                   title={item.label}
-                  className={location.pathname.startsWith('/reportes') ? 'active' : undefined}
-                  aria-expanded={reportesAbierto}
-                  onClick={(e) => { e.preventDefault(); setReportesAbierto((v) => !v); }}
+                  className={`sidebar-reportes-btn${location.pathname.startsWith('/reportes') ? ' active' : ''}`}
+                  aria-expanded={colapsado ? flotante !== null : reportesAbierto}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (colapsado) {
+                      const r = e.currentTarget.getBoundingClientRect();
+                      setFlotante((f) => (f ? null : { top: r.top, left: r.right + 8 }));
+                    } else {
+                      setReportesAbierto((v) => !v);
+                    }
+                  }}
                 >
                   <img src={item.icono} alt="" className="icono-sidebar" />
                   <span className="sidebar-label">{item.label}</span>
                   {!colapsado && <span style={{ marginLeft: 'auto', fontSize: 11 }}>{reportesAbierto ? '▲' : '▼'}</span>}
                 </a>
+                {colapsado && flotante && (
+                  <div className="sidebar-flotante" role="menu" style={{ top: flotante.top, left: flotante.left }}>
+                    {SUBMENU_REPORTES.map((s) => (
+                      <NavLink key={s.to} to={s.to} role="menuitem"
+                        onClick={() => { setFlotante(null); cerrarMenu(); }}
+                        className={({ isActive }) => (isActive ? 'active' : undefined)}>
+                        {s.label}
+                      </NavLink>
+                    ))}
+                  </div>
+                )}
                 {reportesAbierto && !colapsado && (
                   <div className="sidebar-sub">
                     {SUBMENU_REPORTES.map((s) => (

@@ -22,8 +22,16 @@ const sanitizar = (mensaje: unknown, status?: number): string => {
   return status && status >= 500 ? MENSAJE_SERVIDOR : MENSAJE_DESCONOCIDO;
 };
 
+/** Peticiones de fondo: no deben mantener el cargador de pantalla completa. */
+const SIN_CARGADOR = /^\/(me|logout|asistente|notificaciones|alertas)(\/|\?|$)/;
+type ConToken = { __cargaToken?: number };
+const sinCargador = (url?: string) => SIN_CARGADOR.test(url ?? '');
+const cerrarCarga = (config?: ConToken) => {
+  if (config?.__cargaToken !== undefined) cargaFinalizada(config.__cargaToken);
+};
+
 apiClient.interceptors.request.use((config) => {
-  cargaIniciada();
+  if (!sinCargador(config.url)) (config as ConToken).__cargaToken = cargaIniciada();
   const token = sessionStorage.getItem('token');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
@@ -33,11 +41,11 @@ apiClient.interceptors.request.use((config) => {
 
 apiClient.interceptors.response.use(
   (response) => {
-    cargaFinalizada();
+    cerrarCarga(response.config as ConToken);
     return response;
   },
   (error) => {
-    cargaFinalizada();
+    cerrarCarga(error.config as ConToken);
     const token = sessionStorage.getItem('token');
     const esLogin = error.config?.url?.includes('/login');
 

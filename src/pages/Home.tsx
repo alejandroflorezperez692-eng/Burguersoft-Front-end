@@ -68,6 +68,8 @@ export default function Home() {
   useEffect(() => {
     if ((location.state as { toast?: string } | null)?.toast !== 'logout_ok') return;
     setAvisoSesion('Has cerrado sesión correctamente.');
+    // El estado de navegación sobrevive a F5: se borra para que el aviso no vuelva a salir al recargar.
+    window.history.replaceState({ ...window.history.state, usr: null }, '');
     const t = setTimeout(() => setAvisoSesion(null), 6000);
     return () => clearTimeout(t);
     
