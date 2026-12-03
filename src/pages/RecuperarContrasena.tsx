@@ -60,7 +60,7 @@ export default function RecuperarContrasena() {
     }
     setLoading(true);
     try {
-      await apiClient.post('/recuperar-contrasena', { email: emailLimpio });
+      await apiClient.post('/recuperar-contrasena', { email: emailLimpio, correo: emailLimpio });
       sessionStorage.setItem('correo_recuperacion', emailLimpio);
       navigate('/verificar-codigo');
     } catch (err) {
