@@ -5714,6 +5714,55 @@ html body:not(.dark-mode) .reportes-page .btn-cancel:hover:not(:disabled) {
   color: #ffffff !important;
 }
 
+html body:not(.dark-mode) .admin-body .reportes-page .dt-filtros input[type="date"] {
+  box-sizing: border-box;
+  min-width: 145px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1.5px solid var(--brand) !important;
+  border-radius: var(--r-sm, 10px);
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  color-scheme: light;
+  accent-color: var(--brand);
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+html body:not(.dark-mode) .admin-body .reportes-page .dt-filtros input[type="date"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--brand-glow);
+}
+
+html body:not(.dark-mode) .admin-body .reportes-page .dt-filtros input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(54%) sepia(88%) saturate(849%) hue-rotate(348deg) brightness(94%) contrast(91%);
+  cursor: pointer;
+}
+
+body.dark-mode .admin-body .reportes-page .dt-filtros input[type="date"] {
+  box-sizing: border-box;
+  min-width: 145px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1.5px solid var(--brand) !important;
+  border-radius: var(--r-sm, 10px);
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  color-scheme: dark;
+  accent-color: var(--brand);
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+body.dark-mode .admin-body .reportes-page .dt-filtros input[type="date"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--brand-glow);
+}
+
 /* Botones de "Mostrar" (Todo, Ventas, Productos, Compras): el activo naranja con letra blanca */
 html body:not(.dark-mode) .reportes-page [role="group"][aria-label="Mostrar"] {
   background: #ffffff !important;

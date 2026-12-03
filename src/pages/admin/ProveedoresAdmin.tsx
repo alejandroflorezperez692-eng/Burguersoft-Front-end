@@ -288,8 +288,8 @@ const load = async (silencioso = false) => {
           align: 'center' as const,
           cell: (m: Proveedor) => (
             <div className="mn-table-actions">
-              <button type="button" className="mn-btn-edit" onClick={() => openEdit(m)} data-tooltip="Editar">Editar</button>
-              <button type="button" className="mn-btn-del" onClick={() => pedirEliminar(m.id)} data-tooltip="Eliminar">Eliminar</button>
+              <Boton variante="editar" type="button" className="mn-btn-edit" onClick={() => openEdit(m)} data-tooltip="Editar">Editar</Boton>
+              <Boton variante="eliminar" type="button" className="mn-btn-del" onClick={() => pedirEliminar(m.id)} data-tooltip="Eliminar">Eliminar</Boton>
             </div>
           ),
         }]
@@ -550,9 +550,9 @@ const load = async (silencioso = false) => {
                         <span className="mn-upload-name">
                           {archivo ? archivo.name : form.img ? 'Logo actual' : 'Ningún archivo seleccionado'}
                         </span>
-                        <button type="button" className="mn-btn-pick" onClick={() => fileRef.current?.click()}>
+                        <Boton variante="subir" type="button" className="mn-btn-pick" onClick={() => fileRef.current?.click()}>
                           {preview || form.img ? 'Cambiar' : 'Seleccionar'}
-                        </button>
+                        </Boton>
                       </div>
                       <input ref={fileRef} className="mn-file-input" type="file" accept="image/*" onChange={elegirLogo} />
                     </div>
@@ -561,8 +561,8 @@ const load = async (silencioso = false) => {
               </div>
 
               <div className="mn-form-footer">
-                <button type="button" className="mn-btn-submit" onClick={save}>{editId ? 'Actualizar' : 'Guardar Proveedor'}</button>
-                <button type="button" className="mn-btn-cancel" onClick={() => setModal(false)}>Cancelar</button>
+                <Boton variante={editId ? 'actualizar' : 'guardar'} type="button" className="mn-btn-submit" onClick={save}>{editId ? 'Actualizar' : 'Guardar Proveedor'}</Boton>
+                <Boton variante="cancelar" type="button" className="mn-btn-cancel" onClick={() => setModal(false)}>Cancelar</Boton>
               </div>
             </div>
           </div>

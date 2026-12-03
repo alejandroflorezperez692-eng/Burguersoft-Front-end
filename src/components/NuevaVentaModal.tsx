@@ -463,7 +463,6 @@ export default function NuevaVentaModal({ abierto, onClose, onCreada, mesaInicia
               <div className="np-total">
                 <span>{tieneCuenta ? 'Total a agregar' : 'Total'}</span><b>{money(total)}</b>
               </div>
-              <Boton variante="cancelar" type="button" onClick={cerrar}>Cancelar</Boton>
               <button type="button" className="np-finalizar" disabled={lineas.length === 0 || enviando} onClick={guardar}><CheckIcon size={16} className="btn-ico" aria-hidden="true" />
                 {enviando ? 'Enviando…' : tieneCuenta ? `Agregar a la mesa ${mesa}` : 'Finalizar pedido'}
               </button>

@@ -1224,14 +1224,15 @@ ${c.anuladas ? `<p class="nota">Canceladas / rechazadas: ${c.anuladas}</p>` : ''
       accessor: (v) => (v?.detalles ?? []).map((d) => d?.producto?.nombre).filter(Boolean).join(', '),
       sortable: false,
       cell: (v) => (
-        <button
+        <Boton
+          variante="ver"
           type="button"
           className="btn-cancel"
           style={{ padding: '5px 10px', fontSize: 12, whiteSpace: 'nowrap' }}
           onClick={() => setDetalleId(v.id)}
         >
           Ver detalle
-        </button>
+        </Boton>
       ),
     },
     {
@@ -1266,14 +1267,15 @@ ${c.anuladas ? `<p class="nota">Canceladas / rechazadas: ${c.anuladas}</p>` : ''
       exportable: false,
       align: 'center',
       cell: (v) => (
-        <button
+        <Boton
+          variante="historial"
           type="button"
           className="btn-cancel"
           style={{ padding: '5px 10px', fontSize: 12, whiteSpace: 'nowrap' }}
           onClick={() => setHistorialId(v.id)}
         >
           Ver historial
-        </button>
+        </Boton>
       ),
     },
     {
@@ -1285,24 +1287,26 @@ ${c.anuladas ? `<p class="nota">Canceladas / rechazadas: ${c.anuladas}</p>` : ''
       exportable: false,
       cell: (v) => (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}>
-          <button
+          <Boton
+            variante="factura"
             type="button"
             className="btn-save"
             style={{ padding: '5px 10px', fontSize: 12, whiteSpace: 'nowrap' }}
             onClick={() => verFactura(v.id)}
           >
             Ver factura
-          </button>
+          </Boton>
 
           {esAdmin && !['Servido', 'Pendiente de pago', 'Pagado'].includes(v?.estado) && !NO_VENDIDOS.includes(v?.estado) && (
-            <button
+            <Boton
+              variante="cancelar"
               type="button"
               className="btn-cancel vt-btn-anular"
               style={{ padding: '5px 10px', fontSize: 12, whiteSpace: 'nowrap', color: 'var(--danger)', borderColor: 'var(--danger)' }}
               onClick={() => setCambioMotivo({ id: v.id, estado: 'Cancelado' })}
             >
               Cancelar
-            </button>
+            </Boton>
           )}
         </div>
       ),
@@ -1323,9 +1327,9 @@ ${c.anuladas ? `<p class="nota">Canceladas / rechazadas: ${c.anuladas}</p>` : ''
               {r.ventas} ventas · Vendido: <b>{moneda(r.total)}</b>
               {r.anuladas > 0 && <> · {r.anuladas} cancelada{r.anuladas > 1 ? 's' : ''} (no suma{r.anuladas > 1 ? 'n' : ''})</>}
             </span>
-            <button type="button" className="btn-save vt-dia-btn" onClick={() => abrirCierre(clave, clave)}>
+            <Boton icono={ClipboardCheckIcon} type="button" className="btn-save vt-dia-btn" onClick={() => abrirCierre(clave, clave)}>
               Cierre del día
-            </button>
+            </Boton>
           </div>
         </td>
       </tr>
