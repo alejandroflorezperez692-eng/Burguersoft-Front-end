@@ -294,7 +294,7 @@ export default function AsistenteIA() {
         pagina: pathname,
         historial,
       }, {
-        timeout: 60000, 
+        timeout: 260000,
       });
       setMensajes((m) => [...m, { role: 'assistant', content: data.respuesta, grafica: data.grafica ?? undefined }]);
     } catch (e) {

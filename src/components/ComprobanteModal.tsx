@@ -72,7 +72,7 @@ export default function ComprobanteModal({
 
       await apiClient.post(`/ventas/${ventaId}/comprobante`, form, {
         headers: { 'Content-Type': undefined },
-        timeout: 90000,
+        timeout: 260000,
       });
 
       onSubido();

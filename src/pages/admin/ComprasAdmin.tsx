@@ -667,7 +667,7 @@ const load = () => {
     vozRef.current?.stop();
     setInterpretando(true);
     try {
-      const { data } = await apiClient.post<RespuestaIA>('/compras/dictar', { texto }, { timeout: 60000 });
+      const { data } = await apiClient.post<RespuestaIA>('/compras/dictar', { texto }, { timeout: 280000 });
 
       setLineas(data.items.map((it) => ({
         materia_prima_id: it.materia_prima_id,
@@ -731,7 +731,7 @@ const load = () => {
       fd.append('archivo', listo);
       const { data } = await apiClient.post<RespuestaIA>('/compras/escanear', fd, {
         headers: { 'Content-Type': 'multipart/form-data' },
-        timeout: 120000,
+        timeout: 280000,
       });
 
       setLineas(data.items.map((it) => ({
