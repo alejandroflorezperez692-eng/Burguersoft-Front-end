@@ -538,6 +538,18 @@ export default function PedidosTurno() {
       return;
     }
 
+    if (exigeComprobante && archivoCobro) {
+      const tiposPermitidos = ['image/jpeg', 'image/png', 'image/webp'];
+      if (!tiposPermitidos.includes(archivoCobro.type)) {
+        alertar('El comprobante debe ser una imagen JPG, PNG o WEBP.');
+        return;
+      }
+      if (archivoCobro.size === 0 || archivoCobro.size > 8 * 1024 * 1024) {
+        alertar('El comprobante debe pesar entre 1 byte y 8 MB.');
+        return;
+      }
+    }
+
     pagandoRef.current = true;
     setPagando(true);
     try {
@@ -1255,11 +1267,26 @@ export default function PedidosTurno() {
                   style={{ display: 'none' }}
                   onChange={(e) => {
                     const archivo = e.target.files?.[0] ?? null;
-                    if (archivo && archivo.size > 8 * 1024 * 1024) {
-                      alertar('El comprobante no puede superar los 8 MB.');
-                      e.target.value = '';
-                      setArchivoCobro(null);
-                      return;
+                    if (archivo) {
+                      const tiposPermitidos = ['image/jpeg', 'image/png', 'image/webp'];
+                      if (!tiposPermitidos.includes(archivo.type)) {
+                        alertar('El comprobante debe ser una imagen JPG, PNG o WEBP.');
+                        e.target.value = '';
+                        setArchivoCobro(null);
+                        return;
+                      }
+                      if (archivo.size === 0) {
+                        alertar('El archivo del comprobante está vacío.');
+                        e.target.value = '';
+                        setArchivoCobro(null);
+                        return;
+                      }
+                      if (archivo.size > 8 * 1024 * 1024) {
+                        alertar('El comprobante no puede superar los 8 MB.');
+                        e.target.value = '';
+                        setArchivoCobro(null);
+                        return;
+                      }
                     }
                     setArchivoCobro(archivo);
                   }}

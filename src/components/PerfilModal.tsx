@@ -285,7 +285,7 @@ export default function PerfilModal({ isOpen, onClose }: { isOpen: boolean; onCl
                     if (v.length > 0 && v[0] !== '3') v = '3' + v.slice(1);
                     if (v.length > 10) v = v.slice(0, 10);
                     setTelefono(v);
-                  }} placeholder="3001234567" maxLength={10} minLength={10} pattern="[0-9]{10}" title="10 dígitos, debe iniciar por 3" required />
+                  }} placeholder="3001234567" maxLength={10} minLength={10} pattern="3[0-9]{9}" title="10 dígitos, debe iniciar por 3" required />
 
                 </div>
                 <div className="mp-field mp-full">

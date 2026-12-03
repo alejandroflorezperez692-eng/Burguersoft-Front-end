@@ -6,6 +6,7 @@ import CaptchaLocal, { type CaptchaLocalRef } from '../components/CaptchaLocal';
 import { useToast } from '../components/Toast';
 import apiClient from '../api/client';
 import { mensajeError } from '../utils/errores';
+import { esEmail, esNombre, esTelefonoContacto, limpiarTexto } from '../utils/validacion';
 import '../styles/public.css';
 import '../styles/contactanos.css';
 
@@ -32,6 +33,33 @@ export default function Contactanos() {
   const enviar = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    const nombre = limpiarTexto(form.nombre);
+    const email = form.email.trim().toLowerCase();
+    const telefono = limpiarTexto(form.telefono);
+    const asunto = limpiarTexto(form.asunto);
+    const mensaje = form.mensaje.trim();
+
+    if (!esNombre(nombre)) {
+      showToast('Escribe un nombre válido (mínimo 2 letras, sin números).', true);
+      return;
+    }
+    if (!esEmail(email)) {
+      showToast('Escribe un correo electrónico válido.', true);
+      return;
+    }
+    if (telefono && !esTelefonoContacto(telefono)) {
+      showToast('El teléfono debe tener entre 7 y 15 dígitos.', true);
+      return;
+    }
+    if (asunto.length < 3) {
+      showToast('El asunto debe tener al menos 3 caracteres.', true);
+      return;
+    }
+    if (mensaje.length < 10) {
+      showToast('El mensaje debe tener al menos 10 caracteres.', true);
+      return;
+    }
+
     if (!captchaValido.current.respuesta) {
       showToast('Completa la verificación de seguridad antes de enviar.', true);
       return;
@@ -40,7 +68,11 @@ export default function Contactanos() {
     setEnviando(true);
     try {
       const { data } = await apiClient.post<{ message?: string }>('/contacto', {
-        ...form,
+        nombre,
+        email,
+        telefono,
+        asunto,
+        mensaje,
         captcha_id: captchaValido.current.id,
         captcha_respuesta: captchaValido.current.respuesta,
       });
@@ -138,7 +170,7 @@ export default function Contactanos() {
           </div>
         </div>
 
-        <form className="contacto-form" onSubmit={enviar} noValidate>
+        <form className="contacto-form" onSubmit={enviar}>
           <h2>Escríbenos</h2>
           <p className="contacto-form-ayuda">
             Déjanos tus datos y tu mensaje. Responderemos al correo que indiques.

@@ -290,6 +290,10 @@ export default function BackupsAdmin() {
       showToast('Ingresa tu contraseña para generar la copia.', true);
       return;
     }
+    if (passGen.length < 6 || passGen.length > 64) {
+      showToast('La contraseña debe tener entre 6 y 64 caracteres.', true);
+      return;
+    }
     setGenerando(true);
     try {
       const r = await apiClient.post<RespuestaGeneracion>('/backups', {
@@ -342,6 +346,10 @@ export default function BackupsAdmin() {
     if (!restoreSel) return;
     if (!restorePass.trim()) {
       showToast('Ingresa la contraseña de tu cuenta o la usada al crear la copia.', true);
+      return;
+    }
+    if (restorePass.length < 6 || restorePass.length > 64) {
+      showToast('La contraseña debe tener entre 6 y 64 caracteres.', true);
       return;
     }
     setRestaurando(true);

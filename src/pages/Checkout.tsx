@@ -1130,7 +1130,7 @@ export default function Checkout() {
               <div className="checkout-resumen-total"><span>Total</span><span>{fmtCOP(total)}</span></div>
             </div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <Boton variante="volver" type="button" onClick={() => navigate('/menu-publico')}>Volver al menú</Boton>
+              <Boton variante="volver" type="button" className="checkout-btn-volver" onClick={() => navigate('/menu-publico')}>Volver al menú</Boton>
               <button type="submit" className="btn-pagar-ahora" disabled={enviando}><CreditCardIcon size={16} className="btn-ico" aria-hidden="true" />
                 {enviando ? 'Procesando...' : 'Pagar ahora'}
               </button>

@@ -10,6 +10,7 @@ import { mensajeError } from '../utils/errores';
 import iconoBloqueo from '../assets/img/bloquear.png';
 import AdminLoading from '../components/AdminLoading';
 import { Send as SendIcon } from 'lucide-react';
+import { esEmail } from '../utils/validacion';
 
 function segundosRestantesBloqueo(): number {
   const hasta = Number(sessionStorage.getItem('bloqueo_correo_hasta') ?? '0');
@@ -51,6 +52,10 @@ export default function RecuperarContrasena() {
     const emailLimpio = correo.trim().toLowerCase();
     if (!emailLimpio) {
       showToast('Por favor ingresa un correo válido.', true);
+      return;
+    }
+    if (!esEmail(emailLimpio)) {
+      showToast('Escribe un correo electrónico válido (ej: nombre@dominio.com).', true);
       return;
     }
     setLoading(true);

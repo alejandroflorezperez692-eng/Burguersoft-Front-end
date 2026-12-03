@@ -284,7 +284,7 @@ export default function ConfiguracionAdmin() {
 
             <div className="grid-2col">
               <div className="form-group">
-                <label htmlFor="admin-telefono">Teléfono (opcional)</label>
+                <label htmlFor="admin-telefono">Teléfono <span className="cfg-req">*</span></label>
                 <input
                   id="admin-telefono"
                   type="tel"
@@ -302,8 +302,10 @@ export default function ConfiguracionAdmin() {
                   }}
                   placeholder="3001234567"
                   maxLength={10}
+                  minLength={10}
                   disabled={cargando}
-                 pattern="[0-9]{10}"/>
+                  required
+                 pattern="3[0-9]{9}"/>
               </div>
               <div className="form-group">
                 <label htmlFor="admin-correo">Correo electrónico</label>

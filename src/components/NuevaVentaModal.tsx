@@ -7,6 +7,7 @@ import { useToast } from './Toast';
 import { useEscape } from '../hooks/useEscape';
 import { normalizarRol } from '../utils/roles';
 import { telefonoMovilValido } from '../utils/perfil';
+import { limpiarTexto } from '../utils/validacion';
 import '../styles/nu-admin.css';
 import '../styles/nuevo-pedido.css';
 import SelectOscuro from './SelectOscuro';
@@ -259,6 +260,10 @@ export default function NuevaVentaModal({ abierto, onClose, onCreada, mesaInicia
   const guardar = () => {
     if (!validarCamposVisibles()) return;
     if (enviando) return;
+    const clienteLimpio = limpiarTexto(cliente);
+    if (clienteLimpio && (clienteLimpio.length < 2 || /[<>]/.test(clienteLimpio))) {
+      return alertar('Escribe un nombre de cliente válido (mínimo 2 caracteres).');
+    }
     if (tipoEntrega === 'Consumir' && !mesa) return alertar('Elige la mesa');
     if (tipoEntrega === 'Domicilio') {
       if (!direccion.trim()) return alertar('Escribe la dirección de entrega');
@@ -267,13 +272,17 @@ export default function NuevaVentaModal({ abierto, onClose, onCreada, mesaInicia
     }
     if (lineas.length === 0) return alertar('Agrega al menos un producto');
 
-    setEnviando(true);
-
     const notasFinal = [
-      tipoEntrega === 'Domicilio' ? `Dirección: ${direccion.trim()}` : '',
+      tipoEntrega === 'Domicilio' ? `Dirección: ${limpiarTexto(direccion)}` : '',
       tipoEntrega === 'Domicilio' && telefono.trim() ? `Tel: ${telefono.trim()}` : '',
-      notas.trim(),
-    ].filter(Boolean).join(' · ').slice(0, 255);
+      limpiarTexto(notas),
+    ].filter(Boolean).join(' · ');
+
+    if (notasFinal.length > 255) {
+      return alertar('Las notas son demasiado largas (máximo 255 caracteres en total).');
+    }
+
+    setEnviando(true);
 
     apiClient
       .post('/ventas', {
@@ -282,11 +291,11 @@ export default function NuevaVentaModal({ abierto, onClose, onCreada, mesaInicia
         adiciones: extras.length ? extras : undefined,
         metodo_pago: metodoPago,
         tipo_entrega: tipoEntrega,
-        cliente_nombre: cliente.trim() || undefined,
+        cliente_nombre: clienteLimpio || undefined,
         mesa: tipoEntrega === 'Consumir' ? mesa : undefined,
         notas: notasFinal || undefined,
         direccion: tipoEntrega === 'Domicilio' ? {
-          linea1: direccion.trim(),
+          linea1: limpiarTexto(direccion),
           recibe_nombre: recibeNombre.trim(),
           recibe_telefono: telefono.trim(),
         } : undefined,

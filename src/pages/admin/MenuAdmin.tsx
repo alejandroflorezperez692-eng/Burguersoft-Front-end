@@ -364,8 +364,14 @@ export default function MenuAdmin() {
   const elegirArchivo = (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0] ?? null;
     if (!f) return;
-    if (!f.type.startsWith('image/')) {
-      showToast('El archivo debe ser una imagen (JPG, PNG o WEBP).', true);
+    const tiposImagen = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!tiposImagen.includes(f.type)) {
+      showToast('El archivo debe ser una imagen JPG, PNG o WEBP.', true);
+      e.target.value = '';
+      return;
+    }
+    if (f.size === 0) {
+      showToast('La imagen está vacía.', true);
       e.target.value = '';
       return;
     }
@@ -414,12 +420,15 @@ export default function MenuAdmin() {
     setMostrarForm(false);
   };
 
+  const nombreValido = form.nombre.trim().length >= 2 && form.nombre.trim().length <= 40 && !/[<>]/.test(form.nombre);
+  const valorNum = Number(form.valor);
+
   const errores = {
-    nombre: !form.nombre.trim(),
-    valor: form.valor === '' || Number(form.valor) <= 0,
+    nombre: !nombreValido,
+    valor: form.valor === '' || !Number.isFinite(valorNum) || valorNum < 1 || valorNum > 999999999,
     categoria: !form.categoria,
     estado: !form.estado,
-    descripcion: !form.descripcion.trim(),
+    descripcion: form.descripcion.trim().length < 3 || form.descripcion.length > 255,
     imagen: !editId && !archivo,
   };
 
@@ -457,18 +466,30 @@ export default function MenuAdmin() {
   const guardar = async (e: FormEvent) => {
     e.preventDefault();
     setIntentado(true);
-    if (!form.nombre.trim()) { showToast('El nombre es obligatorio', true); return; }
-    if (form.valor === '' || Number(form.valor) <= 0) { showToast('Ingresa un precio mayor a 0', true); return; }
+    if (!nombreValido) {
+      showToast('El nombre debe tener entre 2 y 40 caracteres y no puede incluir < o >', true);
+      return;
+    }
+    if (form.valor === '' || !Number.isFinite(valorNum) || valorNum < 1 || valorNum > 999999999) {
+      showToast('Ingresa un precio entre $1 y $999.999.999', true);
+      return;
+    }
     if (!form.categoria) { showToast('Selecciona una categoría', true); return; }
     if (!form.estado) { showToast('Selecciona un estado', true); return; }
-    if (!form.descripcion.trim()) { showToast('La descripción es obligatoria', true); return; }
+    if (form.descripcion.trim().length < 3) { showToast('La descripción debe tener al menos 3 caracteres', true); return; }
+    if (form.descripcion.length > 255) { showToast('La descripción no puede superar los 255 caracteres', true); return; }
     if (!editId && !archivo) { showToast('La imagen es obligatoria', true); return; }
 
     const filas = permiteExtras
       ? adiciones.filter((a) => a.nombre.trim() || (a.tipo === 'adicion' && a.precio !== ''))
       : [];
-    if (filas.some((a) => !a.nombre.trim() || (a.tipo === 'adicion' && (a.precio === '' || Number(a.precio) <= 0)))) {
-      showToast('Completa el nombre y el precio de cada adición', true);
+    if (filas.some((a) => (
+      a.nombre.trim().length < 2
+      || a.nombre.trim().length > 40
+      || /[<>]/.test(a.nombre)
+      || (a.tipo === 'adicion' && (a.precio === '' || Number(a.precio) < 1 || Number(a.precio) > MAX_PRECIO_ADICION))
+    ))) {
+      showToast(`Completa el nombre (2 a 40 caracteres) y el precio (hasta $${MAX_PRECIO_ADICION.toLocaleString('es-CO')}) de cada adición`, true);
       return;
     }
 

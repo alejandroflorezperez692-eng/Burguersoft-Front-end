@@ -314,6 +314,16 @@ export default function CierreInventarioAdmin() {
       showToast('Escribe el conteo real de al menos una materia prima');
       return;
     }
+    const invalido = contados.find((f) => {
+      const valor = conteos[f.id];
+      if (valor === undefined || valor.trim() === '') return true;
+      const numero = Number(valor);
+      return !Number.isFinite(numero) || numero < 0 || numero > 999999999;
+    });
+    if (invalido) {
+      showToast(`El conteo de ${invalido.nombre} debe ser un número entre 0 y 999.999.999.`);
+      return;
+    }
     const sinContar = filas.length - contados.length;
     const aviso = sinContar > 0 ? ` Las ${sinContar} que no contaste quedan como están.` : '';
     if (!(await confirmar(`¿Guardar el cierre de ${contados.length} materias primas?${aviso}`, 'Sí, guardar'))) return;

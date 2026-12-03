@@ -8,6 +8,7 @@ import { useEscape } from '../../hooks/useEscape';
 import { useAuth } from '../../hooks/useAuth';
 import { normalizarRol } from '../../utils/roles';
 import { mensajeError } from '../../utils/errores';
+import { esEmail } from '../../utils/validacion';
 import SelectOscuro from '../../components/SelectOscuro';
 import Paginacion, { paginar } from '../../components/Paginacion';
 import DataTable, { type DataTableColumn } from '../../components/DataTable';
@@ -56,7 +57,9 @@ export default function ProveedoresAdmin() {
   const elegirLogo = (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     if (!f) return;
-    if (!f.type.startsWith('image/')) { showToast('El archivo debe ser una imagen (PNG, JPG o WEBP)', true); e.target.value = ''; return; }
+    const tiposImagen = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!tiposImagen.includes(f.type)) { showToast('El archivo debe ser una imagen JPG, PNG o WEBP', true); e.target.value = ''; return; }
+    if (f.size === 0) { showToast('La imagen está vacía', true); e.target.value = ''; return; }
     if (f.size > 4 * 1024 * 1024) { showToast('La imagen no puede pesar más de 4 MB', true); e.target.value = ''; return; }
     setArchivo(f);
     setPreview(URL.createObjectURL(f));
@@ -156,11 +159,13 @@ const load = async (silencioso = false) => {
     return dv === undefined ? b : `${b}-${dv.slice(0, 1)}`;
   };
 
+  const nombreValido = form.nombre.trim().length >= 2 && form.nombre.trim().length <= 100 && !/[<>]/.test(form.nombre);
+
   const errores = {
-    nombre: !form.nombre.trim(),
+    nombre: !nombreValido,
     img: !form.img.trim() && !archivo,
     telefono: form.telefono.replace(/\D/g, '').length < 7 || form.telefono.replace(/\D/g, '').length > 10,
-    correo: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.correo.trim()),
+    correo: !esEmail(form.correo),
     nit: !editId && ![8, 9].includes(soloNitNum(form.nit).length),
   };
 
@@ -169,7 +174,7 @@ const load = async (silencioso = false) => {
 
   const save = async () => {
     setIntentado(true);
-    if (errores.nombre) { showToast('El nombre es obligatorio', true); return; }
+    if (errores.nombre) { showToast('El nombre debe tener entre 2 y 100 caracteres y no puede incluir < o >', true); return; }
     if (errores.img) { showToast('Selecciona el logo del proveedor', true); return; }
     if (errores.telefono) { showToast('Escribe un teléfono válido (entre 7 y 10 dígitos, celular o línea fija)', true); return; }
     if (errores.correo) { showToast('Escribe un correo válido', true); return; }
@@ -482,7 +487,7 @@ const load = async (silencioso = false) => {
                   <div className="mn-form-left">
                     <div className="mn-field">
                       <label>Nombre <span className="mn-req">*</span></label>
-                      <input style={bordeError(errores.nombre)} value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} placeholder="Ej. Postobón" />
+                      <input style={bordeError(errores.nombre)} minLength={2} maxLength={100} value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} placeholder="Ej. Postobón" />
                     </div>
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
@@ -499,7 +504,7 @@ const load = async (silencioso = false) => {
                       </div>
                       <div className="mn-field">
                         <label>Correo <span className="mn-req">*</span></label>
-                        <input style={bordeError(errores.correo)} type="email" value={form.correo} onChange={(e) => setForm({ ...form, correo: e.target.value })} />
+                        <input style={bordeError(errores.correo)} type="email" maxLength={150} value={form.correo} onChange={(e) => setForm({ ...form, correo: e.target.value })} />
                       </div>
                     </div>
 

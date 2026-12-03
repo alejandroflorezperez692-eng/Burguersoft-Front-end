@@ -185,11 +185,11 @@ export default function ArqueoCaja() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginTop: 12 }}>
         <div className="form-group" style={{ margin: 0 }}>
           <label htmlFor="arqueo-base">Base inicial (opcional)</label>
-          <input id="arqueo-base" type="text" inputMode="numeric" maxLength={12} value={miles(base)} onChange={(e) => setBase(soloDigitos(e.target.value))} placeholder="0" />
+          <input id="arqueo-base" type="text" inputMode="numeric" maxLength={11} value={miles(base)} onChange={(e) => setBase(soloDigitos(e.target.value))} placeholder="0" />
         </div>
         <div className="form-group" style={{ margin: 0 }}>
           <label htmlFor="arqueo-contado">Efectivo que contaste <span className="required-marker">*</span></label>
-          <input id="arqueo-contado" type="text" inputMode="numeric" required maxLength={12} value={miles(contado)} onChange={(e) => setContado(soloDigitos(e.target.value))} placeholder="0" />
+          <input id="arqueo-contado" type="text" inputMode="numeric" required maxLength={11} value={miles(contado)} onChange={(e) => setContado(soloDigitos(e.target.value))} placeholder="0" />
         </div>
       </div>
 

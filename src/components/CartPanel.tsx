@@ -58,6 +58,12 @@ function hoyColombiaStr(): string {
   return `${p.year}-${String(p.month).padStart(2, '0')}-${String(p.day).padStart(2, '0')}`;
 }
 
+function fechaMaximaStr(): string {
+  const p = partesAhoraColombia();
+  const fecha = new Date(p.year, p.month - 1, p.day + 7);
+  return `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, '0')}-${String(fecha.getDate()).padStart(2, '0')}`;
+}
+
 function obtenerRangoHorario(fechaStr: string): { min: string; max: string } | null {
   if (!fechaStr) return null;
   const fecha = new Date(`${fechaStr}T00:00:00`);
@@ -121,7 +127,14 @@ export default function CartPanel() {
         showToast('Selecciona la fecha y la hora para tu pedido programado.', 'err');
         return;
       }
-     
+      if (fechaSeleccionada < hoyStr || fechaSeleccionada > fechaMaximaStr()) {
+        showToast('La fecha debe estar entre hoy y los próximos 7 días.', 'err');
+        return;
+      }
+      if (rangoHorario && (horaSeleccionada < rangoHorario.min || horaSeleccionada > rangoHorario.max)) {
+        showToast(`La hora debe estar entre ${rangoHorario.min} y ${rangoHorario.max}.`, 'err');
+        return;
+      }
     }
     close();
     navigate('/checkout');
@@ -165,6 +178,7 @@ export default function CartPanel() {
               aria-label="Fecha del pedido"
               value={fechaSeleccionada}
               min={hoyStr}
+              max={fechaMaximaStr()}
               onChange={(e) => { setFechaSeleccionada(e.target.value); setHoraSeleccionada(''); }}
             />
             {fechaSeleccionada && rangoHorario && (
@@ -173,6 +187,8 @@ export default function CartPanel() {
                   type="time"
                   aria-label="Hora del pedido"
                   value={horaSeleccionada}
+                  min={rangoHorario.min}
+                  max={rangoHorario.max}
                   onChange={(e) => setHoraSeleccionada(e.target.value)}
                 />
                 <p className="cart-hora-hint">Horario disponible ese día: {rangoHorario.min} – {rangoHorario.max}</p>
