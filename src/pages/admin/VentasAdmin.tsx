@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { validarCamposVisibles } from '../../utils/validarCampos';
 import apiClient from '../../api/client';
-import AdminLoading from '../../components/AdminLoading';
+import { finalizarCargaVentas, iniciarCargaVentas } from '../../utils/cargaGlobal';
 import DataTable, { type DataTableColumn } from '../../components/DataTable';
 
 import { useToast } from '../../components/Toast';
@@ -404,7 +404,6 @@ export default function VentasAdmin() {
   const [promocionId, setPromocionId] = useState<number>(0);
   const [cantidadCombo, setCantidadCombo] = useState('1');
   const [combos, setCombos] = useState<{ promocion_id: number; cantidad: number }[]>([]);
-  const [loading, setLoading] = useState(true);
   const [historialId, setHistorialId] = useState<number | null>(null);
   const [detalleId, setDetalleId] = useState<number | null>(null);
   const [cargandoFactura, setCargandoFactura] = useState(false);
@@ -416,45 +415,44 @@ export default function VentasAdmin() {
   const [procesandoComprobante, setProcesandoComprobante] = useState(false);
   const [, setVersion] = useState(0);
 
-const load = async (silencioso = false) => {
-  if (!silencioso) setLoading(true);
-
-  const extras = Promise.all([apiClient.get('/productos'), apiClient.get('/promociones')])
-    .then(([r2, r3]) => {
-      setProductos(toArray<Producto>(r2.data));
-      setPromociones(toArray<Promocion>(r3.data));
-    })
-    .catch(() => {
-      setProductos([]);
-      setPromociones([]);
-    });
-
+const load = async () => {
+  iniciarCargaVentas();
   try {
-    const { data } = await apiClient.get('/ventas', { params: { per_page: 500 } });
-    let lista: Venta[] = Array.isArray(data) ? data : data?.data ?? [];
-    const ultima = Number(data?.last_page ?? 1);
-    if (!Array.isArray(data) && Number.isFinite(ultima) && ultima > 1) {
-      const vistas = new Set(lista.map((v) => v?.id));
-      for (let p = 2; p <= ultima; p++) {
-        const { data: resp } = await apiClient.get('/ventas', { params: { page: p, per_page: 500 } });
-        const pagina: Venta[] = Array.isArray(resp) ? resp : resp?.data ?? [];
-        if (pagina.length === 0) break;
-        for (const v of pagina) {
-          if (!vistas.has(v?.id)) {
-            vistas.add(v?.id);
-            lista.push(v);
+    void Promise.all([apiClient.get('/productos'), apiClient.get('/promociones')])
+      .then(([r2, r3]) => {
+        setProductos(toArray<Producto>(r2.data));
+        setPromociones(toArray<Promocion>(r3.data));
+      })
+      .catch(() => {
+        setProductos([]);
+        setPromociones([]);
+      });
+
+    try {
+      const { data } = await apiClient.get('/ventas', { params: { per_page: 500 } });
+      let lista: Venta[] = Array.isArray(data) ? data : data?.data ?? [];
+      const ultima = Number(data?.last_page ?? 1);
+      if (!Array.isArray(data) && Number.isFinite(ultima) && ultima > 1) {
+        const vistas = new Set(lista.map((v) => v?.id));
+        for (let p = 2; p <= ultima; p++) {
+          const { data: resp } = await apiClient.get('/ventas', { params: { page: p, per_page: 500 } });
+          const pagina: Venta[] = Array.isArray(resp) ? resp : resp?.data ?? [];
+          if (pagina.length === 0) break;
+          for (const v of pagina) {
+            if (!vistas.has(v?.id)) {
+              vistas.add(v?.id);
+              lista.push(v);
+            }
           }
         }
       }
+      setItems(lista);
+    } catch {
+      setItems([]);
     }
-    setItems(lista);
-  } catch {
-    setItems([]);
   } finally {
-    setLoading(false);
+    finalizarCargaVentas();
   }
-
-  await extras;
 };
 
   useEffect(() => { load(); }, []);
@@ -600,7 +598,7 @@ const load = async (silencioso = false) => {
       });
       claveIdempotencia.current = nuevaClaveIdempotencia();
       cerrarFormulario();
-      load(true);
+      load();
     } catch (e) {
       const d = (e as any)?.response?.data;
       const msg = d?.error || d?.message || (Object.values(d?.errors ?? {}) as string[][])[0]?.[0];
@@ -1331,10 +1329,6 @@ ${c.anuladas ? `<p class="nota">Canceladas / rechazadas: ${c.anuladas}</p>` : ''
       </tr>
     );
   };
-
-  if (loading) {
-    return <AdminLoading area texto="Cargando ventas" subtexto="Preparando tus pedidos y movimientos" />;
-  }
 
   return (
     <div className="page-inner ventas-page">

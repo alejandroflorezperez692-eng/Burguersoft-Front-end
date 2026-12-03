@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import AdminLoading from './AdminLoading';
-import { pendientesDeCarga, suscribirCarga } from '../utils/cargaGlobal';
+import { pendientesDeCarga, prepararCargaVentas, suscribirCarga, ventasCargadas } from '../utils/cargaGlobal';
 
 /** Tiempo mínimo visible para que el cambio de página se note. */
 const MINIMO_MS = 700;
@@ -52,6 +52,40 @@ export default function CargaGlobal() {
   const [saliendo, setSaliendo] = useState(false);
   const [texto, setTexto] = useState('Cargando');
   const primeraCarga = useRef(true);
+  const salidaNavegacion = useRef<number | null>(null);
+
+  useEffect(() => {
+    const iniciarNavegacion = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!(event.target instanceof Element)) return;
+
+      const enlace = event.target.closest('a[href]');
+      if (!(enlace instanceof HTMLAnchorElement) || enlace.target || enlace.hasAttribute('download')) return;
+
+      const destino = new URL(enlace.href, window.location.href);
+      if (destino.origin !== window.location.origin || destino.pathname === pathname) return;
+
+      setTexto(textoDeRuta(destino.pathname));
+      setSaliendo(false);
+      setVisible(true);
+      if (salidaNavegacion.current !== null) window.clearTimeout(salidaNavegacion.current);
+      if (destino.pathname === '/ventas') {
+        prepararCargaVentas();
+        salidaNavegacion.current = null;
+      } else {
+        salidaNavegacion.current = window.setTimeout(() => {
+          setSaliendo(true);
+          window.setTimeout(() => setVisible(false), 180);
+        }, MAXIMO_MS + 1000);
+      }
+    };
+
+    document.addEventListener('click', iniciarNavegacion, true);
+    return () => {
+      document.removeEventListener('click', iniciarNavegacion, true);
+      if (salidaNavegacion.current !== null) window.clearTimeout(salidaNavegacion.current);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     // La primera pintura ya la cubre el Suspense de App.tsx.
@@ -63,6 +97,10 @@ export default function CargaGlobal() {
     setTexto(textoDeRuta(pathname));
     setSaliendo(false);
     setVisible(true);
+    if (salidaNavegacion.current !== null) {
+      window.clearTimeout(salidaNavegacion.current);
+      salidaNavegacion.current = null;
+    }
 
     const inicio = performance.now();
     let cerrado = false;
@@ -77,8 +115,11 @@ export default function CargaGlobal() {
 
     const revisar = () => {
       const transcurrido = performance.now() - inicio;
-      const listo = transcurrido >= MINIMO_MS && pendientesDeCarga() === 0;
-      if (listo || transcurrido >= MAXIMO_MS) cerrar();
+      const listo =
+        pathname === '/ventas'
+          ? ventasCargadas()
+          : transcurrido >= MINIMO_MS && pendientesDeCarga() === 0;
+      if (listo || (transcurrido >= MAXIMO_MS && pathname !== '/ventas')) cerrar();
     };
 
     const intervalo = window.setInterval(revisar, 100);

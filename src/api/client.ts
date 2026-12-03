@@ -108,8 +108,9 @@ apiClient.interceptors.response.use(
 );
 
 const TTL_CATALOGO_MS = 15_000;
+const TTL_VENTAS_MS = 3_000;
 const CATALOGO = ['/productos', '/promociones', '/marcas', '/materias-primas'];
-const COMPARTIR = [...CATALOGO, '/me', '/mesas']; // /me y /mesas: solo se unen las simultáneas
+const COMPARTIR = [...CATALOGO, '/ventas', '/me', '/mesas']; // /me y /mesas: solo se unen las simultáneas
 
 type Entrada = { promesa: Promise<AxiosResponse>; expira: number };
 const memoria = new Map<string, Entrada>();
@@ -133,7 +134,7 @@ apiClient.defaults.adapter = (config) => {
   const previa = memoria.get(clave);
   if (previa && previa.expira > Date.now()) return previa.promesa.then(clonar);
 
-  const ttl = CATALOGO.includes(ruta) ? TTL_CATALOGO_MS : 0;
+  const ttl = CATALOGO.includes(ruta) ? TTL_CATALOGO_MS : ruta === '/ventas' ? TTL_VENTAS_MS : 0;
   const promesa = adaptadorReal(config) as Promise<AxiosResponse>;
   const entrada: Entrada = { promesa, expira: Infinity };
   memoria.set(clave, entrada);

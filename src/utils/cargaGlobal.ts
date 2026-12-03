@@ -6,6 +6,9 @@
 type Oyente = (pendientes: number) => void;
 
 let pendientes = 0;
+let cargasVentas = 0;
+let ventasEsperadas = false;
+let cargaVentasIniciada = false;
 const oyentes = new Set<Oyente>();
 
 function avisar(): void {
@@ -24,6 +27,27 @@ export function cargaFinalizada(): void {
 
 export function pendientesDeCarga(): number {
   return pendientes;
+}
+
+export function iniciarCargaVentas(): void {
+  cargaVentasIniciada = true;
+  cargasVentas += 1;
+  avisar();
+}
+
+export function finalizarCargaVentas(): void {
+  cargasVentas = Math.max(0, cargasVentas - 1);
+  avisar();
+}
+
+export function ventasCargadas(): boolean {
+  return !ventasEsperadas || (cargaVentasIniciada && cargasVentas === 0);
+}
+
+export function prepararCargaVentas(): void {
+  ventasEsperadas = true;
+  cargaVentasIniciada = false;
+  avisar();
 }
 
 /** Avisa cada vez que cambia el número de peticiones en curso. */

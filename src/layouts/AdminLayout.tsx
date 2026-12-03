@@ -19,6 +19,7 @@ import usuarioPerfil from '../assets/img/usuario-perfil.png';
 import { useAuth } from '../hooks/useAuth';
 import apiClient from '../api/client';
 import { ACCESO, normalizarRol } from '../utils/roles';
+import { precargarPaginaAdmin } from '../utils/precargarPaginaAdmin';
 import '../styles/admin.css';
 import '../styles/nu-admin.css';
 import '../styles/sidebar-sub.css';
@@ -72,6 +73,19 @@ const estiloItemMenu: React.CSSProperties = {
   textAlign: 'left',
   color: 'var(--text-900, #1a1a1a)',
 };
+
+function precargarDestinoAdmin(ruta: string): void {
+  precargarPaginaAdmin(ruta);
+  if (ruta !== '/ventas') return;
+
+  void Promise.all([
+    apiClient.get('/ventas', { params: { per_page: 500 } }),
+    apiClient.get('/productos'),
+    apiClient.get('/promociones'),
+  ]).catch((error: unknown) => {
+    console.error('[AdminLayout] No se pudo precargar ventas:', error);
+  });
+}
 
 export default function AdminLayout() {
   const { user, logout } = useAuth();
@@ -211,6 +225,8 @@ const salirDesdeMenuUsuario = () => {
                   <div className="sidebar-sub">
                     {SUBMENU_REPORTES.map((s) => (
                       <NavLink key={s.to} to={s.to} onClick={cerrarMenu}
+                        onPointerEnter={() => precargarDestinoAdmin(s.to)}
+                        onFocus={() => precargarDestinoAdmin(s.to)}
                         className={({ isActive }) => (isActive ? 'active' : undefined)}>
                         <span className="sidebar-label">{s.label}</span>
                       </NavLink>
@@ -224,6 +240,8 @@ const salirDesdeMenuUsuario = () => {
                   to={item.to}
                   title={item.label}
                   onClick={cerrarMenu}
+                  onPointerEnter={() => precargarDestinoAdmin(item.to)}
+                  onFocus={() => precargarDestinoAdmin(item.to)}
                   className={({ isActive }) => (isActive ? 'active' : undefined)}
                 >
                   <img src={item.icono} alt="" className="icono-sidebar" />
