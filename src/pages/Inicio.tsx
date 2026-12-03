@@ -221,7 +221,8 @@ export default function Inicio() {
   const [toastVisible, setToastVisible] = useState(false);
   const [dias, setDias] = useState<7 | 30>(7);
   const [datos, setDatos] = useState<Estadisticas | null>(null);
-  const [cargando, setCargando] = useState(false);
+  // Admin: arranca en "cargando" para no mostrar un instante el aviso de "sin estadísticas".
+  const [cargando, setCargando] = useState(() => normalizarRol(user?.role ?? 'Cliente') === 'admin');
   const [error, setError] = useState('');
   const location = useLocation();
 
@@ -237,6 +238,8 @@ export default function Inicio() {
 
   useEffect(() => {
     if (location.state?.toast === 'login_ok') {
+    // El estado de navegación sobrevive a F5: se borra para que el aviso no vuelva a salir al recargar.
+    window.history.replaceState({ ...window.history.state, usr: null }, '');
       const mostrar = setTimeout(() => setToastVisible(true), 100);
       const ocultar = setTimeout(() => setToastVisible(false), 3500);
       return () => {

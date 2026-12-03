@@ -390,23 +390,26 @@ export default function ReportesAdmin({ vista: vistaProp, onRango }: ReportesAdm
   const ver = (v: Exclude<Vista, 'todo'>) => vista === 'todo' || vista === v;
 
   useEffect(() => {
+    // Solo se piden los datos del rango elegido (antes se traía todo el historial).
+    if (!desde || !hasta || desde > hasta || diasEntre(desde, hasta) > MAX_DIAS) return;
     let activo = true;
+    const params = { desde, hasta };
     Promise.allSettled([
-      apiClient.get('/ventas', { params: { todas: 1 } }),
-      apiClient.get('/compras'),
+      apiClient.get('/ventas', { params: { todas: 1, ...params } }),
+      apiClient.get('/compras', { params }),
     ]).then(([rVentas, rCompras]) => {
       if (!activo) return;
 
-      if (rVentas.status === 'fulfilled') setItems(toArray<Venta>(rVentas.value.data));
+      if (rVentas.status === 'fulfilled') { setItems(toArray<Venta>(rVentas.value.data)); setErrorCarga(false); }
       else { setItems([]); setErrorCarga(true); }
 
-      if (rCompras.status === 'fulfilled') setCompras(toArray<Compra>(rCompras.value.data));
+      if (rCompras.status === 'fulfilled') { setCompras(toArray<Compra>(rCompras.value.data)); setErrorCompras(false); }
       else { setCompras([]); setErrorCompras(true); }
 
       setLoading(false);
     });
     return () => { activo = false; };
-  }, []);
+  }, [desde, hasta]);
 
   /* ---------- Validación del rango ---------- */
   const dias = desde && hasta ? diasEntre(desde, hasta) : 0;

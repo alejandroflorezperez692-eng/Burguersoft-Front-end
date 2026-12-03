@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import ProtectedRoute from './components/ProtectedRoute';
 
@@ -13,6 +13,7 @@ import AdminLoading from './components/AdminLoading';
 import Accesibilidad from './components/Accesibilidad';
 import AccionesTablasGlobales from './components/AccionesTablasGlobales';
 import CargaGlobal from './components/CargaGlobal';
+import { cargaFinalizada, cargaIniciada } from './utils/cargaGlobal';
 
 /* Las páginas se cargan "por partes": cada una se descarga solo cuando
    el usuario entra a su ruta. Así la primera visita no baja todo el
@@ -53,14 +54,44 @@ const InventarioAdmin = lazy(() => import('./pages/admin/InventarioAdmin'));
 const Creditos = lazy(() => import('./pages/Creditos'));
 
 
+/* Mientras se descarga el código de la página se cuenta como "carga en curso":
+   así el cargador global se mantiene hasta que la página esté lista y no aparece uno segundo. */
+function FallbackCarga() {
+  useEffect(() => {
+    const token = cargaIniciada();
+    return () => cargaFinalizada(token);
+  }, []);
+  return <AdminLoading texto="Cargando" subtexto="Un momento, por favor" />;
+}
+
+/* Precarga en segundo plano las páginas más usadas para que al navegar no haya espera. */
+function precargarPaginas() {
+  const cargar = () => {
+    void import('./pages/Home');
+    void import('./pages/MenuPublico');
+    void import('./pages/Nosotros');
+    void import('./pages/Contactanos');
+    void import('./pages/Login');
+    void import('./layouts/AdminLayout');
+    void import('./pages/Inicio');
+  };
+  const ric = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
+  if (ric) ric(cargar);
+  else window.setTimeout(cargar, 1500);
+}
+
 export default function App() {
+  useEffect(() => {
+    precargarPaginas();
+  }, []);
+
   return (
     <ToastProvider>
       <TooltipsGlobales />
       <AvisoComprobanteDevuelto />
       <AccionesTablasGlobales />
       <CargaGlobal />
-      <Suspense fallback={<AdminLoading texto="Cargando" subtexto="Un momento, por favor" />}>
+      <Suspense fallback={<FallbackCarga />}>
         <Routes>
           {/* Páginas públicas: se pueden ver con o sin sesión. */}
           <Route element={<ProtectedRoute allowGuest />}>

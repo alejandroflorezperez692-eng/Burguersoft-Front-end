@@ -3,7 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, LogIn as LogInIcon } from 'lucide-react';
 import AuthLayout from '../layouts/AuthLayout';
 import { useAuth } from '../hooks/useAuth';
-import AdminLoading from '../components/AdminLoading';
+import { forzarCarga, soltarCarga } from '../utils/cargaGlobal';
 import { IconoToast, useToast } from '../components/Toast';
 import '../styles/social-login.css';
 import { rutaInicio } from '../utils/roles';
@@ -44,6 +44,8 @@ export default function Login() {
 
     if (guardado) sessionStorage.removeItem('aviso_login');
     setAviso(MENSAJE_AVISO[clave] ?? null);
+    // El estado de navegación sobrevive a F5: se borra para que el aviso no vuelva a salir al recargar.
+    if (tipoToast) window.history.replaceState({ ...window.history.state, usr: null }, '');
 
     const t = setTimeout(() => setAviso(null), 6000);
     return () => clearTimeout(t);
@@ -84,6 +86,7 @@ export default function Login() {
     }
 
     setLoading(true);
+    forzarCarga('Iniciando sesión', 'Verificando tus credenciales');
 
     try {
       await login(email, password, captcha.id, captcha.respuesta);
@@ -108,6 +111,7 @@ export default function Login() {
       }
       captchaRef.current?.recargar();
       setLoading(false);
+      soltarCarga();
     }
   };
 
@@ -117,10 +121,6 @@ export default function Login() {
 
   return (
     <AuthLayout regresarA="/">
-      {loading && (
-        <AdminLoading texto="Iniciando sesión" subtexto="Verificando tus credenciales" />
-      )}
-
       {aviso && (
         <div
           role="status"
