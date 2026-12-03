@@ -7,6 +7,7 @@ import '../styles/contactanos.css';
 
 export default function Contactanos() {
   const [showWspMenu, setShowWspMenu] = useState(false);
+
   return (
     <div className="public-body">
       <PublicHeader />

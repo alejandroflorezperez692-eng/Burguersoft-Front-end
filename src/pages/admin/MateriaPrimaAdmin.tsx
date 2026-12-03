@@ -177,12 +177,21 @@ export default function MateriaPrimaAdmin() {
 
   const cantidadNum = Number(form.cantidad);
   const precioNum = milesANumero(form.valor);
+  const cambioCantidad = cantidadNum !== cantidadOriginal;
+  const nombreValido = form.nombre.trim().length >= 2 && !/[<>]/.test(form.nombre);
+  const cantidadValida = form.cantidad.trim() !== ''
+    && Number.isFinite(cantidadNum)
+    && cantidadNum >= 0
+    && cantidadNum <= 999999999;
+  const precioValido = Number.isFinite(precioNum) && precioNum > 0 && precioNum <= 999999999;
+  const motivoValido = !cambioCantidad || motivo.trim() === '' || motivo.trim().length >= 5;
 
   const errores = {
-    nombre: !form.nombre.trim(),
+    nombre: !nombreValido,
     marca: !form.marca_id,
-    cantidad: form.cantidad.trim() === '' || Number.isNaN(cantidadNum),
-    precio: !(precioNum > 0),
+    cantidad: !cantidadValida,
+    precio: !precioValido,
+    motivo: !motivoValido,
   };
 
   type CampoError = keyof typeof errores;
@@ -190,23 +199,39 @@ export default function MateriaPrimaAdmin() {
   const listaErrores = (): { campo: CampoError; msg: string; toast: string }[] => {
     const out: { campo: CampoError; msg: string; toast: string }[] = [];
     if (errores.nombre) {
-      out.push({ campo: 'nombre', msg: 'Falta el nombre del insumo', toast: 'Falta escribir el nombre del insumo' });
+      out.push({
+        campo: 'nombre',
+        msg: form.nombre.trim() ? 'El nombre no es válido' : 'Falta el nombre del insumo',
+        toast: form.nombre.trim()
+          ? 'El nombre debe tener al menos 2 caracteres y no puede incluir < o >'
+          : 'Falta escribir el nombre del insumo',
+      });
     }
     if (errores.cantidad) {
       const vacio = form.cantidad.trim() === '';
+      const numero = Number(form.cantidad);
       out.push({
         campo: 'cantidad',
-        msg: vacio ? 'Falta la cantidad' : 'La cantidad no es un número válido',
-        toast: vacio ? 'Falta escribir la cantidad real del insumo' : 'La cantidad no es un número válido',
+        msg: vacio ? 'Falta la cantidad' : 'Cantidad fuera de rango',
+        toast: vacio
+          ? 'Falta escribir la cantidad real del insumo'
+          : !Number.isFinite(numero)
+            ? 'La cantidad no es un número válido'
+            : 'La cantidad debe estar entre 0 y 999.999.999',
       });
     }
     if (errores.precio) {
       const vacio = form.valor.trim() === '';
       out.push({
         campo: 'precio',
-        msg: vacio ? 'Falta el precio' : 'Debe ser mayor a $0',
-        toast: vacio ? 'Falta escribir el precio del insumo' : 'El precio debe ser mayor a $0',
+        msg: vacio ? 'Falta el precio' : 'Precio fuera de rango',
+        toast: vacio
+          ? 'Falta escribir el precio del insumo'
+          : 'El precio debe estar entre $1 y $999.999.999',
       });
+    }
+    if (errores.motivo) {
+      out.push({ campo: 'motivo', msg: 'El motivo debe tener al menos 5 caracteres', toast: 'El motivo del ajuste debe tener al menos 5 caracteres' });
     }
     if (errores.marca) {
       out.push({ campo: 'marca', msg: 'Falta elegir el proveedor', toast: 'Falta elegir el proveedor' });
@@ -239,7 +264,7 @@ export default function MateriaPrimaAdmin() {
       return;
     }
 
-    const cambioCantidad = cantidadNum !== cantidadOriginal;
+    const cambioCantidadAplicado = cambioCantidad;
     const body = {
       nombre: form.nombre.trim(),
       tipo: form.tipo.trim() || null,
@@ -247,7 +272,7 @@ export default function MateriaPrimaAdmin() {
       valor: precioNum,
       cantidad: cantidadNum,
       marca_id: Number(form.marca_id),
-      ...(cambioCantidad ? { motivo: motivo.trim() || 'Ajuste manual de inventario' } : {}),
+      ...(cambioCantidadAplicado ? { motivo: motivo.trim() || 'Ajuste manual de inventario' } : {}),
     };
     try {
       await apiClient.put(`/materias-primas/${editId}`, body);
@@ -571,8 +596,10 @@ export default function MateriaPrimaAdmin() {
                   placeholder="Ej: conteo físico, producto dañado..."
                   value={motivo}
                   maxLength={255}
+                  minLength={5}
                   onChange={(e) => setMotivo(e.target.value.slice(0, 255))}
                 />
+                {msgCampo('motivo')}
               </div>
             )}
 

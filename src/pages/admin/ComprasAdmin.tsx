@@ -12,6 +12,7 @@ import ComprasSugeridas, { type ItemSugerido } from '../../components/ComprasSug
 import SelectOscuro from '../../components/SelectOscuro';
 import { useAuth } from '../../hooks/useAuth';
 import { normalizarRol } from '../../utils/roles';
+import { esFechaValida } from '../../utils/validacion';
 import Boton from '../../components/Boton';
 import { Check as CheckIcon, ClipboardList as ClipboardListIcon, Mic as MicIcon, Square as SquareIcon } from 'lucide-react';
 
@@ -667,7 +668,7 @@ const load = () => {
     vozRef.current?.stop();
     setInterpretando(true);
     try {
-      const { data } = await apiClient.post<RespuestaIA>('/compras/dictar', { texto }, { timeout: 60000 });
+      const { data } = await apiClient.post<RespuestaIA>('/compras/dictar', { texto }, { timeout: 280000 });
 
       setLineas(data.items.map((it) => ({
         materia_prima_id: it.materia_prima_id,
@@ -731,7 +732,7 @@ const load = () => {
       fd.append('archivo', listo);
       const { data } = await apiClient.post<RespuestaIA>('/compras/escanear', fd, {
         headers: { 'Content-Type': 'multipart/form-data' },
-        timeout: 120000,
+        timeout: 280000,
       });
 
       setLineas(data.items.map((it) => ({
@@ -783,6 +784,10 @@ const load = () => {
   const listaErrores = (): { campo: string; msg: string; toast: string }[] => {
     const out: { campo: string; msg: string; toast: string }[] = [];
     if (!metodoPago) out.push({ campo: 'metodo', msg: 'Falta elegir el método de pago', toast: 'Falta elegir el método de pago (Efectivo, Nequi o Daviplata)' });
+    const hoyISO = new Date().toISOString().slice(0, 10);
+    if (fechaIA && (!esFechaValida(fechaIA) || fechaIA.slice(0, 10) > hoyISO)) {
+      out.push({ campo: 'fecha', msg: 'La fecha no es válida o es futura', toast: 'la fecha de la factura no es válida o es futura' });
+    }
     lineas.forEach((l, i) => {
       const e = errLinea(l);
       const add = (campo: string, msg: string, toast: string) =>
@@ -1234,7 +1239,7 @@ const load = () => {
               maxLength={50}
               value={numeroFactura}
               onChange={(e) => setNumeroFactura(e.target.value)}
-             required/>
+            />
           </div>
 
           <div className="form-group">

@@ -10,6 +10,11 @@ export function formatearTelefono(v: string): string {
   return partes.filter(Boolean).join(' ');
 }
 
+/** Celular colombiano: 10 dígitos y empieza por 3 (acepta +57 o 57). */
+export function telefonoMovilValido(valor: string): boolean {
+  return /^(\+57|57)?3\d{9}$/.test(valor.replace(/\s/g, ''));
+}
+
 export function validarDatos(d: {
   nombre: string;
   apellido: string;

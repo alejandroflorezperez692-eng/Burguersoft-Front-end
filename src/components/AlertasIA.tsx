@@ -49,7 +49,7 @@ export default function AlertasIA() {
 
     const peticion =
       peticionEnCurso ??
-      (peticionEnCurso = apiClient.get<RespuestaAlertas>('/asistente/alertas').finally(() => {
+      (peticionEnCurso = apiClient.get<RespuestaAlertas>('/asistente/alertas', { timeout: 260000 }).finally(() => {
         peticionEnCurso = null;
       }));
     peticion

@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { startTransition, useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { useToast } from './Toast';
 import apiClient from '../api/client';
 import { normalizarRol } from '../utils/roles';
-import AdminLoading from './AdminLoading';
+import { forzarCarga, soltarCarga } from '../utils/cargaGlobal';
 
 import {
   formatearTelefono,
@@ -25,6 +26,7 @@ type Tab = 'datos' | 'pwd' | 'info';
 
 export default function PerfilModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const { user, updateUser, logout } = useAuth();
+  const navigate = useNavigate();
   const { showToast } = useToast();
   const esCliente = normalizarRol(user?.role) === 'cliente';
   const dirtyRef = useRef(false);
@@ -132,13 +134,15 @@ export default function PerfilModal({ isOpen, onClose }: { isOpen: boolean; onCl
     if (errPwd) { showToast(errPwd, true); return; }
     if (nueva !== confirmar) { showToast('Las contraseñas no coinciden.', true); return; }
     setEnviandoPwd(true);
+    forzarCarga('Cambiando contraseña', 'Guardando tu nueva contraseña');
     try {
       await apiClient.post('/perfil/password', { actual, nueva, confirmar });
-
-      await new Promise((r) => setTimeout(r, 1200)); // deja ver el loading
-      sessionStorage.setItem('aviso_login', 'password_ok');
-      logout();
-      window.location.replace('/login');
+      await new Promise((r) => setTimeout(r, 400));
+      // Sin recargar la página: se cierra la sesión y se navega al login en la misma transición.
+      startTransition(() => {
+        logout();
+        navigate('/login', { replace: true, state: { toast: 'password_ok' } });
+      });
     } catch (err) {
       const msg = mensajeError(err, 'No se pudo actualizar la contraseña');
 
@@ -148,6 +152,7 @@ export default function PerfilModal({ isOpen, onClose }: { isOpen: boolean; onCl
         showToast(msg, true);
       }
       setEnviandoPwd(false);
+      soltarCarga();
     }
   };
 
@@ -159,9 +164,6 @@ export default function PerfilModal({ isOpen, onClose }: { isOpen: boolean; onCl
 
   return (
     <>
-      {enviandoPwd && (
-        <AdminLoading texto="Cambiando contraseña" subtexto="Guardando tu nueva contraseña" />
-      )}
       <div className="mp-overlay mp-show" onClick={onClose} />
       <div className="mp-panel mp-show" role="dialog" aria-modal="true" aria-label="Mi perfil">
         <div className="mp-head">
@@ -285,7 +287,7 @@ export default function PerfilModal({ isOpen, onClose }: { isOpen: boolean; onCl
                     if (v.length > 0 && v[0] !== '3') v = '3' + v.slice(1);
                     if (v.length > 10) v = v.slice(0, 10);
                     setTelefono(v);
-                  }} placeholder="3001234567" maxLength={10} minLength={10} pattern="[0-9]{10}" title="10 dígitos, debe iniciar por 3" required />
+                  }} placeholder="3001234567" maxLength={10} minLength={10} pattern="3[0-9]{9}" title="10 dígitos, debe iniciar por 3" required />
 
                 </div>
                 <div className="mp-field mp-full">

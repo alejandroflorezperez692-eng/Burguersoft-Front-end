@@ -218,7 +218,9 @@ export default function DataTable<T>({
                 value={busquedaGlobal}
                 placeholder={placeholderBusqueda}
                 aria-label="Buscar en la tabla"
-                onChange={(e) => setBusquedaGlobal(e.target.value)}
+                maxLength={100}
+                autoComplete="off"
+                onChange={(e) => setBusquedaGlobal(e.target.value.slice(0, 100))}
               />
             </div>
           )}

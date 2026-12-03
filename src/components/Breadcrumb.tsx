@@ -54,6 +54,8 @@ export default function Breadcrumb({ variante = 'admin' }: Props) {
   const etiquetas = variante === 'admin' ? ETIQUETAS_ADMIN : ETIQUETAS_PUBLICAS;
   const segmentos = pathname.split('/').filter(Boolean);
 
+  if (variante === 'admin' && segmentos[0] === 'reportes') return null;
+
   // Con un solo nivel no hay ruta que mostrar: el título de la página
   // ya cumple esa función y la barra solo ocupaba espacio.
   if (segmentos.length < 2) return null;

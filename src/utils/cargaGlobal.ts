@@ -5,15 +5,33 @@
  */
 const enCurso = new Map<number, number>();
 let contador = 0;
+type Oyente = (pendientes: number) => void;
+const oyentes = new Set<Oyente>();
+let cargasVentas = 0;
+let ventasEsperadas = false;
+let cargaVentasIniciada = false;
+let forzada: CargaForzada = null;
+let seguro = 0;
+const oyentesForzada = new Set<(f: CargaForzada) => void>();
+
+function avisar(): void {
+  const pendientes = enCurso.size;
+  oyentes.forEach((oyente) => oyente(pendientes));
+}
 
 export function cargaIniciada(): number {
   contador += 1;
   enCurso.set(contador, performance.now());
+  avisar();
   return contador;
 }
 
 export function cargaFinalizada(token: number): void {
-  enCurso.delete(token);
+  if (enCurso.delete(token)) avisar();
+}
+
+export function pendientesDeCarga(): number {
+  return enCurso.size;
 }
 
 /** Cuántas peticiones iniciadas desde `desde` (performance.now) siguen en curso. */
@@ -25,12 +43,38 @@ export function pendientesDesde(desde: number): number {
   return n;
 }
 
+export function iniciarCargaVentas(): void {
+  cargaVentasIniciada = true;
+  cargasVentas += 1;
+  avisar();
+}
+
+export function finalizarCargaVentas(): void {
+  cargasVentas = Math.max(0, cargasVentas - 1);
+  avisar();
+}
+
+export function ventasCargadas(): boolean {
+  return !ventasEsperadas || (cargaVentasIniciada && cargasVentas === 0);
+}
+
+export function prepararCargaVentas(): void {
+  ventasEsperadas = true;
+  cargaVentasIniciada = false;
+  avisar();
+}
+
+/** Notifica cambios en peticiones activas para revisar el estado del cargador. */
+export function suscribirCarga(oyente: Oyente): () => void {
+  oyentes.add(oyente);
+  return () => {
+    oyentes.delete(oyente);
+  };
+}
+
 /* ---- Cargador forzado: lo pone Login / cerrar sesión y lo mantiene CargaGlobal
    hasta que la página siguiente esté lista. Es un solo cargador continuo. ---- */
 export type CargaForzada = { texto: string; subtexto: string } | null;
-let forzada: CargaForzada = null;
-let seguro = 0;
-const oyentesForzada = new Set<(f: CargaForzada) => void>();
 
 export function forzarCarga(texto: string, subtexto: string): void {
   forzada = { texto, subtexto };

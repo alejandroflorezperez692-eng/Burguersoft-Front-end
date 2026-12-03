@@ -545,8 +545,9 @@ const cargar = useCallback(async () => {
   const elegirArchivo = (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0] ?? null;
     if (!f) return;
-    if (!f.type.startsWith('image/')) {
-      showToast('El archivo debe ser una imagen (JPG, PNG o WEBP).', true);
+    const tiposImagen = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!tiposImagen.includes(f.type)) {
+      showToast('El archivo debe ser una imagen JPG, PNG o WEBP.', true);
       e.target.value = '';
       return;
     }
@@ -602,9 +603,9 @@ const cargar = useCallback(async () => {
 
   
   const errores = {
-    nombre: !form.nombre.trim(),
+    nombre: form.nombre.trim().length < 2,
     productos: seleccion.length === 0,
-    precio: precioForm <= 0,
+    precio: precioForm <= 0 || precioForm > 999999999,
     fechas: !!errorFechas,
   };
 
@@ -616,9 +617,10 @@ const cargar = useCallback(async () => {
   const guardar = async (e: FormEvent) => {
     e.preventDefault();
     setIntentado(true);
-    if (!form.nombre.trim()) { showToast('El nombre es obligatorio', true); return; }
+    if (form.nombre.trim().length < 2) { showToast('El nombre debe tener al menos 2 caracteres', true); return; }
     if (seleccion.length === 0) { showToast('Selecciona al menos un producto', true); return; }
-    if (precioForm <= 0) { showToast('Ingresa un precio mayor a 0', true); return; }
+    if (precioForm <= 0 || precioForm > 999999999) { showToast('Ingresa un precio entre $1 y $999.999.999', true); return; }
+    if (form.descripcion.length > 255) { showToast('La descripción no puede superar los 255 caracteres', true); return; }
     if (errorFechas) { showToast(errorFechas, true); return; }
 
     const fd = new FormData();

@@ -138,7 +138,7 @@ export default function AsistenteCliente() {
       const { data } = await apiClient.post<{ respuesta: string }>(
         '/cliente/chat',
         { mensaje, historial },
-        { timeout: 100000  },
+        { timeout: 230000 },
       );
       setMensajes((m) => [...m, { role: 'assistant', content: data.respuesta }]);
     } catch (e) {

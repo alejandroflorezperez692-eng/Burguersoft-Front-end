@@ -6,6 +6,8 @@ import { useAuth } from '../hooks/useAuth';
 import { useToast } from './Toast';
 import { useEscape } from '../hooks/useEscape';
 import { normalizarRol } from '../utils/roles';
+import { telefonoMovilValido } from '../utils/perfil';
+import { limpiarTexto } from '../utils/validacion';
 import '../styles/nu-admin.css';
 import '../styles/nuevo-pedido.css';
 import SelectOscuro from './SelectOscuro';
@@ -258,21 +260,29 @@ export default function NuevaVentaModal({ abierto, onClose, onCreada, mesaInicia
   const guardar = () => {
     if (!validarCamposVisibles()) return;
     if (enviando) return;
+    const clienteLimpio = limpiarTexto(cliente);
+    if (clienteLimpio && (clienteLimpio.length < 2 || /[<>]/.test(clienteLimpio))) {
+      return alertar('Escribe un nombre de cliente válido (mínimo 2 caracteres).');
+    }
     if (tipoEntrega === 'Consumir' && !mesa) return alertar('Elige la mesa');
     if (tipoEntrega === 'Domicilio') {
       if (!direccion.trim()) return alertar('Escribe la dirección de entrega');
       if (!recibeNombre.trim()) return alertar('Escribe el nombre de quien recibe');
-      if (telefono.trim().length < 7) return alertar('Escribe un teléfono válido de quien recibe');
+      if (!telefonoMovilValido(telefono)) return alertar('El teléfono de quien recibe debe tener 10 dígitos y empezar por 3.');
     }
     if (lineas.length === 0) return alertar('Agrega al menos un producto');
 
-    setEnviando(true);
-
     const notasFinal = [
-      tipoEntrega === 'Domicilio' ? `Dirección: ${direccion.trim()}` : '',
+      tipoEntrega === 'Domicilio' ? `Dirección: ${limpiarTexto(direccion)}` : '',
       tipoEntrega === 'Domicilio' && telefono.trim() ? `Tel: ${telefono.trim()}` : '',
-      notas.trim(),
-    ].filter(Boolean).join(' · ').slice(0, 255);
+      limpiarTexto(notas),
+    ].filter(Boolean).join(' · ');
+
+    if (notasFinal.length > 255) {
+      return alertar('Las notas son demasiado largas (máximo 255 caracteres en total).');
+    }
+
+    setEnviando(true);
 
     apiClient
       .post('/ventas', {
@@ -281,11 +291,11 @@ export default function NuevaVentaModal({ abierto, onClose, onCreada, mesaInicia
         adiciones: extras.length ? extras : undefined,
         metodo_pago: metodoPago,
         tipo_entrega: tipoEntrega,
-        cliente_nombre: cliente.trim() || undefined,
+        cliente_nombre: clienteLimpio || undefined,
         mesa: tipoEntrega === 'Consumir' ? mesa : undefined,
         notas: notasFinal || undefined,
         direccion: tipoEntrega === 'Domicilio' ? {
-          linea1: direccion.trim(),
+          linea1: limpiarTexto(direccion),
           recibe_nombre: recibeNombre.trim(),
           recibe_telefono: telefono.trim(),
         } : undefined,
@@ -392,13 +402,13 @@ export default function NuevaVentaModal({ abierto, onClose, onCreada, mesaInicia
                       type="tel"
                       inputMode="numeric"
                       required
-                      minLength={7}
-                      maxLength={15}
-                      pattern="[0-9]{7,15}"
-                      title="Entre 7 y 15 dígitos"
+                      minLength={10}
+                      maxLength={10}
+                      pattern="3[0-9]{9}"
+                      title="Celular colombiano de 10 dígitos que empieza por 3"
                       value={telefono}
-                      onChange={(e) => setTelefono(e.target.value.replace(/\D/g, ''))}
-                      placeholder="3001234567"
+                      onChange={(e) => setTelefono(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                      placeholder="Número de contacto"
                     />
                   </div>
                 </>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { startTransition, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { useToast } from '../../components/Toast';
@@ -8,6 +8,7 @@ import { Eye, EyeOff } from 'lucide-react';
 import { normalizarRol } from '../../utils/roles';
 import { mensajeError } from '../../utils/errores';
 import AdminLoading from '../../components/AdminLoading';
+import { forzarCarga, soltarCarga } from '../../utils/cargaGlobal';
 import usuarioPerfil from '../../assets/img/usuario-perfil.png';
 import Boton from '../../components/Boton';
 import SelectBuscable from '../../components/SelectBuscable';
@@ -143,14 +144,15 @@ export default function ConfiguracionAdmin() {
       return;
     }
     setActualizandoPwd(true);
-    const inicio = Date.now();
+    forzarCarga('Cambiando contraseña', 'Guardando tu nueva contraseña');
     try {
       await apiClient.post('/perfil/password', { actual, nueva, confirmar });
-      const resto = 1200 - (Date.now() - inicio);
-      if (resto > 0) await new Promise((r) => setTimeout(r, resto));
-      sessionStorage.setItem('aviso_login', 'password_ok');
-      logout();
-      window.location.replace('/login');
+      await new Promise((r) => setTimeout(r, 400));
+      // Sin recargar la página: se cierra la sesión y se navega al login en la misma transición.
+      startTransition(() => {
+        logout();
+        navigate('/login', { replace: true, state: { toast: 'password_ok' } });
+      });
     } catch (error: unknown) {
       const msg = mensajeError(error, 'No se pudo actualizar la contraseña');
       if (msg.toLowerCase().includes('actual') || msg.toLowerCase().includes('incorrecta')) {
@@ -159,6 +161,7 @@ export default function ConfiguracionAdmin() {
         showToast(msg, true);
       }
       setActualizandoPwd(false);
+      soltarCarga();
     }
   };
 
@@ -173,9 +176,6 @@ export default function ConfiguracionAdmin() {
   return (
     <div className="page-inner">
       {cargando && <AdminLoading compact texto="Cargando configuración" subtexto="Revisando tus datos" />}
-      {actualizandoPwd && (
-        <AdminLoading texto="Cambiando contraseña" subtexto="Guardando tu nueva contraseña" />
-      )}
       <div className="page-header">
         <div>
           <h1>Configuración de cuenta</h1>
@@ -284,7 +284,7 @@ export default function ConfiguracionAdmin() {
 
             <div className="grid-2col">
               <div className="form-group">
-                <label htmlFor="admin-telefono">Teléfono (opcional)</label>
+                <label htmlFor="admin-telefono">Teléfono <span className="cfg-req">*</span></label>
                 <input
                   id="admin-telefono"
                   type="tel"
@@ -302,8 +302,10 @@ export default function ConfiguracionAdmin() {
                   }}
                   placeholder="3001234567"
                   maxLength={10}
+                  minLength={10}
                   disabled={cargando}
-                 pattern="[0-9]{10}"/>
+                  required
+                 pattern="3[0-9]{9}"/>
               </div>
               <div className="form-group">
                 <label htmlFor="admin-correo">Correo electrónico</label>

@@ -10,6 +10,7 @@ import { rutaInicio } from '../utils/roles';
 import { mensajeError } from '../utils/errores';
 import CaptchaLocal, { type CaptchaLocalRef } from '../components/CaptchaLocal';
 import { isAxiosError } from 'axios';
+import { esEmail } from '../utils/validacion';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -80,6 +81,23 @@ export default function Login() {
       return;
     }
 
+    const identificador = email.trim();
+
+    if (identificador.includes('@')) {
+      if (!esEmail(identificador)) {
+        showToast('Escribe un correo electrónico válido.', true);
+        return;
+      }
+    } else if (!/^[A-Za-z0-9-]{4,20}$/.test(identificador)) {
+      showToast('El documento debe tener entre 4 y 20 caracteres (letras o números).', true);
+      return;
+    }
+
+    if (password.length > 64) {
+      showToast('La contraseña no puede superar los 64 caracteres.', true);
+      return;
+    }
+
     if (!captcha.respuesta) {
       showToast('Resuelve la operación de verificación.', true);
       return;
@@ -89,7 +107,7 @@ export default function Login() {
     forzarCarga('Iniciando sesión', 'Verificando tus credenciales');
 
     try {
-      await login(email, password, captcha.id, captcha.respuesta);
+      await login(identificador, password, captcha.id, captcha.respuesta);
       const stored = sessionStorage.getItem('user');
       const rol = stored ? JSON.parse(stored).role : null;
       navigate(rutaInicio(rol), { replace: true, state: { toast: 'login_ok' } });
@@ -153,7 +171,7 @@ export default function Login() {
       <div className="header-bar">INICIAR SESIÓN</div>
 
       <div className="card">
-        <form onSubmit={handleSubmit} noValidate>
+        <form onSubmit={handleSubmit}>
           <label htmlFor="email" className="auth-campo-label">
             CORREO O DOCUMENTO<span className="required-marker">*</span>
           </label>
@@ -210,7 +228,7 @@ export default function Login() {
 
           <CaptchaLocal
             ref={captchaRef}
-            accion="login"
+            action="login"
             onChange={(id, respuesta) => setCaptcha({ id, respuesta })}
           />
 

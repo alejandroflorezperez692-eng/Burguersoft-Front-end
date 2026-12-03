@@ -3,13 +3,14 @@ import apiClient from '../api/client';
 
 export type CaptchaLocalRef = { recargar: () => void };
 type Props = {
-  accion: 'login' | 'register' | 'contact';
+  action: 'login' | 'register' | 'contact';
   onChange: (id: string, respuesta: string) => void;
 };
 
-const CaptchaLocal = forwardRef<CaptchaLocalRef, Props>(({ accion, onChange }, ref) => {
+const CaptchaLocalOffline = forwardRef<CaptchaLocalRef, Props>(({ action, onChange }, ref) => {
   const [id, setId] = useState('');
   const [estado, setEstado] = useState<'idle' | 'cargando' | 'ok' | 'error'>('idle');
+  const [listo, setListo] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
@@ -19,38 +20,60 @@ const CaptchaLocal = forwardRef<CaptchaLocalRef, Props>(({ accion, onChange }, r
 
   const cargar = useCallback(async () => {
     setEstado('cargando');
+    setListo(false);
     setId('');
     onChangeRef.current('', '');
     try {
-      const { data } = await apiClient.get<{ id: string }>('/captcha', { params: { accion } });
+      const { data } = await apiClient.get<{ id: string }>('/captcha', { params: { accion: action } });
       setId(data.id);
+      setEstado('idle');
     } catch {
       setEstado('error');
     }
-  }, [accion]);
+  }, [action]);
 
   useEffect(() => { cargar(); }, [cargar]);
   useImperativeHandle(ref, () => ({ recargar: cargar }), [cargar]);
 
   useEffect(() => {
     if (!id) return;
-    let cancelado = false;
-    const t = setTimeout(async () => {
-      try {
-        await apiClient.post('/captcha/verificar', { id, accion, website: honeypotRef.current });
-        if (cancelado) return;
-        setEstado('ok');
-        onChangeRef.current(id, 'ok');
-      } catch {
-        if (!cancelado) setEstado('error');
-      }
-    }, 1200);
-    return () => { cancelado = true; clearTimeout(t); };
-  }, [id, accion]);
+    const timer = setTimeout(() => setListo(true), 1000);
+    return () => clearTimeout(timer);
+  }, [id]);
+
+  const verificar = useCallback(async () => {
+    if (!id || !listo || estado !== 'idle') return;
+
+    setEstado('cargando');
+    try {
+      await apiClient.post('/captcha/verificar', {
+        id,
+        accion: action,
+        website: honeypotRef.current,
+      });
+      setEstado('ok');
+      onChangeRef.current(id, 'ok');
+    } catch {
+      setEstado('error');
+    }
+  }, [action, estado, id, listo]);
+
+  const activar = () => {
+    if (estado === 'error') {
+      cargar();
+      return;
+    }
+    void verificar();
+  };
 
   const marcar = (e: React.MouseEvent) => {
-    if (!e.isTrusted || estado !== 'error') return;
-    cargar();
+    if (e.isTrusted) activar();
+  };
+
+  const marcarTecla = (e: React.KeyboardEvent) => {
+    if (e.key !== ' ' && e.key !== 'Enter') return;
+    e.preventDefault();
+    if (e.nativeEvent.isTrusted) activar();
   };
 
   const [hover, setHover] = useState(false);
@@ -70,7 +93,7 @@ const CaptchaLocal = forwardRef<CaptchaLocalRef, Props>(({ accion, onChange }, r
     estado === 'cargando' ? 'Comprobando tu navegador' :
     estado === 'ok' ? 'Ya puedes continuar' :
     estado === 'error' ? 'Haz clic para reintentar' :
-    'Haz clic para continuar';
+    listo ? 'Haz clic para continuar' : 'Preparando verificación...';
   const P = oscuro
     ? { bg: '#111827', bgOk: '#0f2a1c', borde: '#2b3a5c', bordeOk: '#1f7a47', bordeHover: '#5b8cff',
         sombra: '0 3px 14px rgba(0,0,0,0.55)', sombraHover: '0 6px 20px rgba(91,140,255,0.35)',
@@ -89,10 +112,12 @@ const CaptchaLocal = forwardRef<CaptchaLocalRef, Props>(({ accion, onChange }, r
       <div
         className="cpt-root"
         onClick={marcar}
+        onKeyDown={marcarTecla}
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
         role="checkbox"
         aria-checked={estado === 'ok'}
+        tabIndex={activo && (listo || estado === 'error') ? 0 : -1}
         style={{
           position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', gap: 14,
           width: 340, maxWidth: '100%', height: 74, boxSizing: 'border-box', padding: '0 16px',
@@ -102,7 +127,7 @@ const CaptchaLocal = forwardRef<CaptchaLocalRef, Props>(({ accion, onChange }, r
           boxShadow: hover && activo ? P.sombraHover : P.sombra,
           transition: 'all .2s ease',
           fontFamily: 'var(--font-sans)',
-          cursor: estado === 'error' ? 'pointer' : 'default', userSelect: 'none',
+          cursor: estado === 'error' || (estado === 'idle' && listo) ? 'pointer' : 'default', userSelect: 'none',
         }}
       >
         <div style={{ width: 32, height: 32, flex: '0 0 32px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -162,6 +187,146 @@ const CaptchaLocal = forwardRef<CaptchaLocalRef, Props>(({ accion, onChange }, r
       `}</style>
     </div>
   );
+});
+
+type TurnstileOptions = {
+  sitekey: string;
+  action: Props['action'];
+  callback: (token: string) => void;
+  'error-callback': () => void;
+  'expired-callback': () => void;
+};
+
+type TurnstileApi = {
+  render: (container: HTMLElement, options: TurnstileOptions) => string;
+  reset: (widgetId: string) => void;
+  remove: (widgetId: string) => void;
+};
+
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
+
+let turnstileScript: Promise<void> | null = null;
+
+function cargarTurnstile(): Promise<void> {
+  if (window.turnstile) return Promise.resolve();
+  if (turnstileScript) return turnstileScript;
+
+  turnstileScript = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.defer = true;
+    script.onload = () => {
+      if (window.turnstile) {
+        resolve();
+      } else {
+        turnstileScript = null;
+        reject(new Error('Turnstile no está disponible.'));
+      }
+    };
+    script.onerror = () => {
+      turnstileScript = null;
+      script.remove();
+      reject(new Error('No se pudo cargar Turnstile.'));
+    };
+    document.head.appendChild(script);
+  });
+
+  return turnstileScript;
+}
+
+const CaptchaTurnstile = forwardRef<CaptchaLocalRef, Props>(({ action, onChange }, ref) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const widgetIdRef = useRef<string | null>(null);
+  const onChangeRef = useRef(onChange);
+  const [estado, setEstado] = useState<'cargando' | 'listo' | 'error'>('cargando');
+  const [intento, setIntento] = useState(0);
+  const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
+  onChangeRef.current = onChange;
+
+  useImperativeHandle(ref, () => ({
+    recargar: () => {
+      onChangeRef.current('', '');
+      if (widgetIdRef.current && window.turnstile) {
+        setEstado('cargando');
+        window.turnstile.reset(widgetIdRef.current);
+      } else {
+        setIntento((actual) => actual + 1);
+      }
+    },
+  }), []);
+
+  useEffect(() => {
+    if (!siteKey) {
+      setEstado('error');
+      onChangeRef.current('', '');
+      return;
+    }
+
+    let cancelado = false;
+    setEstado('cargando');
+    void cargarTurnstile()
+      .then(() => {
+        if (cancelado || !containerRef.current || !window.turnstile) return;
+        widgetIdRef.current = window.turnstile.render(containerRef.current, {
+          sitekey: siteKey,
+          action,
+          callback: (token) => {
+            if (cancelado) return;
+            setEstado('listo');
+            onChangeRef.current('turnstile', token);
+          },
+          'error-callback': () => {
+            if (cancelado) return;
+            setEstado('error');
+            onChangeRef.current('', '');
+          },
+          'expired-callback': () => {
+            if (cancelado) return;
+            setEstado('error');
+            onChangeRef.current('', '');
+          },
+        });
+      })
+      .catch(() => {
+        if (cancelado) return;
+        setEstado('error');
+        onChangeRef.current('', '');
+      });
+
+    return () => {
+      cancelado = true;
+      if (widgetIdRef.current && window.turnstile) {
+        window.turnstile.remove(widgetIdRef.current);
+        widgetIdRef.current = null;
+      }
+    };
+  }, [action, intento, siteKey]);
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, margin: '16px 0' }}>
+      <div ref={containerRef} />
+      {estado === 'cargando' && <span> Cargando verificación de seguridad... </span>}
+      {estado === 'error' && (
+        <button type="button" onClick={() => setIntento((actual) => actual + 1)}>
+          {siteKey ? 'Reintentar verificación' : 'Falta configurar la clave pública de Turnstile'}
+        </button>
+      )}
+    </div>
+  );
+});
+
+const CaptchaLocal = forwardRef<CaptchaLocalRef, Props>((props, ref) => {
+  const modo = import.meta.env.VITE_CAPTCHA_MODE
+    ?? (import.meta.env.DEV ? 'local' : 'turnstile');
+
+  return modo === 'turnstile'
+    ? <CaptchaTurnstile {...props} ref={ref} />
+    : <CaptchaLocalOffline {...props} ref={ref} />;
 });
 
 export default CaptchaLocal;
