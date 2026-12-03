@@ -6,6 +6,7 @@ import { useToast } from '../../components/Toast';
 import { useEscape } from '../../hooks/useEscape';
 import '../../styles/nu-admin.css';
 import SelectOscuro from '../../components/SelectOscuro';
+import Boton from '../../components/Boton';
 import MateriaPrimaHistorialModal from '../../components/MateriaPrimaHistorialModal';
 
 interface MateriaPrima {
@@ -133,7 +134,8 @@ export default function InventarioAdmin() {
         exportable: false,
         align: 'center',
         cell: (m) => (
-          <button
+          <Boton
+            variante="ver"
             type="button"
             className="mn-btn-edit"
             style={{ flex: 'none', padding: '7px 18px' }}
@@ -141,7 +143,7 @@ export default function InventarioAdmin() {
             data-tooltip="Ver detalle"
           >
             Ver detalle
-          </button>
+          </Boton>
         ),
       },
     ],
@@ -193,13 +195,14 @@ export default function InventarioAdmin() {
               </div>
 
               {hayFiltros && (
-                <button
+                <Boton
+                  variante="limpiar"
                   type="button"
                   className="mn-btn-cancel"
                   onClick={() => setFiltroEstado('todos')}
                 >
                   Limpiar filtros
-                </button>
+                </Boton>
               )}
             </>
           }

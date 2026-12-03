@@ -863,15 +863,16 @@ export default function MenuAdmin() {
           align: 'center' as const,
           cell: (p: Producto) => (
             <div className="mn-table-actions">
-              <button type="button" className="mn-btn-edit" onClick={() => prepararEdicion(p)} data-tooltip="Editar">Editar</button>
-              <button type="button" className="mn-btn-del" onClick={() => setEliminar(p)} data-tooltip="Eliminar">Eliminar</button>
-              <button
+              <Boton variante="editar" type="button" className="mn-btn-edit" onClick={() => prepararEdicion(p)} data-tooltip="Editar">Editar</Boton>
+              <Boton variante="eliminar" type="button" className="mn-btn-del" onClick={() => setEliminar(p)} data-tooltip="Eliminar">Eliminar</Boton>
+              <Boton
+                variante={p.activo === false ? 'activar' : 'desactivar'}
                 type="button"
                 className={`mn-btn-toggle ${p.activo === false ? 'activar' : 'desactivar'}`}
                 onClick={() => setCambiarEstado(p)}
               >
                 {p.activo === false ? 'Activar' : 'Desactivar'}
-              </button>
+              </Boton>
             </div>
           ),
         }]

@@ -4,6 +4,7 @@ import {
   Save, Search, ShoppingCart, Trash2, Upload, X, Eraser, LogOut, FileText,
   FileSpreadsheet, CalendarDays, History, User, ShoppingBag, UtensilsCrossed,
   ScanLine, Mic, CheckCheck, RotateCcw, ChevronLeft, ChevronRight, type LucideIcon,
+  Power, PowerOff,
 } from 'lucide-react';
 
 export type VarianteBoton =
@@ -12,7 +13,7 @@ export type VarianteBoton =
   | 'actualizar' | 'subir' | 'carrito'
   | 'limpiar' | 'salir' | 'pdf' | 'excel' | 'hoy' | 'historial' | 'perfil'
   | 'compras' | 'menu' | 'escanear' | 'dictar' | 'marcarLeidas' | 'restaurar'
-  | 'anterior' | 'siguiente';
+  | 'anterior' | 'siguiente' | 'activar' | 'desactivar' | 'factura';
 
 const VARIANTES: Record<VarianteBoton, { icono: LucideIcon; texto: string; clase: string }> = {
   guardar:    { icono: Save,         texto: 'Guardar',     clase: 'btn-save' },
@@ -44,6 +45,9 @@ const VARIANTES: Record<VarianteBoton, { icono: LucideIcon; texto: string; clase
   restaurar:  { icono: RotateCcw,       texto: 'Restaurar',          clase: 'btn-primary' },
   anterior:   { icono: ChevronLeft,     texto: 'Anterior',           clase: 'btn-cancel' },
   siguiente:  { icono: ChevronRight,    texto: 'Siguiente',          clase: 'btn-cancel' },
+  activar:    { icono: Power,           texto: 'Activar',             clase: 'btn-primary' },
+  desactivar: { icono: PowerOff,        texto: 'Desactivar',          clase: 'btn-cancel' },
+  factura:    { icono: FileText,        texto: 'Ver factura',         clase: 'btn-save' },
 };
 
 interface BotonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {

@@ -1050,10 +1050,11 @@ const load = () => {
       align: 'center',
       cell: (c) => (
         <div style={{ display: 'flex', gap: 8 }}>
-          <button type="button" className="mn-btn-edit" style={{ flex: 'none', padding: '7px 14px' }} onClick={() => setModalDetalle(c)} data-tooltip="Ver detalle">Ver detalle</button>
+          <Boton variante="ver" type="button" className="mn-btn-edit" style={{ flex: 'none', padding: '7px 14px' }} onClick={() => setModalDetalle(c)} data-tooltip="Ver detalle">Ver detalle</Boton>
           {!soloLectura && c.estado !== 'Finalizada' && (
             <>
-              <button
+              <Boton
+                variante="editar"
                 type="button"
                 className="mn-btn-edit compras-modificar-btn"
                 style={{ flex: 'none', padding: '7px 14px' }}
@@ -1061,8 +1062,9 @@ const load = () => {
                 data-tooltip="Modificar"
               >
                 Modificar
-              </button>
-              <button
+              </Boton>
+              <Boton
+                variante="eliminar"
                 type="button"
                 className="mn-btn-del"
                 style={{ flex: 'none', padding: '7px 14px' }}
@@ -1070,7 +1072,7 @@ const load = () => {
                 data-tooltip="Eliminar"
               >
                 Eliminar
-              </button>
+              </Boton>
             </>
           )}
         </div>
@@ -1355,15 +1357,15 @@ const load = () => {
           <div className="modal-actions" style={{ marginTop: 16 }}>
             {pasoCompra === 1 ? (
               <>
-                <button className="btn-cancel" onClick={cerrarForm}>Cancelar</button>
-                <button className="btn-save" onClick={() => { if (!metodoPago) { setIntentado(true); return; } setIntentado(false); setPasoCompra(2); }}>Siguiente</button>
+                <Boton variante="cancelar" className="btn-cancel" onClick={cerrarForm}>Cancelar</Boton>
+                <Boton variante="siguiente" className="btn-save" onClick={() => { if (!metodoPago) { setIntentado(true); return; } setIntentado(false); setPasoCompra(2); }}>Siguiente</Boton>
               </>
             ) : (
               <>
-                <button className="btn-cancel" onClick={() => setPasoCompra(1)}>Atrás</button>
-                <button className="btn-cancel" onClick={cerrarForm}>Cancelar</button>
-                <button className="btn-cancel" onClick={guardarBorrador} disabled={guardando}>Guardar borrador</button>
-                <button className="btn-save" onClick={() => { if (!metodoPago) setPasoCompra(1); irARevision(); }}>Registrar</button>
+                <Boton variante="anterior" className="btn-cancel" onClick={() => setPasoCompra(1)}>Atrás</Boton>
+                <Boton variante="cancelar" className="btn-cancel" onClick={cerrarForm}>Cancelar</Boton>
+                <Boton variante="guardar" className="btn-cancel" onClick={guardarBorrador} disabled={guardando}>Guardar borrador</Boton>
+                <Boton variante="siguiente" className="btn-save" onClick={() => { if (!metodoPago) setPasoCompra(1); irARevision(); }}>Registrar</Boton>
               </>
             )}
           </div>

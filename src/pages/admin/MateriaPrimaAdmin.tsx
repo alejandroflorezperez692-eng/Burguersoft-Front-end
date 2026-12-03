@@ -388,8 +388,9 @@ export default function MateriaPrimaAdmin() {
           width: '20%',
           cell: (m: MateriaPrima) => (
             <div style={{ display: 'flex', gap: 8 }}>
-              <button type="button" className="mn-btn-edit" style={{ flex: 'none', padding: '7px 18px' }} onClick={() => openEdit(m)} data-tooltip="Editar">Editar</button>
-              <button
+              <Boton variante="editar" type="button" className="mn-btn-edit" style={{ flex: 'none', padding: '7px 18px' }} onClick={() => openEdit(m)} data-tooltip="Editar">Editar</Boton>
+              <Boton
+                variante={esInactivo(m) ? 'activar' : 'desactivar'}
                 type="button"
                 className={esInactivo(m) ? 'mn-btn-edit' : 'mn-btn-del'}
                 style={{ flex: 'none', padding: '7px 18px' }}
@@ -398,7 +399,7 @@ export default function MateriaPrimaAdmin() {
                 data-tooltip={esInactivo(m) ? 'Activar' : 'Desactivar'}
               >
                 {esInactivo(m) ? 'Activar' : 'Desactivar'}
-              </button>
+              </Boton>
             </div>
           ),
         }]

@@ -603,48 +603,49 @@ export default function BackupsAdmin() {
         const enDrive = Boolean(b.subido_drive);
         return (
           <div style={{ display: 'flex', gap: 6, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button
-              type="button"
+            <Boton
+              variante="restaurar"
               className="btn-icon btn-icon-restore btn-accion"
               onClick={() => abrirModalRestore(b)}
               disabled={ocupado}
               title="Restaurar"
             >
               Restaurar
-            </button>
-            <button
-              type="button"
+            </Boton>
+            <Boton
+              variante="descargar"
               className="btn-icon btn-icon-edit btn-accion"
               onClick={() => descargarCifrado(b)}
               disabled={ocupado || descargandoId === b.id}
               title="Descargar esta copia cifrada a tu PC"
             >
               Descargar
-            </button>
+            </Boton>
             {drive.conectada && (
               !enDrive ? (
-                <button
-                  type="button"
+                <Boton
+                  variante="subir"
                   className="btn-accion"
                   onClick={() => subirDrive(b)}
                   disabled={ocupado || subiendoDrive === b.id}
                   title="A Drive"
                 >
                   {subiendoDrive === b.id ? 'Subiendo…' : 'A Drive'}
-                </button>
+                </Boton>
               ) : (
-                <button
-                  type="button"
+                <Boton
+                  variante="descargar"
                   className="btn-accion"
                   onClick={() => descargarDeDrive(b)}
                   disabled={ocupado || descargandoId === b.id}
                   title="De Drive"
                 >
                   {descargandoId === b.id ? 'Descargando…' : 'De Drive'}
-                </button>
+                </Boton>
               )
             )}
-            <button
+            <Boton
+              variante="eliminar"
               type="button"
               className="btn-icon btn-icon-del btn-accion"
               onClick={() => del(b)}
@@ -652,7 +653,7 @@ export default function BackupsAdmin() {
               title="Eliminar"
             >
               Eliminar
-            </button>
+            </Boton>
           </div>
         );
       },

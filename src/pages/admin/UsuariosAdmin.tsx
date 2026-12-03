@@ -347,15 +347,17 @@ const load = async (silencioso = false) => {
       align: 'center',
       cell: (u) => (
         <div style={{ display: 'flex', gap: 6, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <button className="btn-icon btn-icon-edit btn-accion" onClick={() => openEdit(u)} title="Editar" data-tooltip="Editar">Editar</button>
-          <button className="btn-icon btn-icon-del btn-accion" onClick={() => del(u.id)} title="Eliminar" data-tooltip="Eliminar">Eliminar</button>
-          <button
+          <Boton variante="editar" type="button" className="btn-icon btn-icon-edit btn-accion" onClick={() => openEdit(u)} title="Editar" data-tooltip="Editar">Editar</Boton>
+          <Boton variante="eliminar" type="button" className="btn-icon btn-icon-del btn-accion" onClick={() => del(u.id)} title="Eliminar" data-tooltip="Eliminar">Eliminar</Boton>
+          <Boton
+            variante={u.estado === 'Activo' ? 'desactivar' : 'activar'}
+            type="button"
             className={`btn-icon btn-icon-estado btn-accion ${u.estado === 'Activo' ? 'estado-inactivar' : 'estado-activar'}`}
             onClick={() => alternarEstado(u)}
             title={u.estado === 'Activo' ? 'Inactivar cuenta' : 'Activar cuenta'}
           >
             {u.estado === 'Activo' ? 'Inactivar' : 'Activar'}
-          </button>
+          </Boton>
         </div>
       ),
     },
