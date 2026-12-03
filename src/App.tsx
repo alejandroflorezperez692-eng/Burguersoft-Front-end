@@ -9,7 +9,6 @@ import TooltipsGlobales from './components/TooltipsGlobales';
 import ScrollToTop from './components/ScrollToTop';
 import ScrollAlInicio from './components/ScrollAlInicio';
 import AvisoComprobanteDevuelto from './components/AvisoComprobanteDevuelto';
-import AdminLoading from './components/AdminLoading';
 import Accesibilidad from './components/Accesibilidad';
 import AccionesTablasGlobales from './components/AccionesTablasGlobales';
 import CargaGlobal from './components/CargaGlobal';
@@ -54,14 +53,13 @@ const InventarioAdmin = lazy(() => import('./pages/admin/InventarioAdmin'));
 const Creditos = lazy(() => import('./pages/Creditos'));
 
 
-/* Mientras se descarga el código de la página se cuenta como "carga en curso":
-   así el cargador global se mantiene hasta que la página esté lista y no aparece uno segundo. */
+/* Registra la carga del módulo mientras el cargador global cubre la transición. */
 function FallbackCarga() {
   useEffect(() => {
     const token = cargaIniciada();
     return () => cargaFinalizada(token);
   }, []);
-  return <AdminLoading texto="Cargando" subtexto="Un momento, por favor" />;
+  return null;
 }
 
 /* Precarga en segundo plano las páginas más usadas para que al navegar no haya espera. */

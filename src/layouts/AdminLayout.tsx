@@ -247,6 +247,8 @@ const salirDesdeMenuUsuario = () => {
                     {SUBMENU_REPORTES.map((s) => (
                       <NavLink key={s.to} to={s.to} role="menuitem"
                         onClick={() => { setFlotante(null); cerrarMenu(); }}
+                        onPointerEnter={() => precargarDestinoAdmin(s.to)}
+                        onFocus={() => precargarDestinoAdmin(s.to)}
                         className={({ isActive }) => (isActive ? 'active' : undefined)}>
                         {s.label}
                       </NavLink>

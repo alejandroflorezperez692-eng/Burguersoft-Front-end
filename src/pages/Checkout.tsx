@@ -20,6 +20,7 @@ import { nuevaClaveIdempotencia } from '../utils/idempotencia';
 import { esPagoElectronico } from '../utils/pagos';
 import { comprimirImagen } from '../utils/comprimirImagen';
 import { telefonoMovilValido } from '../utils/perfil';
+import { cargaFinalizada, cargaIniciada } from '../utils/cargaGlobal';
 import AdminLoading from '../components/AdminLoading';
 import Boton from '../components/Boton';
 import { CreditCard as CreditCardIcon } from 'lucide-react';
@@ -380,6 +381,7 @@ export default function Checkout() {
   }, []);
 
   useEffect(() => {
+    const token = cargaIniciada();
     apiClient.get('/me').then(({ data }) => {
       const u = data?.usuario ?? data?.user ?? data;
       if (!u) return;
@@ -399,7 +401,7 @@ export default function Checkout() {
           setTipoDocumento(j.Tdocumento);
         }
       } catch { /* ignore */ }
-    });
+    }).finally(() => cargaFinalizada(token));
   }, []);
 
   const [metodoPago, setMetodoPago] = useState<'nequi' | 'daviplata' | 'bancolombia' | 'efectivo'>('nequi');

@@ -20,11 +20,11 @@ const cargadores: Record<string, () => Promise<unknown>> = {
   '/ayuda-admin': () => import('../pages/admin/AyudaAdmin'),
 };
 
-export function precargarPaginaAdmin(ruta: string): void {
+export function precargarPaginaAdmin(ruta: string): Promise<void> {
   const cargar = cargadores[ruta];
-  if (!cargar) return;
+  if (!cargar) return Promise.resolve();
 
-  void cargar().catch((error: unknown) => {
+  return cargar().then(() => undefined).catch((error: unknown) => {
     console.error(`[precargarPaginaAdmin] No se pudo precargar ${ruta}:`, error);
   });
 }
