@@ -19,6 +19,7 @@ import { useTasaImpuesto } from '../hooks/useTasaImpuesto';
 import { nuevaClaveIdempotencia } from '../utils/idempotencia';
 import { esPagoElectronico } from '../utils/pagos';
 import { comprimirImagen } from '../utils/comprimirImagen';
+import { telefonoMovilValido } from '../utils/perfil';
 import AdminLoading from '../components/AdminLoading';
 import Boton from '../components/Boton';
 import { CreditCard as CreditCardIcon } from 'lucide-react';
@@ -547,17 +548,29 @@ export default function Checkout() {
 
   const validar = (): string | null => {
     if (items.length === 0) return 'Tu carrito está vacío.';
-    if (requiereDireccion && (!direccion.linea1 || !direccion.barrio)) {
+    if (requiereDireccion && (!direccion.linea1.trim() || !direccion.barrio.trim())) {
       return 'Completa la dirección de entrega (o usa el botón de ubicación actual).';
     }
-    if (requiereDireccion && (!recibeNombre.trim() || !recibeTelefono.trim())) {
-      return 'Indica el nombre y el teléfono de quien recibe el pedido.';
+    if (requiereDireccion && !recibeNombre.trim()) {
+      return 'Indica el nombre de quien recibe el pedido.';
+    }
+    if (requiereDireccion && !recibeTelefono.trim()) {
+      return 'Indica el teléfono de quien recibe el pedido.';
+    }
+    if (requiereDireccion && !telefonoMovilValido(recibeTelefono)) {
+      return 'El teléfono de quien recibe debe tener 10 dígitos y empezar por 3 (celular colombiano).';
     }
     if (tipoEntrega === 'En restaurante' && !mesaSel) {
       return 'Elige una mesa disponible para los pedidos en el restaurante.';
     }
-    if (!numeroDocumento || !nombre || !apellido || !correo || !telefono) {
+    if (!numeroDocumento || !nombre || !apellido || !correo) {
       return 'Completa todos los datos de la compra.';
+    }
+    if (!telefono.trim()) {
+      return 'Tu cuenta no tiene un teléfono registrado. Actualízalo en tu perfil antes de comprar.';
+    }
+    if (!telefonoMovilValido(telefono)) {
+      return 'El teléfono del responsable debe ser un celular colombiano de 10 dígitos que empiece por 3.';
     }
     if (esPagoElectronico(metodoPago) && !comprobante) {
       return 'Adjunta una imagen del comprobante de pago. La IA verificará que sea un comprobante real.';
@@ -618,7 +631,7 @@ export default function Checkout() {
       form.append('cliente[nombre]', nombre);
       form.append('cliente[apellido]', apellido);
       form.append('cliente[correo]', correo);
-      form.append('cliente[telefono]', telefono);
+      // El teléfono del responsable no se envía: el backend lo toma del usuario autenticado.
 
       if (comprobante) {
         form.append('comprobante', comprobante);
@@ -872,13 +885,14 @@ export default function Checkout() {
                           id="co-recibe-tel"
                           value={recibeTelefono}
                           onChange={(e) => setRecibeTelefono(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                          placeholder="3001234567"
+                          placeholder="Número de contacto"
                           type="tel"
                           inputMode="numeric"
-                          minLength={7}
+                          autoComplete="tel"
+                          minLength={10}
                           maxLength={10}
-                          pattern="[0-9]{7,10}"
-                          title="Entre 7 y 10 dígitos"
+                          pattern="3[0-9]{9}"
+                          title="Celular colombiano de 10 dígitos que empieza por 3"
                           required
                         />
                       </div>
@@ -965,20 +979,22 @@ export default function Checkout() {
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="co-telefono">Teléfono <span className="checkout-required">*</span></label>
+                  <label htmlFor="co-telefono">Teléfono del responsable <span className="checkout-required">*</span></label>
                   <input
                     id="co-telefono"
                     type="tel"
                     inputMode="numeric"
-                    required
-                    minLength={7}
-                    maxLength={10}
-                    pattern="[0-9]{7,10}"
-                    title="Entre 7 y 10 dígitos"
+                    readOnly
+                    aria-readonly="true"
                     value={formatearTelefono(telefono)}
-                    onChange={(e) => setTelefono(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                    placeholder="300 345 8970"
+                    placeholder={telefono ? '' : 'Sin teléfono registrado'}
+                    style={{ background: 'var(--surface-2, #f3f4f6)', cursor: 'not-allowed' }}
                   />
+                  <span className="checkout-hint">
+                    {telefono
+                      ? 'Se toma de tu cuenta y no se puede modificar.'
+                      : 'Tu cuenta no tiene teléfono registrado. Actualízalo en tu perfil para poder comprar.'}
+                  </span>
                 </div>
               </div>
 
