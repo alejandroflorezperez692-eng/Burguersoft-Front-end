@@ -580,8 +580,14 @@ const load = async () => {
     if (!validarCamposVisibles()) return;
     if (guardando) return;
     setIntentado(true);
-    if (sinNada) return;
-    if (tipoEntrega === 'Consumir' && !mesa) return;
+    if (sinNada) {
+      alertar('Agrega al menos un producto o combo antes de guardar la venta.');
+      return;
+    }
+    if (tipoEntrega === 'Consumir' && !mesa) {
+      alertar('Elige la mesa para la venta en el restaurante.');
+      return;
+    }
     const clienteLimpio = clienteNombre.trim();
     if (clienteLimpio && (clienteLimpio.length < 2 || /[<>]/.test(clienteLimpio))) {
       alertar('Escribe un nombre de cliente válido (mínimo 2 caracteres).');
