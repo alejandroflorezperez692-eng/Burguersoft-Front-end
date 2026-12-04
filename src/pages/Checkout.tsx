@@ -752,7 +752,7 @@ export default function Checkout() {
   return (
     <div className="public-body checkout-wrapper">
       <PublicHeader />
-      <form className="checkout-page" onSubmit={manejarEnvio}>
+      <form className="checkout-page" onSubmit={manejarEnvio} noValidate>
         <div className="checkout-main">
           {pedidoConfirmado ? (
             <section className="checkout-card">

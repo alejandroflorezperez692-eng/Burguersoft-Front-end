@@ -292,7 +292,7 @@ const AyudaAdmin = () => {
           }
         />
 
-        <form className="ayuda-buscador" onSubmit={manejarBusqueda}>
+        <form className="ayuda-buscador" onSubmit={manejarBusqueda} noValidate>
           <Search size={20} />
           <input
             type="text"

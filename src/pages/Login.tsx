@@ -171,9 +171,9 @@ export default function Login() {
       <div className="header-bar">INICIAR SESIÓN</div>
 
       <div className="card">
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} noValidate>
           <label htmlFor="email" className="auth-campo-label">
-            CORREO O DOCUMENTO<span className="required-marker">*</span>
+            CORREO <span className="required-marker">*</span>
           </label>
           <input
             type="text"

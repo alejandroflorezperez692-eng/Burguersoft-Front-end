@@ -153,7 +153,7 @@ export default function Registro() {
 
   return (
     <AuthLayout regresarA="/login">
-      <form id="registroForm" onSubmit={handleSubmit}>
+      <form id="registroForm" onSubmit={handleSubmit} noValidate>
         <div className="contenedor-registro">
           <div className="encabezado">
             <h2>CREAR UNA CUENTA</h2>

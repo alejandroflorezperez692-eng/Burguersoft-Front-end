@@ -99,7 +99,7 @@ export default function RecuperarContrasena() {
 
         <div className="header-bar header-bar-recuperacion">¿TIENES PROBLEMAS?</div>
         <div className="card card-recuperacion">
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} noValidate>
             <div className="icono-card">
               <img src={iconoBloqueo} alt="Imagen Bloqueo" />
             </div>

@@ -548,7 +548,7 @@ export default function MenuAdmin() {
         <button type="button" className="mn-form-cerrar" onClick={limpiarFormulario} aria-label="Cerrar">×</button>
       </div>
 
-      <form onSubmit={guardar}>
+      <form onSubmit={guardar} noValidate>
         <div className="mn-form-body">
           <div className="mn-form-grid">
 
