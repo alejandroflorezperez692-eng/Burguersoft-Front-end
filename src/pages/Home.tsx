@@ -55,6 +55,7 @@ function formatFecha(fecha?: string | null): string {
 
 export default function Home() {
   const [promos, setPromos] = useState<Promocion[] | null>(null);
+  const [errorPromos, setErrorPromos] = useState(false);
   const { isAuthenticated } = useAuth();
   const [personalizando, setPersonalizando] = useState<ItemPersonalizar | null>(null);
   const location = useLocation();
@@ -78,13 +79,17 @@ export default function Home() {
   useEffect(() => {
     let cancelado = false;
     apiClient
-      .get<any>('/promociones')
+      .get<Promocion[] | { data: Promocion[] }>('/promociones')
       .then(({ data }) => {
-        const lista: Promocion[] = Array.isArray(data) ? data : data?.data ?? [];
+        const lista = Array.isArray(data) ? data : data?.data;
+        if (!Array.isArray(lista)) throw new Error('La API devolvió una respuesta inválida.');
         if (!cancelado) setPromos(lista);
       })
       .catch(() => {
-        if (!cancelado) setPromos([]);
+        if (!cancelado) {
+          setPromos([]);
+          setErrorPromos(true);
+        }
       });
     return () => {
       cancelado = true;
@@ -129,7 +134,9 @@ export default function Home() {
           <AdminLoading texto="Cargando combos" subtexto="Preparando los mejores combos" compact />
         ) : (
           <div className="grid-promociones">
-            {activas.length === 0 ? (
+            {errorPromos ? (
+              <p className="promo-vacio" role="alert">No se pudieron cargar los combos. Intenta de nuevo más tarde.</p>
+            ) : activas.length === 0 ? (
               <p className="promo-vacio">No hay combos disponibles en este momento.</p>
             ) : (
               activas.map((promo) => (
