@@ -146,8 +146,8 @@ export default function ReportesTablas() {
   const conGraficas = tipo !== 'clientes';
   const filtros = conGraficas ? undefined : (
     <>
-      <input type="date" value={desde} onChange={(e) => setDesde(e.target.value)} aria-label="Desde" />
-      <input type="date" value={hasta} onChange={(e) => setHasta(e.target.value)} aria-label="Hasta" />
+      <input type="date" value={desde} max={hasta || undefined} onChange={(e) => setDesde(e.target.value)} aria-label="Desde" />
+      <input type="date" value={hasta} min={desde || undefined} onChange={(e) => setHasta(e.target.value)} aria-label="Hasta" />
     </>
   );
   const comunes = { filtros, busqueda: true, exportable: true, obtenerId: (_: unknown, i: number) => i } as const;

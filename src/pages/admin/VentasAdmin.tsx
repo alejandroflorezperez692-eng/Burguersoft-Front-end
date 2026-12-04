@@ -582,12 +582,21 @@ const load = async () => {
     setIntentado(true);
     if (sinNada) return;
     if (tipoEntrega === 'Consumir' && !mesa) return;
+    const clienteLimpio = clienteNombre.trim();
+    if (clienteLimpio && (clienteLimpio.length < 2 || /[<>]/.test(clienteLimpio))) {
+      alertar('Escribe un nombre de cliente válido (mínimo 2 caracteres).');
+      return;
+    }
+    if (notas.trim().length > 255) {
+      alertar('Las notas no pueden superar los 255 caracteres.');
+      return;
+    }
     const body = {
       carrito,
       combos: combos.length ? combos : undefined,
       metodo_pago: metodoPago,
       tipo_entrega: tipoEntrega,
-      cliente_nombre: clienteNombre.trim() || undefined,
+      cliente_nombre: clienteLimpio || undefined,
       mesa: tipoEntrega === 'Consumir' ? Number(mesa) : undefined,
       notas: notas.trim() || undefined,
     };
@@ -626,7 +635,7 @@ const load = async () => {
 
   const agregarAlCarrito = () => {
     if (!productoId) return;
-    const cant = Math.max(1, Math.floor(Number(cantidad) || 1));
+    const cant = Math.min(999, Math.max(1, Math.floor(Number(cantidad) || 1)));
 
     setCarrito((prev) => {
       const existente = prev.findIndex((l) => l.producto_id === productoId);
@@ -651,7 +660,7 @@ const load = async () => {
 
   const agregarCombo = () => {
     if (!promocionId) return;
-    const cant = Math.max(1, Math.floor(Number(cantidadCombo) || 1));
+    const cant = Math.min(999, Math.max(1, Math.floor(Number(cantidadCombo) || 1)));
 
     setCombos((prev) => {
       const existente = prev.findIndex((c) => c.promocion_id === promocionId);
