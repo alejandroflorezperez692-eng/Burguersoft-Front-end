@@ -1731,6 +1731,14 @@ body:not(.dark-mode) .public-body .cart-panel .btn-vaciar-pill:hover {
   border-color: var(--color-primario) !important;
 }
 
+body .public-body .cart-panel .btn-vaciar-pill:hover svg,
+body.dark-mode .public-body .btn-vaciar-pill:hover svg,
+body:not(.dark-mode) .public-body .cart-panel .btn-vaciar-pill:hover svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  fill: none;
+}
+
 
 body:not(.dark-mode) .public-body .cart-panel .btn-ir-pagar:not(:disabled) {
   background: var(--color-primario) !important;

@@ -2840,3 +2840,15 @@ body .modal-box.vt-det .vt-det-body::-webkit-scrollbar-button { display: none; w
 
 body.dark-mode .modal-box.vt-det .vt-det-head { border-bottom-color: var(--border); }
 body.dark-mode .modal-box.vt-det .modal-actions { border-top-color: var(--border); }
+
+body.dark-mode .admin-body .main-content .pm-filter-select-options {
+  max-height: min(70vh, 620px) !important;
+  overflow-x: hidden !important;
+}
+
+body.dark-mode .admin-body .main-content .pm-filter-select-search {
+  width: auto !important;
+  max-width: calc(100% - 16px) !important;
+  margin: 8px !important;
+  box-sizing: border-box !important;
+}

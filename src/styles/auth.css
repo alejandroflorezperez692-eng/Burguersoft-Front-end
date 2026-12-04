@@ -219,6 +219,58 @@ body:not(.dark-mode) .btn-regresar:active {
     box-shadow var(--transicion);
 }
 
+/* ===== Campos 24px más anchos (12px por lado), igual que el correo del login ===== */
+@media (min-width: 769px) {
+  /* Iniciar sesión: correo */
+  html body .auth-shell .card #email.input {
+    width: calc(100% + 24px) !important;
+    margin-left: -12px !important;
+    margin-right: -12px !important;
+  }
+
+  /* Iniciar sesión: contraseña (se ensancha el contenedor para que el ojito siga alineado) */
+  html body .auth-shell .card .campo-password {
+    width: calc(100% + 24px) !important;
+    margin-left: -12px !important;
+    margin-right: -12px !important;
+  }
+
+  /* Recuperar contraseña: correo */
+  html body .auth-shell .card #rec-email.input {
+    width: calc(100% + 24px) !important;
+    max-width: none !important;
+    margin-left: -12px !important;
+    margin-right: -12px !important;
+  }
+
+@media (min-width: 769px) {
+  html body .auth-shell .contenedor-registro .fila {
+    margin-left: -12px !important;
+    margin-right: -12px !important;
+  }
+
+  html body .auth-shell .contenedor-registro .campo > label,
+  html body .auth-shell .contenedor-registro .select-buscable-label,
+  html body .auth-shell .contenedor-registro .requisitos,
+  html body .auth-shell .contenedor-registro .pwd-match,
+  html body .auth-shell .contenedor-registro .pwd-nomatch {
+    margin-left: 12px !important;
+  }
+
+  html body .auth-shell .contenedor-registro .campo input,
+  html body .auth-shell .contenedor-registro .select-buscable-trigger {
+    box-sizing: border-box !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 12px !important;
+    border-radius: 12px !important;
+    font-size: 12px !important;
+  }
+}
+}
+
 .input::placeholder {
   color: #9a8370;
   font-weight: 300;
@@ -2274,4 +2326,42 @@ html body .auth-shell .card .campo-password > input {
     padding-right: 8px !important;
     padding-left: 8px !important;
   }
+}
+
+html body:not(.dark-mode) .auth-shell .contenedor-registro .select-buscable-trigger {
+  border: 1.5px solid var(--color-primario) !important;
+}
+
+html body:not(.dark-mode) .auth-shell .contenedor-registro .select-buscable-buscar {
+  border-bottom: 1px solid var(--color-primario) !important;
+}
+
+html body:not(.dark-mode) .auth-shell .contenedor-registro .select-buscable-opcion + .select-buscable-opcion {
+  border-top: 1px solid var(--color-primario) !important;
+}
+
+.contenedor-registro .barra-contrasena {
+  margin-top: -2px;
+}
+
+html body.dark-mode .auth-shell .contenedor-registro .select-buscable-trigger {
+  border: 1.5px solid #e8821a !important;
+}
+
+html body.dark-mode .auth-shell .contenedor-registro .select-buscable-buscar {
+  border-bottom: 1px solid #e8821a !important;
+}
+
+html body.dark-mode .auth-shell .contenedor-registro .select-buscable-opcion + .select-buscable-opcion {
+  border-top: 1px solid #e8821a !important;
+}
+
+html body .auth-shell .contenedor-registro .select-buscable-opcion > span:nth-child(2) {
+  display: none !important;
+}
+
+html body:not(.acc-enlaces) a.btn-secundario:not(#__nunca__),
+html body:not(.acc-enlaces) a.btn-secundario:not(#__nunca__):hover,
+html body:not(.acc-enlaces) a.btn-secundario:not(#__nunca__):focus-visible {
+  text-decoration-line: none !important;
 }

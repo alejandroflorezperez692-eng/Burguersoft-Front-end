@@ -693,3 +693,9 @@ body.dark-mode .ayuda-page .ayuda-enlaces-explorar button:hover span,
 body.dark-mode .ayuda-page .ayuda-enlaces-explorar button:focus-visible span {
   color: #fff !important;
 }
+
+html body:not(.acc-enlaces) .ayuda-page .ayuda-enlaces-explorar a:not(#__nunca__),
+html body:not(.acc-enlaces) .ayuda-page .ayuda-enlaces-explorar a:not(#__nunca__):hover,
+html body:not(.acc-enlaces) .ayuda-page .ayuda-enlaces-explorar a:not(#__nunca__):focus-visible {
+  text-decoration-line: none !important;
+}

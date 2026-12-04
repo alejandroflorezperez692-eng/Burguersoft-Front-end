@@ -213,3 +213,26 @@ body.dark-mode .manuales-descarga-nota {
     grid-template-columns: 1fr;
   }
 }
+
+body.dark-mode .manuales-descarga,
+body.dark-mode .manual-card {
+  background: #000000 !important;
+}
+body.dark-mode .manuales-descarga,
+body.dark-mode .manual-card {
+  border-color: #e8821a !important;
+}
+
+html body:not(.acc-enlaces) .manual-card-boton:not(#__nunca__),
+html body:not(.acc-enlaces) .manual-card-boton:not(#__nunca__):hover,
+html body:not(.acc-enlaces) .manual-card-boton:not(#__nunca__):focus-visible {
+  text-decoration-line: none !important;
+}
+
+body:not(.dark-mode) .manuales-descarga-nota {
+  color: #000000 !important;
+}
+
+body.dark-mode .manuales-descarga-nota {
+  color: #ffffff !important;
+}

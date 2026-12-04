@@ -274,9 +274,14 @@ export default function TooltipsGlobales() {
         .filter((rect) => Math.abs(rect.top - ancla.top) < 4)
         .reduce((fin, rect) => Math.max(fin, rect.bottom), ancla.bottom)
       : undefined;
-    const anclaVertical = tarjetaPromocion?.bottom ?? ancla.bottom;
-    const abajo = (contenedorCabecera?.bottom ?? finFilaContacto ?? anclaVertical)
-      + espacioVertical;
+   const anclaVertical = tarjetaPromocion?.bottom ?? ancla.bottom;
+const finMenuWsp = esCajaContacto
+  ? elemento.querySelector('.wsp-menu')?.getBoundingClientRect().bottom
+  : undefined;
+const abajo = Math.max(
+  (contenedorCabecera?.bottom ?? finFilaContacto ?? anclaVertical) + espacioVertical,
+  finMenuWsp !== undefined ? finMenuWsp + espacioVertical : 0,
+);
     const arriba = abajo + descripcion.height <= window.innerHeight - margen
       ? abajo
       : (tarjetaPromocion?.top ?? ancla.top)

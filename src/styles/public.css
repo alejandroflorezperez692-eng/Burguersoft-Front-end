@@ -603,7 +603,7 @@ body.acc-texto-ampliado .public-body .header-center a {
   position: absolute;
   top: 12px;
   right: 12px;
-  background: var(--color-primario);
+  background-color: #2c1810;
   color: #fff;
   font-size: var(--fs-xs);
   font-weight: 800;
@@ -787,7 +787,7 @@ body.acc-texto-ampliado .public-body .header-center a {
   align-items: center;
   justify-content: center;
   padding: 80px 40px;
-  background: var(--color-primario);
+  background: #2c1810;
   background-image:
     radial-gradient(
       circle at 20% 50%,
@@ -1836,6 +1836,23 @@ body:not(.dark-mode) .public-body .cart-cuando-opcion + .cart-cuando-opcion {
 .public-body .cart-cuando-opcion:focus-visible {
   background: var(--color-primario); color: #ffffff; border-top-color: transparent;
 }
+.public-body .cart-panel .cart-cuando-select > .select-buscable-trigger,
+.public-body .cart-panel .cart-cuando-select > .select-buscable-trigger:hover,
+.public-body .cart-panel .cart-cuando-select > .select-buscable-trigger:focus-visible,
+.public-body .cart-panel .cart-cuando-select > .select-buscable-trigger.activo {
+  border: 1.5px solid var(--brand) !important;
+}
+.public-body .cart-panel .cart-cuando-select .select-buscable-panel {
+  border: 1.5px solid var(--brand) !important;
+}
+.public-body .cart-panel .cart-cuando-select .select-buscable-buscar {
+  border-bottom: 2px solid var(--brand) !important;
+}
+.public-body .cart-panel .cart-cuando-select .select-buscable-opciones > .select-buscable-opcion + .select-buscable-opcion {
+  margin-top: 0 !important;
+  border-top: 1.5px solid var(--brand) !important;
+  border-radius: 0 !important;
+}
 .public-body .cart-cuando-opcion.activa { font-weight: 700; color: #000000; }
 body:not(.dark-mode) .public-body .cart-cuando-opcion:hover,
 body:not(.dark-mode) .public-body .cart-cuando-opcion:focus-visible {
@@ -2450,6 +2467,15 @@ body:not(.dark-mode) .public-body .qty-stepper button:hover {
   border-color: var(--color-primario);
 }
 body:not(.dark-mode) .public-body .qty-stepper span { color: #000000; }
+body:not(.dark-mode) .public-body .cart-panel .qty-stepper button:hover {
+  background: var(--brand) !important;
+  border-color: var(--brand) !important;
+  color: #ffffff !important;
+}
+body:not(.dark-mode) .public-body .cart-panel .qty-stepper button:hover svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
 
 /* Modal de perfil (modo claro): bordes naranja en las pestañas */
 body:not(.dark-mode) .mp-tabs-container { border: 1.5px solid var(--color-primario); }

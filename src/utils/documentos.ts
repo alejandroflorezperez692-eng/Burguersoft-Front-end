@@ -35,9 +35,9 @@ export function ayudaDocumento(tipo: string): string {
 
 export function limpiarDocumento(tipo: string, valor: string): string {
   const regla = reglaDe(tipo);
-  const limpio = regla?.soloNumeros
-    ? valor.replace(/\D/g, '')
-    : valor.replace(/[^0-9A-Za-z]/g, '').toUpperCase();
+  const limpio = regla?.soloNumeros === false
+    ? valor.replace(/[^0-9A-Za-z]/g, '').toUpperCase()
+    : valor.replace(/\D/g, '');
   return limpio.slice(0, maxLenDocumento(tipo));
 }
 

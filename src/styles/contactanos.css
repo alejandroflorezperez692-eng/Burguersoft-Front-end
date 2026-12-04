@@ -332,3 +332,22 @@ body.dark-mode .contacto-campo textarea {
     margin-top: 44px;
   }
 }
+
+body.dark-mode .wsp-menu {
+  background: #000000 !important;
+  border: 1px solid #e8821a !important;
+}
+
+body.dark-mode .wsp-menu a {
+  color: #ffffff !important;
+}
+
+body.dark-mode .wsp-menu a:hover,
+body.dark-mode .wsp-menu a:focus-visible {
+  color: #e8821a !important;
+}
+
+body.dark-mode .wsp-menu hr {
+  border-color: #e8821a !important;
+  opacity: 1;
+}

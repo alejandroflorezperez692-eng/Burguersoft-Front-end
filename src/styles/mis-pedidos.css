@@ -205,6 +205,33 @@
 }
 .pedidos-empty a:hover { background: var(--mp-primario); }
 
+.mp-refresh-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 24px;
+}
+
+.mp-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--brand);
+  border-radius: 8px;
+  background: #fff;
+  color: #3d2111;
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+
+.mp-refresh-btn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 @media (max-width: 540px) {
   .mis-pedidos-page .mis-pedidos-header h1 { font-size: var(--fs-3xl); }
   .mis-pedidos-header p { font-size: var(--fs-md); }
@@ -337,6 +364,7 @@ body.dark-mode .pedido-table .pedido-combo-row:hover td {
 
 body.dark-mode .pedido-combo-productos {
   color: #d6d6d6;
+}
 
 /* Fila de combo: en claro tiene fondo crema; en oscuro debe integrarse
    con la tabla para que el texto blanco siga siendo legible. */
@@ -855,5 +883,4 @@ body.dark-mode .mp-detalle-sin-comprobante { color: #d9c8b7; }
 @media (max-width: 560px) {
   .mp-detalle-modal { padding: 22px 18px 20px; }
   .mp-detalle-datos { grid-template-columns: 1fr; }
-}
 }

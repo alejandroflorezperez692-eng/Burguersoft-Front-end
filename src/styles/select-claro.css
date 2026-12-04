@@ -106,6 +106,18 @@ body:not(.dark-mode) .so-vacio {
   text-align: center;
 }
 
+body:not(.dark-mode) .so-buscar-caja {
+  border-bottom: 1.5px solid var(--brand) !important;
+}
+
+body:not(.dark-mode) .so-lista {
+  border: 1.5px solid var(--brand) !important;
+}
+
+html body:not(.dark-mode) .mp-select-wrap select {
+  border: 1.5px solid var(--brand) !important;
+}
+
 
 /* ===== Flecha desplegable en todos los selects (solo modo claro) ===== */
 html body:not(.dark-mode) :is(select.so-select, .admin-body select, .public-body select):not([multiple]):not([size]) {
@@ -121,8 +133,19 @@ html body:not(.dark-mode) :is(select.so-select, .admin-body select, .public-body
 
 /* El select del perfil ya trae su flecha propia en el contenedor */
 html body:not(.dark-mode) .mp-select-wrap select {
-  background-image: none !important;
-  padding-right: 13px !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 14px center !important;
+  background-size: 14px 14px !important;
+  padding-right: 38px !important;
+}
+
+html body:not(.dark-mode) .mp-select-wrap::after,
+body.dark-mode .mp-select-wrap::after {
+  display: none !important;
+  content: none !important;
 }
 
 html body:not(.dark-mode) select.so-select:disabled {

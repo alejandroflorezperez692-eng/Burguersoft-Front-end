@@ -89,7 +89,7 @@ body.dark-mode .so-opcion[aria-disabled="true"]:hover {
   top: 0;
   z-index: 2;
   padding: 6px;
-  border-bottom: 1px solid rgba(232, 130, 26, 0.35);
+  border-bottom: 1.5px solid var(--brand);
   background: inherit;
 }
 .so-buscar {

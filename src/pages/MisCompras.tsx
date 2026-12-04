@@ -614,21 +614,12 @@ export default function MisCompras() {
         {error && <div className="mis-pedidos-error">{error}</div>}
         {avisoComprobante && <div className="mis-pedidos-aviso">{avisoComprobante}</div>}
 
-        <div style={{ textAlign: 'right', marginBottom: 16 }}>
+        <div className="mp-refresh-row">
           <button
+            className="mp-refresh-btn"
             type="button"
             onClick={() => void cargar()}
             disabled={cargando}
-            style={{
-              background: '#fff',
-              border: '1px solid #e8e0d4',
-              borderRadius: 8,
-              padding: '8px 16px',
-              cursor: cargando ? 'wait' : 'pointer',
-              fontWeight: 700,
-              fontSize: 12,
-              color: '#3d2111',
-            }}
           ><RefreshCwIcon size={16} className="btn-ico" aria-hidden="true" />
             {cargando ? 'Actualizando…' : 'Actualizar'}
           </button>
