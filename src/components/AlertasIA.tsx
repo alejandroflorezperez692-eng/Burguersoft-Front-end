@@ -1,11 +1,20 @@
 import { useEffect, useState } from 'react';
 import type { AxiosResponse } from 'axios';
-import { ChevronDown, Package, Sparkles, Tag, type LucideIcon } from 'lucide-react';
+import {
+  ChevronDown,
+  ClipboardList,
+  CreditCard,
+  DollarSign,
+  FileText,
+  Package,
+  Sparkles,
+  type LucideIcon,
+} from 'lucide-react';
 import apiClient from '../api/client';
 import { conectarAlertas, desconectarAlertas } from '../api/echo';
 
 interface Alerta {
-  tipo: 'stock' | 'precio';
+  tipo: 'stock' | 'precio' | 'pedido' | 'comprobante' | 'pago';
   nivel: 'alta' | 'media' | 'baja';
   titulo: string;
   detalle: string;
@@ -26,7 +35,10 @@ const COLORES = {
 
 const ICONOS_ALERTA: Record<Alerta['tipo'], LucideIcon> = {
   stock: Package,
-  precio: Tag,
+  precio: DollarSign,
+  pedido: ClipboardList,
+  comprobante: FileText,
+  pago: CreditCard,
 };
 
 /** Alertas visibles antes de pulsar "Ver más". */
@@ -124,7 +136,8 @@ export default function AlertasIA() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <ul id="alertas-burgi-lista" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
               {alertasVisibles.map((a, i) => {
-                const Icono = ICONOS_ALERTA[a.tipo];
+                const Icono = ICONOS_ALERTA[a.tipo] ?? Package;
+                const color = COLORES[a.nivel]?.barra ?? COLORES.baja.barra;
                 return (
                   <li
                     key={`${a.tipo}-${i}`}
@@ -135,11 +148,11 @@ export default function AlertasIA() {
                       alignItems: 'center',
                       padding: '10px 14px',
                       borderRadius: 12,
-                      borderLeft: `4px solid ${COLORES[a.nivel].barra}`,
+                      borderLeft: `4px solid ${color}`,
                       background: 'var(--surface)',
                     }}
                   >
-                    <Icono size={20} color={COLORES[a.nivel].barra} aria-hidden="true" />
+                    <Icono size={20} color={color} aria-hidden="true" />
                     <div style={{ minWidth: 0 }}>
                       <div style={{ fontSize: 14, fontWeight: 800, color: 'var(--text-900)' }}>{a.titulo}</div>
                       <div className="alerta-detalle" style={{ fontSize: 12.5, fontWeight: 500, lineHeight: 1.5, color: 'var(--text-400)', marginTop: 2 }}>{a.detalle}</div>

@@ -123,7 +123,19 @@ const COMPARTIR = [...CATALOGO, '/ventas', '/me', '/mesas']; // /me y /mesas: so
 type Entrada = { promesa: Promise<AxiosResponse>; expira: number };
 const memoria = new Map<string, Entrada>();
 const adaptadorReal = axios.getAdapter(apiClient.defaults.adapter);
-const clonar = (r: AxiosResponse): AxiosResponse => ({ ...r, data: structuredClone(r.data) });
+const clonar = (r: AxiosResponse, config: AxiosResponse['config']): AxiosResponse => ({
+  ...r,
+  config,
+  data: structuredClone(r.data),
+});
+const compartir = (promesa: Promise<AxiosResponse>, config: AxiosResponse['config']) =>
+  promesa.then(
+    (respuesta) => clonar(respuesta, config),
+    (error: unknown) => {
+      cerrarCarga(config as ConToken);
+      throw error;
+    },
+  );
 
 apiClient.defaults.adapter = (config) => {
   const metodo = (config.method ?? 'get').toLowerCase();
@@ -140,7 +152,9 @@ apiClient.defaults.adapter = (config) => {
 
   const clave = `${String(config.headers?.Authorization ?? '')}|${url}|${JSON.stringify(config.params ?? {})}`;
   const previa = memoria.get(clave);
-  if (previa && previa.expira > Date.now()) return previa.promesa.then(clonar);
+  if (previa && previa.expira > Date.now()) {
+    return compartir(previa.promesa, config);
+  }
 
   const ttl = CATALOGO.includes(ruta) ? TTL_CATALOGO_MS : ruta === '/ventas' ? TTL_VENTAS_MS : 0;
   const promesa = adaptadorReal(config) as Promise<AxiosResponse>;
@@ -153,7 +167,7 @@ apiClient.defaults.adapter = (config) => {
     },
     () => memoria.delete(clave),
   );
-  return promesa.then(clonar);
+  return compartir(promesa, config);
 };
 
 export default apiClient;

@@ -173,14 +173,14 @@ export default function Login() {
       <div className="card">
         <form onSubmit={handleSubmit} noValidate>
           <label htmlFor="email" className="auth-campo-label">
-            CORREO <span className="required-marker">*</span>
+            CORREO ELECTRÓNICO <span className="required-marker">*</span>
           </label>
           <input
-            type="text"
+            type="email"
             id="email"
             className="input"
-            placeholder="Correo o número de documento"
-            aria-label="Correo o número de documento"
+            placeholder="Correo electrónico"
+            aria-label="Correo electrónico"
             autoComplete="username"
             maxLength={150}
             value={email}
