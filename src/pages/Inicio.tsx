@@ -44,6 +44,18 @@ type Estadisticas = {
   por_pago: PagoEstadistica[];
 };
 
+const TTL_ESTADISTICAS_MS = 60_000;
+const cacheEstadisticas = new Map<string, { datos: Estadisticas; expira: number }>();
+
+function leerCacheEstadisticas(clave: string): Estadisticas | null {
+  const entrada = cacheEstadisticas.get(clave);
+  if (!entrada || entrada.expira <= Date.now()) {
+    cacheEstadisticas.delete(clave);
+    return null;
+  }
+  return entrada.datos;
+}
+
 type AccesoRapido = {
   a: string;
   titulo: string;
@@ -220,9 +232,12 @@ export default function Inicio() {
   const [ahora, setAhora] = useState(() => new Date());
   const [toastVisible, setToastVisible] = useState(false);
   const [dias, setDias] = useState<7 | 30>(7);
-  const [datos, setDatos] = useState<Estadisticas | null>(null);
+  const claveEstadisticas = `${user?.id ?? user?.email ?? 'sin-usuario'}:${dias}`;
+  const [datos, setDatos] = useState<Estadisticas | null>(() => leerCacheEstadisticas(claveEstadisticas));
   // Admin: arranca en "cargando" para no mostrar un instante el aviso de "sin estadísticas".
-  const [cargando, setCargando] = useState(() => normalizarRol(user?.role ?? 'Cliente') === 'admin');
+  const [cargando, setCargando] = useState(
+    () => normalizarRol(user?.role ?? 'Cliente') === 'admin' && !leerCacheEstadisticas(claveEstadisticas)
+  );
   const [error, setError] = useState('');
   const location = useLocation();
 
@@ -249,8 +264,18 @@ export default function Inicio() {
     }
   }, [location.state]);
 
-  const cargarEstadisticas = useCallback(async () => {
+  const cargarEstadisticas = useCallback(async (forzar = false) => {
     if (!esAdmin) return;
+    if (!forzar) {
+      const cacheadas = leerCacheEstadisticas(claveEstadisticas);
+      if (cacheadas) {
+        setDatos(cacheadas);
+        setError('');
+        setCargando(false);
+        return;
+      }
+    }
+
     setCargando(true);
     setError('');
     try {
@@ -263,13 +288,17 @@ export default function Inicio() {
         setError('No se pudieron cargar las estadísticas');
         return;
       }
+      cacheEstadisticas.set(claveEstadisticas, {
+        datos: normalizadas,
+        expira: Date.now() + TTL_ESTADISTICAS_MS,
+      });
       setDatos(normalizadas);
     } catch (err) {
       setError(mensajeError(err, 'No se pudieron cargar las estadísticas'));
     } finally {
       setCargando(false);
     }
-  }, [dias, esAdmin]);
+  }, [claveEstadisticas, dias, esAdmin]);
 
   useEffect(() => {
     void cargarEstadisticas();
@@ -351,7 +380,7 @@ export default function Inicio() {
               <button
                 type="button"
                 className="dash-refrescar"
-                onClick={() => void cargarEstadisticas()}
+                onClick={() => void cargarEstadisticas(true)}
                 disabled={cargando}
               >
                 <RefreshCw size={15} className={cargando ? 'dash-girando' : undefined} />

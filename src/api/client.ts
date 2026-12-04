@@ -23,7 +23,7 @@ const sanitizar = (mensaje: unknown, status?: number): string => {
 };
 
 /** Peticiones de fondo: no deben mantener el cargador de pantalla completa. */
-const SIN_CARGADOR = /^\/(me|logout|asistente|notificaciones|alertas)(\/|\?|$)/;
+const SIN_CARGADOR = /^\/(me|logout|ventas\/estadisticas|asistente|notificaciones|alertas)(\/|\?|$)/;
 type ConToken = { __cargaToken?: number };
 const sinCargador = (url?: string) => SIN_CARGADOR.test(url ?? '');
 const cerrarCarga = (config?: ConToken) => {

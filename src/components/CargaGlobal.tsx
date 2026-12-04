@@ -17,6 +17,8 @@ import { precargarPaginaAdmin } from '../utils/precargarPaginaAdmin';
 const MINIMO_MS = 150;
 /** Espera varios ciclos sin solicitudes para incluir llamadas encadenadas de la página. */
 const REVISIONES_QUIETAS = 2;
+const RUTAS_CARGA_LOCAL = new Set(['/', '/menu-publico', '/inicio']);
+const MAXIMO_ESPERA_DATOS_MS = 1200;
 
 const ETIQUETAS: Record<string, string> = {
   '/inicio': 'Inicio',
@@ -166,10 +168,12 @@ export default function CargaGlobal() {
     let cerrado = false;
     let cancelado = false;
     let salida = 0;
+    let maximoEspera = 0;
 
     const cerrar = () => {
       if (cerrado || cancelado) return;
       cerrado = true;
+      window.clearTimeout(maximoEspera);
       soltarCarga(true);
       setSaliendo(true);
       salida = window.setTimeout(() => {
@@ -199,6 +203,9 @@ export default function CargaGlobal() {
     const cargaPagina = pagina?.ruta === pathname ? pagina.carga : Promise.resolve();
     void cargaPagina.then(() => {
       paginaLista = true;
+      if (RUTAS_CARGA_LOCAL.has(pathname)) {
+        maximoEspera = window.setTimeout(cerrar, MAXIMO_ESPERA_DATOS_MS);
+      }
       revisar();
     });
     const intervalo = window.setInterval(revisar, 80);
@@ -208,6 +215,7 @@ export default function CargaGlobal() {
       cancelado = true;
       window.clearInterval(intervalo);
       window.clearTimeout(salida);
+      window.clearTimeout(maximoEspera);
       desuscribir();
     };
   }, [pathname, toast]);
