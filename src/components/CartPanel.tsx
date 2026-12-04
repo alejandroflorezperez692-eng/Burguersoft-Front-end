@@ -5,8 +5,9 @@ import FacturaModal from './FacturaModal';
 import { useToast } from './Toast';
 import { useTasaImpuesto } from '../hooks/useTasaImpuesto';
 import Boton from './Boton';
-import { CreditCard as CreditCardIcon } from 'lucide-react';
+import { CreditCard as CreditCardIcon, Minus, Plus } from 'lucide-react';
 import SelectBuscable from './SelectBuscable';
+import AdminDatePicker from './AdminDatePicker';
 
 const TIPOS_ENTREGA = ['Domicilio', 'Para recoger', 'En restaurante'] as const;
 const CUANDO_OPCIONES = ['Lo antes posible', 'Programar para más tarde'] as const;
@@ -145,7 +146,7 @@ export default function CartPanel() {
       <div className={`cart-panel ${isOpen ? 'active' : ''}`} id="cartPanel" style={{ visibility: isOpen ? 'visible' : 'hidden' }}>
         <div className="cart-header-title">
           <span>MI CARRITO</span>
-          <button className="close-cart" onClick={close} aria-label="Cerrar carrito">&times;</button>
+          <button className="close-cart" onClick={close} aria-label="Cerrar carrito" />
         </div>
 
         <div className="cart-entrega-toggle">
@@ -173,13 +174,13 @@ export default function CartPanel() {
         </div>
         {cuando === 'Programar para más tarde' && (
           <div className="cart-fecha-row">
-            <input
-              type="date"
-              aria-label="Fecha del pedido"
+            <AdminDatePicker
+              label="Fecha del pedido"
               value={fechaSeleccionada}
               min={hoyStr}
               max={fechaMaximaStr()}
-              onChange={(e) => { setFechaSeleccionada(e.target.value); setHoraSeleccionada(''); }}
+              style={{ width: '100%' }}
+              onChange={(fecha) => { setFechaSeleccionada(fecha); setHoraSeleccionada(''); }}
             />
             {fechaSeleccionada && rangoHorario && (
               <>
@@ -229,9 +230,9 @@ export default function CartPanel() {
                     <div className="cart-item-edit">
                       <span className="link-action link-editar">Editar</span>
                       <div className="qty-stepper">
-                        <button type="button" aria-label={`Quitar una unidad de ${it.nombre}`} onClick={() => actualizarCantidad(it.uid ?? it.id, it.cantidad - 1)}>−</button>
+                        <button type="button" aria-label={`Quitar una unidad de ${it.nombre}`} onClick={() => actualizarCantidad(it.uid ?? it.id, it.cantidad - 1)}><Minus size={14} aria-hidden="true" /></button>
                         <span>{it.cantidad}</span>
-                        <button type="button" aria-label={`Agregar una unidad de ${it.nombre}`} onClick={() => actualizarCantidad(it.uid ?? it.id, it.cantidad + 1)}>+</button>
+                        <button type="button" aria-label={`Agregar una unidad de ${it.nombre}`} onClick={() => actualizarCantidad(it.uid ?? it.id, it.cantidad + 1)}><Plus size={14} aria-hidden="true" /></button>
                       </div>
                     </div>
                   </div>

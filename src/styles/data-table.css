@@ -202,6 +202,24 @@ body .dt-wrap .data-table tbody tr > td {
   font-size: 11px;
 }
 
+.dt-wrap .data-table .usuarios-acciones > .btn-accion {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  min-width: 0 !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  gap: 3px !important;
+  padding: 0 5px !important;
+  font-size: 10px !important;
+  white-space: nowrap;
+}
+
+.dt-wrap .data-table .usuarios-acciones > .btn-accion svg {
+  flex: 0 0 auto;
+  width: 12px !important;
+  height: 12px !important;
+}
+
 /* Modo oscuro */
 body.dark-mode .dt-search,
 body.dark-mode .dt-select {

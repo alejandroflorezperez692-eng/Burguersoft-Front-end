@@ -57,6 +57,20 @@
   backdrop-filter: blur(6px);
 }
 
+.breadcrumb-admin-historial ol {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.breadcrumb-admin-historial li {
+  flex: 0 0 auto;
+}
+
+.breadcrumb-admin-historial li a {
+  white-space: nowrap;
+}
+
 /* Páginas públicas: en el flujo normal, debajo del header.
    Así nunca se esconde detrás de la barra superior al hacer scroll. */
 .breadcrumb-publica {

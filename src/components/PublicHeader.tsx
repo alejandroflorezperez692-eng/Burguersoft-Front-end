@@ -139,8 +139,6 @@ export default function PublicHeader() {
                     Mis compras
                   </button>
                   <button type="button" className="cerrar-sesion" data-tooltip="Cerrar sesión" onClick={() => { setMenuAbierto(false); setConfirmarSalida(true); }}><LogOutIcon size={16} className="btn-ico" aria-hidden="true" />
-                    <span style={{ width: 18, height: 18, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>↪</span>
-
                     Cerrar sesión
                   </button>
                 </div>

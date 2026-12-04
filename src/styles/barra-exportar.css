@@ -15,9 +15,11 @@
   white-space: nowrap;
 }
 
-.barra-exportar .btn-cancel:hover:not(:disabled) {
-  border-color: var(--brand);
-  color: var(--brand);
+.barra-exportar .btn-cancel:hover {
+  background: var(--brand) !important;
+  border-color: var(--brand) !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
 }
 
 @media (max-width: 640px) {

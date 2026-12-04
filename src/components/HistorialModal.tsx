@@ -4,7 +4,6 @@ import SelectOscuro from './SelectOscuro';
 import AdminDatePicker from './AdminDatePicker';
 import Paginacion, { paginar } from './Paginacion';
 import Boton from './Boton';
-import { Eraser as EraserIcon } from 'lucide-react';
 
 
 interface Movimiento {
@@ -302,6 +301,53 @@ export default function HistorialPage({ onVolver }: { onVolver?: () => void }) {
           box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent);
         }
         .hist-ctl:hover { border-color: var(--brand); }
+        .hist-clear-button {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 10px 16px;
+          border: 1px solid var(--brand) !important;
+          border-radius: 8px;
+          background: var(--brand) !important;
+          color: #ffffff !important;
+          font-size: 13px;
+          font-weight: 700;
+          cursor: pointer;
+          transition: background-color .16s ease, border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+        }
+        .hist-clear-button:hover:not(:disabled) {
+          background: var(--brand-deep) !important;
+          border-color: var(--brand-deep) !important;
+          color: #ffffff !important;
+          transform: translateY(-2px);
+          box-shadow: 0 5px 12px rgba(232, 130, 26, .28);
+        }
+        .hist-clear-button:active:not(:disabled) { transform: translateY(0); }
+        .hist-back-button {
+          display: inline-flex;
+          flex: 0 0 auto;
+          align-items: center;
+          gap: 6px;
+          width: auto;
+          padding: 9px 20px;
+          border: 1px solid var(--brand) !important;
+          border-radius: 6px;
+          background: var(--brand) !important;
+          color: #ffffff !important;
+          font-size: var(--fs-xs);
+          font-weight: 700;
+          letter-spacing: 0.8px;
+          cursor: pointer;
+          transition: background-color .16s ease, border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+        }
+        .hist-back-button:hover:not(:disabled) {
+          background: var(--brand-deep) !important;
+          border-color: var(--brand-deep) !important;
+          color: #ffffff !important;
+          transform: translateY(-2px);
+          box-shadow: 0 5px 12px rgba(232, 130, 26, .28);
+        }
+        .hist-back-button:active:not(:disabled) { transform: translateY(0); }
         .hist-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
         body:not(.dark-mode) .hist-card { background: #ffffff; border-color: #e5dccf; }
         body:not(.dark-mode) .hist-page .hist-ctl { border-color: #e5dccf; }
@@ -355,7 +401,7 @@ export default function HistorialPage({ onVolver }: { onVolver?: () => void }) {
           Historial de movimientos
         </h2>
         {onVolver && (
-          <Boton variante="volver" type="button" onClick={onVolver}>Volver</Boton>
+          <Boton variante="volver" type="button" className="hist-back-button" onClick={onVolver}>Regresar</Boton>
         )}
       </div>
 
@@ -486,7 +532,15 @@ export default function HistorialPage({ onVolver }: { onVolver?: () => void }) {
           </div>
 
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <Boton variante="hoy" type="button" style={chip(esRango(0))} onClick={() => rangoRapido(0)}>Hoy</Boton>
+            <Boton
+              variante="hoy"
+              type="button"
+              className={`hist-hoy-chip${esRango(0) ? ' is-selected' : ''}`}
+              style={chip(esRango(0))}
+              onClick={() => rangoRapido(0)}
+            >
+              Hoy
+            </Boton>
             <button type="button" style={chip(esRango(7))} onClick={() => rangoRapido(7)}>
               7 días
             </button>
@@ -535,23 +589,6 @@ export default function HistorialPage({ onVolver }: { onVolver?: () => void }) {
           {filtrados.length} movimiento{filtrados.length !== 1 ? 's' : ''}
           {filtrosActivos > 0 && movs.length !== filtrados.length ? ` de ${movs.length}` : ''}
         </p>
-        {filtrosActivos > 0 && (
-          <button
-            type="button"
-            onClick={limpiar}
-            style={{
-              border: 'none',
-              background: 'transparent',
-              color: 'var(--brand)',
-              fontSize: 12,
-              fontWeight: 600,
-              textDecoration: 'underline',
-              cursor: 'pointer',
-            }}
-          ><EraserIcon size={16} className="btn-ico" aria-hidden="true" />
-            Limpiar {filtrosActivos} filtro{filtrosActivos !== 1 ? 's' : ''}
-          </button>
-        )}
       </div>
 
       <div>
@@ -568,7 +605,9 @@ export default function HistorialPage({ onVolver }: { onVolver?: () => void }) {
           <div className="hist-card" style={{ textAlign: 'center', padding: 30 }}>
             <p style={{ color: 'var(--text-400)', margin: '0 0 12px' }}>No hay movimientos para mostrar.</p>
             {filtrosActivos > 0 && (
-              <Boton variante="limpiar" type="button" className="btn-cancel" onClick={limpiar}>Limpiar filtros</Boton>
+              <Boton variante="limpiar" type="button" className="hist-clear-button" onClick={limpiar}>
+                Limpiar filtros
+              </Boton>
             )}
           </div>
         ) : (

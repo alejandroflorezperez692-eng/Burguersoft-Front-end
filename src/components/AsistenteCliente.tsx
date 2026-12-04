@@ -4,6 +4,7 @@ import apiClient from '../api/client';
 import { useAuth } from '../hooks/useAuth';
 import { AvatarBurgi, BurgiRobot, CHISPAS, Chispa } from './AsistenteIA';
 import Boton from './Boton';
+import { ArrowRight, Clock3, CreditCard, Receipt, Tag, Utensils, type LucideIcon } from 'lucide-react';
 
 interface Mensaje {
   role: 'user' | 'assistant';
@@ -15,7 +16,7 @@ const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=5.707974,-72.9
 const RESPUESTA_UBICACION =
   'Comidas Rápidas El Oriente\n' +
   'Cl. 9 # 1A-43, Sogamoso, Boyacá\n' +
-  '📍 ' + MAPS_URL;
+  MAPS_URL;
 
 const pideUbicacion = (t: string) =>
   /(d[oó]nde (queda|est[aá]n|los encuentro)|direcci[oó]n|ubicaci[oó]n|ubicados|c[oó]mo (llego|llegar)|maps|mapa)/i.test(t) &&
@@ -111,12 +112,12 @@ export default function AsistenteCliente() {
   }, []);
 
   const primerNombre = (user?.name ?? '').split(' ')[0];
-  const sugerencias: { texto: string; icono: string }[] = [
-    { texto: '¿Qué me recomiendas?', icono: '🍔' },
-    { texto: '¿Qué promociones hay?', icono: '🏷️' },
-    { texto: '¿Qué horarios tienen?', icono: '🕒' },
-    { texto: '¿Cómo puedo pagar?', icono: '💳' },
-    ...(user ? [{ texto: '¿Cómo va mi pedido?', icono: '🧾' }] : []),
+  const sugerencias: { texto: string; icono: LucideIcon }[] = [
+    { texto: '¿Qué me recomiendas?', icono: Utensils },
+    { texto: '¿Qué promociones hay?', icono: Tag },
+    { texto: '¿Qué horarios tienen?', icono: Clock3 },
+    { texto: '¿Cómo puedo pagar?', icono: CreditCard },
+    ...(user ? [{ texto: '¿Cómo va mi pedido?', icono: Receipt }] : []),
   ];
 
   const enviar = async (pregunta?: string) => {
@@ -237,11 +238,11 @@ export default function AsistenteCliente() {
                         onClick={() => enviar(s.texto)}
                         style={{ display: 'flex', alignItems: 'center', gap: 10, textAlign: 'left', padding: '9px 12px', borderRadius: 16, border: '1.5px solid var(--border, #f3dcc0)', background: 'rgba(232,130,26,0.04)', color: 'var(--text-900, #1a0a00)', fontFamily: 'inherit', fontSize: 13.5, fontWeight: 600, cursor: 'pointer' }}
                       >
-                        <span aria-hidden="true" style={{ width: 30, height: 30, borderRadius: '50%', background: 'rgba(232,130,26,0.14)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15, flexShrink: 0 }}>
-                          {s.icono}
+                        <span aria-hidden="true" style={{ width: 30, height: 30, borderRadius: '50%', background: 'rgba(232,130,26,0.14)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                          <s.icono size={16} />
                         </span>
                         <span style={{ flex: 1 }}>{s.texto}</span>
-                        <span aria-hidden="true" style={{ color: 'var(--brand, #E8821A)', fontSize: 18, fontWeight: 800 }}>›</span>
+                        <ArrowRight size={16} aria-hidden="true" style={{ color: 'var(--brand, #E8821A)' }} />
                       </button>
                     ))}
                   </div>

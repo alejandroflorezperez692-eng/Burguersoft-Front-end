@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 
 
-import { Eye, EyeOff } from 'lucide-react';
+import { CheckCircle2, Eye, EyeOff, XCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import AuthLayout from '../layouts/AuthLayout';
 import apiClient from '../api/client';
@@ -91,7 +91,7 @@ export default function RestablecerContrasena() {
         <AdminLoading texto="Cambiando contraseña" subtexto="Guardando tu nueva contraseña" />
       )}
       <div className="header-bar">NUEVA CONTRASEÑA</div>
-      <div className="card">
+      <div className="card card-restablecer">
         <div className="icono-card">
           <img src={iconoBloqueo} alt="Candado" />
         </div>
@@ -130,7 +130,9 @@ export default function RestablecerContrasena() {
           <ul className="requisitos">
             {reqs.map((r) => (
               <li key={r.id} className={`requisito${r.ok ? ' cumple' : ''}`}>
-                <span aria-hidden="true">{r.ok ? '✅' : '❌'}</span>
+                <span aria-hidden="true" style={{ color: r.ok ? '#1e8e3e' : '#c8382a' }}>
+                  {r.ok ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
+                </span>
                 {r.texto}
               </li>
             ))}
@@ -165,7 +167,8 @@ export default function RestablecerContrasena() {
           </div>
           {confirm && (
             <p className="descripcion" style={{ color: coinciden ? '#1e8e3e' : '#c8382a', fontWeight: 700, marginBottom: 12 }}>
-              {coinciden ? '✅ Las contraseñas coinciden' : '❌ Las contraseñas no coinciden'}
+              {coinciden ? <CheckCircle2 size={16} aria-hidden="true" /> : <XCircle size={16} aria-hidden="true" />}
+              {' '}{coinciden ? 'Las contraseñas coinciden' : 'Las contraseñas no coinciden'}
             </p>
           )}
 

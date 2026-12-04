@@ -14,6 +14,7 @@ import {
 import { ChevronDown, ChevronUp, ChevronsUpDown, Search } from 'lucide-react';
 import BarraExportar from './BarraExportar';
 import Paginacion from './Paginacion';
+import SelectOscuro from './SelectOscuro';
 import '../styles/data-table.css';
 
 export type ValorCelda = string | number | boolean | Date | null | undefined;
@@ -230,7 +231,9 @@ export default function DataTable<T>({
           <div className="dt-acciones">
             <label className="dt-page-size">
               <span>Filas</span>
-              <select
+              <SelectOscuro
+                searchable
+                searchPlaceholder="Buscar cantidad…"
                 className="dt-select"
                 value={porPagina}
                 aria-label="Filas por página"
@@ -239,7 +242,7 @@ export default function DataTable<T>({
                 {opcionesPorPagina.map((n) => (
                   <option key={n} value={n}>{n}</option>
                 ))}
-              </select>
+              </SelectOscuro>
             </label>
             {acciones}
           </div>

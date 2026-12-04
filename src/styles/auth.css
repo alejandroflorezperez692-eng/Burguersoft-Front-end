@@ -66,8 +66,8 @@
 }
 
 .btn-regresar {
-  background: var(--color-oscuro);
-  color: var(--color-card);
+  background: var(--color-primario);
+  color: #ffffff;
   padding: 9px 20px;
   border-radius: 6px;
   text-decoration: none;
@@ -75,21 +75,21 @@
   font-size: var(--fs-xs);
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  border: 1px solid rgba(232, 130, 26, 0.35);
+  border: 1px solid var(--color-primario);
   cursor: pointer;
   transition: all var(--transicion);
 }
 
 .btn-regresar:hover {
-  background: var(--color-primario);
+  background: var(--brand-deep);
   color: #fff;
-  border-color: var(--color-primario);
+  border-color: var(--brand-deep);
   box-shadow: 0 0 14px rgba(232, 130, 26, 0.45);
 }
 
 body:not(.dark-mode) .btn-regresar {
-  background: #ffffff;
-  color: #000000;
+  background: var(--color-primario);
+  color: #ffffff;
   border: 1.5px solid var(--color-primario);
 }
 
@@ -97,9 +97,9 @@ body:not(.dark-mode) .btn-regresar:hover,
 body:not(.dark-mode) .btn-regresar:focus,
 body:not(.dark-mode) .btn-regresar:focus-visible,
 body:not(.dark-mode) .btn-regresar:active {
-  background: var(--color-primario);
-  background-color: var(--color-primario);
-  border-color: var(--color-primario);
+  background: var(--brand-deep);
+  background-color: var(--brand-deep);
+  border-color: var(--brand-deep);
   color: #ffffff;
 }
 
@@ -1205,8 +1205,8 @@ body.dark-mode .auth-navbar {
 }
 
 body.dark-mode .btn-regresar {
-  background: #000000;
-  color: #fff;
+  background: var(--color-primario);
+  color: #ffffff;
   border: 1.5px solid var(--color-primario);
 }
 
@@ -1215,9 +1215,9 @@ body.dark-mode .legal-page a.link {
 }
 
 body.dark-mode .btn-regresar:hover {
-  background: var(--color-primario);
+  background: var(--brand-deep);
   color: #fff;
-  border-color: var(--color-primario);
+  border-color: var(--brand-deep);
 }
 
 body.dark-mode .header-bar {
@@ -2240,4 +2240,38 @@ body:not(.dark-mode) #registroForm .campo .custom-select-trigger.open {
 .footer-legal-link {
   color: inherit;
   text-decoration: underline;
+}
+
+html body .auth-shell .card-recuperacion :is(input, select),
+html body .auth-shell .card-restablecer :is(input, select),
+html body .auth-shell .card input.input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 12px !important;
+  border-radius: 12px !important;
+  font-size: 12px !important;
+}
+
+html body .auth-shell .card .campo-password > input {
+  padding-right: 46px !important;
+}
+
+@media (max-width: 480px) {
+  .auth-shell .auth-center:not(:has(#registroForm)) {
+    padding-right: 8px !important;
+    padding-left: 8px !important;
+  }
+
+  .auth-shell .auth-center > .header-bar,
+  .auth-shell .auth-center > .card {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .auth-shell .auth-center > .card {
+    padding-right: 8px !important;
+    padding-left: 8px !important;
+  }
 }

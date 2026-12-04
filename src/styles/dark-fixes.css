@@ -32,6 +32,10 @@ body.dark-mode :is(
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.65), 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 
+body.dark-mode .mn-btn-pick:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
 body.dark-mode :is(.mn-btn-edit, .btn-det-editar, .btn-icon-edit):hover:not(:disabled) {
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.65), 0 4px 14px rgba(232, 130, 26, 0.5);
 }
@@ -302,6 +306,12 @@ body.dark-mode .admin-body .main-content .ayuda-pagina hr {
   height: 1px;
 }
 
+body.dark-mode .admin-body .hist-page > div:first-of-type {
+  margin-bottom: 24px !important;
+  padding-bottom: 16px !important;
+  border-bottom: 1.5px solid var(--brand) !important;
+}
+
 /* Método de pago en la factura de compra: verde */
 body.dark-mode .badge.badge-info.compras-factura-metodo {
   background: #16a34a !important;
@@ -431,6 +441,40 @@ html body .btn-primary.btn-dictar-voz:focus-visible:not(:disabled) {
   border-color: var(--brand) !important;
   box-shadow: none !important;
   transform: none !important;
+}
+
+html body:not(.dark-mode) .btn-primary.btn-dictar-voz {
+  background: var(--brand) !important;
+  color: #ffffff !important;
+  border-color: var(--brand) !important;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+html body:not(.dark-mode) .btn-primary.btn-dictar-voz:hover:not(:disabled) {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 22px rgba(232, 130, 26, 0.35) !important;
+}
+
+html body:not(.dark-mode) .btn-primary.btn-dictar-voz:active:not(:disabled) {
+  transform: translateY(0) !important;
+  box-shadow: 0 4px 12px rgba(232, 130, 26, 0.28) !important;
+}
+
+html body.dark-mode .btn-primary.btn-dictar-voz {
+  background: var(--brand) !important;
+  color: #ffffff !important;
+  border-color: var(--brand) !important;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+html body.dark-mode .btn-primary.btn-dictar-voz:hover:not(:disabled) {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 22px rgba(232, 130, 26, 0.35) !important;
+}
+
+html body.dark-mode .btn-primary.btn-dictar-voz:active:not(:disabled) {
+  transform: translateY(0) !important;
+  box-shadow: 0 4px 12px rgba(232, 130, 26, 0.28) !important;
 }
 
 /* ---------------------------------------------------------------------

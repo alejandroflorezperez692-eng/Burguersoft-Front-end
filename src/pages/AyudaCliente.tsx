@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { LifeBuoy } from 'lucide-react';
+import { ChevronDown, LifeBuoy } from 'lucide-react';
 import PublicHeader from '../components/PublicHeader';
 import Footer from '../components/Footer';
 import ManualesDescarga from '../components/ManualesDescarga';
@@ -58,6 +58,7 @@ export default function AyudaCliente() {
               >
                 <span className="ayuda-etiqueta">PRODUCTOS Y PROMOCIONES</span>
                 <h2>{TEMAS[0]}</h2>
+                <ChevronDown className="ayuda-acordeon-indicador" size={22} aria-hidden="true" />
               </button>
               {temaAbierto === TEMAS[0] && (
                 <div className="ayuda-seccion-contenido" id="ayuda-cliente-menu-contenido">
@@ -85,6 +86,7 @@ export default function AyudaCliente() {
               >
                 <span className="ayuda-etiqueta">REVISA TU SELECCIÓN</span>
                 <h2>{TEMAS[1]}</h2>
+                <ChevronDown className="ayuda-acordeon-indicador" size={22} aria-hidden="true" />
               </button>
               {temaAbierto === TEMAS[1] && (
                 <div className="ayuda-seccion-contenido" id="ayuda-cliente-carrito-contenido">
@@ -111,6 +113,7 @@ export default function AyudaCliente() {
               >
                 <span className="ayuda-etiqueta">FINALIZA TU COMPRA</span>
                 <h2>{TEMAS[2]}</h2>
+                <ChevronDown className="ayuda-acordeon-indicador" size={22} aria-hidden="true" />
               </button>
               {temaAbierto === TEMAS[2] && (
                 <div className="ayuda-seccion-contenido" id="ayuda-cliente-pago-contenido">
@@ -141,6 +144,7 @@ export default function AyudaCliente() {
               >
                 <span className="ayuda-etiqueta">ESTADO DE TU COMPRA</span>
                 <h2>{TEMAS[3]}</h2>
+                <ChevronDown className="ayuda-acordeon-indicador" size={22} aria-hidden="true" />
               </button>
               {temaAbierto === TEMAS[3] && (
                 <div className="ayuda-seccion-contenido" id="ayuda-cliente-pedidos-contenido">
@@ -170,6 +174,7 @@ export default function AyudaCliente() {
               >
                 <span className="ayuda-etiqueta">PERFIL Y SEGURIDAD</span>
                 <h2>{TEMAS[4]}</h2>
+                <ChevronDown className="ayuda-acordeon-indicador" size={22} aria-hidden="true" />
               </button>
               {temaAbierto === TEMAS[4] && (
                 <div className="ayuda-seccion-contenido" id="ayuda-cliente-cuenta-contenido">

@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
 import type { AxiosResponse } from 'axios';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Package, Sparkles, Tag, type LucideIcon } from 'lucide-react';
 import apiClient from '../api/client';
 import { conectarAlertas, desconectarAlertas } from '../api/echo';
 
 interface Alerta {
   tipo: 'stock' | 'precio';
   nivel: 'alta' | 'media' | 'baja';
-  icono: string;
   titulo: string;
   detalle: string;
 }
@@ -20,10 +19,15 @@ interface RespuestaAlertas {
 }
 
 const COLORES = {
-  alta: { barra: 'var(--danger)', fondo: 'rgba(200, 56, 42, 0.07)' },
-  media: { barra: 'var(--brand)', fondo: 'rgba(232, 130, 26, 0.09)' },
-  baja: { barra: '#2e9e5b', fondo: 'rgba(46, 158, 91, 0.08)' },
+  alta: { barra: 'var(--danger)' },
+  media: { barra: 'var(--brand)' },
+  baja: { barra: '#2e9e5b' },
 } as const;
+
+const ICONOS_ALERTA: Record<Alerta['tipo'], LucideIcon> = {
+  stock: Package,
+  precio: Tag,
+};
 
 /** Alertas visibles antes de pulsar "Ver más". */
 const LIMITE_ALERTAS = 4;
@@ -79,7 +83,7 @@ export default function AlertasIA() {
   if (cargando) {
     return (
       <div className="alertas-dashboard" style={{ ...tarjeta, display: 'flex', alignItems: 'center', gap: 10, color: 'var(--text-400)', fontSize: 14, fontWeight: 600 }} aria-live="polite">
-        <span aria-hidden="true">✨</span> Burgi está revisando tu negocio…
+        <Sparkles size={18} aria-hidden="true" /> Burgi está revisando tu negocio…
       </div>
     );
   }
@@ -95,7 +99,7 @@ export default function AlertasIA() {
   return (
     <section className="alertas-dashboard" style={tarjeta} aria-label="Alertas inteligentes de Burgi">
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-        <span aria-hidden="true" style={{ fontSize: 18 }}>✨</span>
+        <Sparkles size={18} aria-hidden="true" />
         <h3 style={{ margin: 0, fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 800, color: 'var(--text-900)' }}>
           Burgi te avisa
         </h3>
@@ -119,27 +123,30 @@ export default function AlertasIA() {
         {alertas.length > 0 && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <ul id="alertas-burgi-lista" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {alertasVisibles.map((a, i) => (
-                <li
-                  key={`${a.tipo}-${i}`}
-                  className={`alerta-dashboard-item alerta-nivel-${a.nivel}${a.tipo === 'stock' ? ' alerta-stock' : ''}`}
-                  style={{
-                    display: 'flex',
-                    gap: 12,
-                    alignItems: 'flex-start',
-                    padding: '10px 14px',
-                    borderRadius: 12,
-                    borderLeft: `4px solid ${COLORES[a.nivel].barra}`,
-                    background: COLORES[a.nivel].fondo,
-                  }}
-                >
-                  <span aria-hidden="true" style={{ fontSize: 20, lineHeight: 1.2 }}>{a.icono}</span>
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: 14, fontWeight: 800, color: 'var(--text-900)' }}>{a.titulo}</div>
-                    <div className="alerta-detalle" style={{ fontSize: 12.5, fontWeight: 500, lineHeight: 1.5, color: 'var(--text-400)', marginTop: 2 }}>{a.detalle}</div>
-                  </div>
-                </li>
-              ))}
+              {alertasVisibles.map((a, i) => {
+                const Icono = ICONOS_ALERTA[a.tipo];
+                return (
+                  <li
+                    key={`${a.tipo}-${i}`}
+                    className={`alerta-dashboard-item alerta-nivel-${a.nivel}${a.tipo === 'stock' ? ' alerta-stock' : ''}`}
+                    style={{
+                      display: 'flex',
+                      gap: 12,
+                      alignItems: 'center',
+                      padding: '10px 14px',
+                      borderRadius: 12,
+                      borderLeft: `4px solid ${COLORES[a.nivel].barra}`,
+                      background: 'var(--surface)',
+                    }}
+                  >
+                    <Icono size={20} color={COLORES[a.nivel].barra} aria-hidden="true" />
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ fontSize: 14, fontWeight: 800, color: 'var(--text-900)' }}>{a.titulo}</div>
+                      <div className="alerta-detalle" style={{ fontSize: 12.5, fontWeight: 500, lineHeight: 1.5, color: 'var(--text-400)', marginTop: 2 }}>{a.detalle}</div>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
 
             {alertasOcultas > 0 && (

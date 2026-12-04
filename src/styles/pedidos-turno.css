@@ -354,8 +354,8 @@ body.dark-mode .tv-card {
   border: 1.5px solid #d33a3a; border-left-width: 4px;
 }
 
-.tv-wrap { --border: #e7e4e1; --border-strong: #d6d1cc; }
-body.dark-mode .tv-wrap { --border: rgba(255,255,255,.12); --border-strong: rgba(255,255,255,.22); }
+.tv-wrap { --border: rgba(232, 130, 26, .35); --border-strong: rgba(232, 130, 26, .6); }
+body.dark-mode .tv-wrap { --border: rgba(232, 130, 26, .45); --border-strong: rgba(232, 130, 26, .7); }
 
 
 .tv-tab.activo {
@@ -403,6 +403,9 @@ body.dark-mode .tv-cols::-webkit-scrollbar-thumb { background: rgba(255,255,255,
 .tv-col[data-estado="Preparado"] .tv-btn { background: var(--brand); color: #fff; }
 .tv-col[data-estado="Servido"] .tv-btn,
 .tv-col[data-estado="Pendiente de pago"] .tv-btn { background: #1a7a42; color: #fff; }
+
+.tv-col[data-estado="Recepcionado"] .tv-btn,
+.tv-col[data-estado="Preparado"] .tv-btn { background: var(--brand); color: #fff; }
 
 
 .tv-btn-nuevo,

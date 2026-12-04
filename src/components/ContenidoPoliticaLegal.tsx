@@ -46,7 +46,9 @@ export default function ContenidoPoliticaLegal({
             <li><a href={`#${id('derechos')}`}
               onClick={(event) => irASeccion(event, 'derechos')}>3. Derechos del titular y cómo ejercerlos</a></li>
             <li><a href={`#${id('cookies')}`}
-              onClick={(event) => irASeccion(event, 'cookies')}>4. Cookies, seguridad y cambios</a></li>
+              onClick={(event) => irASeccion(event, 'cookies')}>
+                {enModal ? '4. Seguridad y cambios' : '4. Cookies, seguridad y cambios'}
+              </a></li>
           </ul>
         </nav>
 
@@ -229,23 +231,27 @@ export default function ContenidoPoliticaLegal({
         </section>
 
         <section id={id('cookies')}>
-          <h2>4. Cookies, seguridad y cambios</h2>
+          <h2>{enModal ? '4. Seguridad y cambios' : '4. Cookies, seguridad y cambios'}</h2>
 
-          <h3>4.1 Cookies</h3>
-          <p>
-            El sitio usa cookies y almacenamiento local para mantener tu sesión, recordar tus
-            preferencias y mejorar la experiencia. Puedes configurar tu navegador para
-            rechazarlas, aunque algunas funciones podrían dejar de funcionar.
-          </p>
+          {!enModal && (
+            <>
+              <h3>4.1 Cookies</h3>
+              <p>
+                El sitio usa cookies y almacenamiento local para mantener tu sesión, recordar tus
+                preferencias y mejorar la experiencia. Puedes configurar tu navegador para
+                rechazarlas, aunque algunas funciones podrían dejar de funcionar.
+              </p>
+            </>
+          )}
 
-          <h3>4.2 Seguridad</h3>
+          <h3>{enModal ? '4.1 Seguridad' : '4.2 Seguridad'}</h3>
           <p>
             Aplicamos medidas técnicas y organizativas para proteger tus datos contra acceso no
             autorizado, pérdida o alteración. Ningún sistema es completamente infalible, por lo
             que te recomendamos usar una contraseña segura y no compartirla.
           </p>
 
-          <h3>4.3 Cambios y vigencia</h3>
+          <h3>{enModal ? '4.2 Cambios y vigencia' : '4.3 Cambios y vigencia'}</h3>
           <p>
             Podemos actualizar este documento. Los cambios sustanciales se informarán en la
             plataforma. Esta versión rige desde el {ACTUALIZACION} y permanece vigente mientras se

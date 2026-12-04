@@ -166,7 +166,7 @@ function MnFormSelect({
             </button>
           ))}
           {opcionesFiltradas.length === 0 && (
-            <div style={{ padding: '10px 12px', fontSize: 13, color: 'var(--text-400)' }}>No se encontraron opciones</div>
+            <div style={{ padding: '10px 12px', borderTop: '1px solid var(--brand)', fontSize: 13, color: 'var(--text-400)' }}>No se encontraron opciones</div>
           )}
         </div>
       )}
@@ -1045,14 +1045,14 @@ export default function MenuAdmin() {
                       </div>
                       {esAdmin && (
                         <div className="mn-card-actions">
-                          <Boton variante="editar" type="button" className="mn-btn-edit" onClick={() => prepararEdicion(p)} data-tooltip="Editar">Editar</Boton>
-                          <Boton variante="eliminar" type="button" className="mn-btn-del" onClick={() => setEliminar(p)} data-tooltip="Eliminar">Eliminar</Boton>
+                          <Boton variante="editar" type="button" className="mn-btn-edit" tamano={14} onClick={() => prepararEdicion(p)} data-tooltip="Editar">Editar</Boton>
+                          <Boton variante="eliminar" type="button" className="mn-btn-del" tamano={14} onClick={() => setEliminar(p)} data-tooltip="Eliminar">Eliminar</Boton>
 
                           <button
                             type="button"
                             className={`mn-btn-toggle ${p.activo === false ? 'activar' : 'desactivar'}`}
                             onClick={() => setCambiarEstado(p)}
-                          ><PowerIcon size={16} className="btn-ico" aria-hidden="true" />
+                          ><PowerIcon size={14} className="btn-ico" aria-hidden="true" />
                             {p.activo === false ? 'Activar' : 'Desactivar'}
                           </button>
                         </div>

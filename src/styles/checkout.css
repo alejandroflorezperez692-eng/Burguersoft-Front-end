@@ -981,3 +981,32 @@ body:not(.dark-mode) .checkout-wrapper .btn-ubicacion:focus-visible:not(:disable
   border-color: var(--brand);
   color: #ffffff;
 }
+
+html body.dark-mode .checkout-wrapper .checkout-mesa-option {
+  border-color: var(--brand) !important;
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html body.dark-mode .checkout-wrapper .checkout-mesa-option.seleccionada {
+  background: var(--brand) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(232, 130, 26, 0.24) !important;
+}
+
+html body.dark-mode .checkout-wrapper .checkout-mesa-option:hover:not(:disabled):not(.seleccionada) {
+  border-color: var(--brand) !important;
+  background: #000000 !important;
+}
+
+html body.dark-mode .checkout-wrapper .checkout-mesa-option.disponible .checkout-mesa-estado {
+  color: #86efac !important;
+}
+
+html body.dark-mode .checkout-wrapper .checkout-mesa-option.ocupada .checkout-mesa-estado {
+  color: #fdba74 !important;
+}
+
+html body.dark-mode .checkout-wrapper .checkout-mesa-option.seleccionada .checkout-mesa-estado {
+  color: #ffffff !important;
+}

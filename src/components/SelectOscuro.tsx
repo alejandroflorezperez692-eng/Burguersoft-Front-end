@@ -72,7 +72,7 @@ function extraerOpciones(hijos: ReactNode, salida: Opcion[] = []): Opcion[] {
 }
 
 export default function SelectOscuro(props: SelectOscuroProps) {
-  const { children, className, onMouseDown, onKeyDown, searchable, searchPlaceholder, ...resto } = props;
+  const { children, className, onMouseDown, onKeyDown, searchable = true, searchPlaceholder, ...resto } = props;
 
   const [punteroFino] = useState(() => window.matchMedia(CONSULTA_PUNTERO).matches);
   const personalizado = punteroFino;
@@ -173,7 +173,11 @@ export default function SelectOscuro(props: SelectOscuroProps) {
   }, [panel, searchable]);
 
   if (!personalizado) {
-    return <select {...props}>{children}</select>;
+    return (
+      <select {...resto} className={className} onMouseDown={onMouseDown} onKeyDown={onKeyDown}>
+        {children}
+      </select>
+    );
   }
 
   const alPresionar = (e: ReactMouseEvent<HTMLSelectElement>) => {

@@ -216,7 +216,7 @@ export default function ConfiguracionAdmin() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <div role="tablist" style={{ display: 'flex', borderBottom: '1px solid var(--border)' }}>
+          <div role="tablist" style={{ display: 'flex', border: '1px solid var(--brand)' }}>
           <button type="button" onClick={() => setPestana('info')} style={{ flex: 1, padding: '10px 16px', border: 0, background: 'transparent', cursor: 'pointer', fontWeight: 700, fontSize: 14, color: pestana === 'info' ? 'var(--brand)' : 'var(--text-500)', borderBottom: pestana === 'info' ? '3px solid var(--brand)' : '3px solid transparent' }}>Información personal</button>
           <button type="button" onClick={() => setPestana('seg')} style={{ flex: 1, padding: '10px 16px', border: 0, background: 'transparent', cursor: 'pointer', fontWeight: 700, fontSize: 14, color: pestana === 'seg' ? 'var(--brand)' : 'var(--text-500)', borderBottom: pestana === 'seg' ? '3px solid var(--brand)' : '3px solid transparent' }}>Seguridad</button>
           </div>
@@ -259,6 +259,7 @@ export default function ConfiguracionAdmin() {
             <div className="grid-2col">
               <div className="form-group">
                 <SelectBuscable
+                  clase="cfg-select-documento"
                   value={tdoc}
                   onChange={(valor) => setTdoc(String(valor))}
                   opciones={tiposDoc.map((tipo) => ({ value: tipo, label: tipo }))}

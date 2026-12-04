@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
+import { ClipboardList, CreditCard, DollarSign, FileText, Package, Sparkles, type LucideIcon } from 'lucide-react';
 import apiClient from '../api/client';
 import { conectarAlertas, desconectarAlertas } from '../api/echo';
 import Boton from './Boton';
@@ -24,12 +25,12 @@ const CADA_MS = 60_000;
 const DURACION_AVISO = 3000; 
 const DURACION_SALIDA = 300; 
 
-const ICONO: Record<string, string> = {
-  stock: '📦',
-  precio: '💲',
-  pedido: '🧾',
-  comprobante: '📄',
-  pago: '💳',
+const ICONOS_ALERTA: Record<Alerta['tipo'], LucideIcon> = {
+  stock: Package,
+  precio: DollarSign,
+  pedido: ClipboardList,
+  comprobante: FileText,
+  pago: CreditCard,
 };
 
 const claveAlerta = (a: Alerta) => `${a.tipo}|${a.titulo}`;
@@ -302,6 +303,8 @@ export default function NotificacionesBoton() {
     }
   };
 
+  const IconoAviso = aviso ? ICONOS_ALERTA[aviso.alerta.tipo] : null;
+
   return (
     <div className="notif" ref={contenedor}>
       <button
@@ -331,10 +334,11 @@ export default function NotificacionesBoton() {
 
           <div className="notif-lista">
             {visibles.length === 0 ? (
-                <p className="notif-vacio">No tienes notificaciones por ahora 🎉</p>
+                <p className="notif-vacio"><Sparkles size={16} aria-hidden="true" /> No tienes notificaciones por ahora</p>
                 ) : (
                 visibles.map((a) => {
                 const nueva = !leidas.includes(claveAlerta(a));
+                  const Icono = ICONOS_ALERTA[a.tipo];
                 const abrir = () => {
                   if (!a.enlace) return;
                   setAbierto(false);
@@ -354,7 +358,9 @@ export default function NotificacionesBoton() {
                       }
                     }}
                   >
-                    <span className="notif-ico" aria-hidden="true">{ICONO[a.tipo] ?? '🔔'}</span>
+                    <span className="notif-ico" aria-hidden="true">
+                      <Icono size={18} />
+                    </span>
                     <div>
                       <p className="notif-titulo">{a.titulo}</p>
                       <p className="notif-detalle">{a.detalle}</p>
@@ -386,7 +392,9 @@ export default function NotificacionesBoton() {
               setAbierto(true);
             }}
           >
-            <span className="notif-toast-ico" aria-hidden="true">{ICONO[aviso.alerta.tipo] ?? '🔔'}</span>
+            <span className="notif-toast-ico" aria-hidden="true">
+              {IconoAviso && <IconoAviso size={22} />}
+            </span>
             <div className="notif-toast-txt">
               <p className="notif-toast-titulo">{aviso.alerta.titulo}</p>
               <p className="notif-toast-detalle">{aviso.alerta.detalle}</p>

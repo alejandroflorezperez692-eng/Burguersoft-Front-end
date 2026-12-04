@@ -541,26 +541,28 @@ export default function Inicio() {
         </section>
       )}
 
-      <section className="dash-accesos" aria-labelledby="dash-accesos-titulo">
-        <div className="dash-accesos-head">
-          <h3 id="dash-accesos-titulo">Accesos rápidos</h3>
-          <p>Entra directo a los módulos que más usas.</p>
-        </div>
-        <div className="dash-accesos-grid">
-          {accesos.map(({ a, titulo, texto, Icono }) => (
-            <Link key={a} to={a} className="dash-acceso">
-              <span className="dash-acceso-icono">
-                <Icono size={20} />
-              </span>
-              <span className="dash-acceso-texto">
-                <strong>{titulo}</strong>
-                <span>{texto}</span>
-              </span>
-              <ArrowRight size={16} className="dash-acceso-flecha" />
-            </Link>
-          ))}
-        </div>
-      </section>
+      {rolNormalizado !== 'admin' && (
+        <section className="dash-accesos" aria-labelledby="dash-accesos-titulo">
+          <div className="dash-accesos-head">
+            <h3 id="dash-accesos-titulo">Accesos rápidos</h3>
+            <p>Entra directo a los módulos que más usas.</p>
+          </div>
+          <div className="dash-accesos-grid">
+            {accesos.map(({ a, titulo, texto, Icono }) => (
+              <Link key={a} to={a} className="dash-acceso">
+                <span className="dash-acceso-icono">
+                  <Icono size={20} />
+                </span>
+                <span className="dash-acceso-texto">
+                  <strong>{titulo}</strong>
+                  <span>{texto}</span>
+                </span>
+                <ArrowRight size={16} className="dash-acceso-flecha" />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className={`toast-bienvenida${toastVisible ? ' mostrar' : ''}`}>
         ¡Bienvenido a BurguerSoft, {nombre}!

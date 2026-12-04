@@ -12,7 +12,7 @@ import '../styles/nu-admin.css';
 import '../styles/nuevo-pedido.css';
 import SelectOscuro from './SelectOscuro';
 import Boton from './Boton';
-import { Check as CheckIcon, Plus as PlusIcon } from 'lucide-react';
+import { Check as CheckIcon, Minus as MinusIcon, Plus as PlusIcon } from 'lucide-react';
 
 interface Adicion { id: number; nombre: string; precio: number | string; tipo?: string; estado?: string }
 interface Producto { id: number; nombre: string; valor: number; img?: string | null; estado?: string; categoria?: string; adiciones?: Adicion[] }
@@ -443,9 +443,9 @@ export default function NuevaVentaModal({ abierto, onClose, onCreada, mesaInicia
                     <div className="np-line">
                       <span className="np-line-name">{it.nombre}</span>
                       <div className="np-step">
-                        <button aria-label="Quitar uno" type="button" onClick={() => cambiar(it, -1)}>−</button>
+                        <button aria-label="Quitar uno" type="button" onClick={() => cambiar(it, -1)}><MinusIcon size={14} aria-hidden="true" /></button>
                         <strong>{cantidadDe(it)}</strong>
-                        <button type="button" onClick={() => cambiar(it, 1)} aria-label="Agregar al carrito">+</button>
+                        <button type="button" onClick={() => cambiar(it, 1)} aria-label="Agregar al carrito"><PlusIcon size={14} aria-hidden="true" /></button>
                       </div>
                       <span className="np-line-price">{money(it.precio * cantidadDe(it))}</span>
                     </div>
@@ -456,9 +456,9 @@ export default function NuevaVentaModal({ abierto, onClose, onCreada, mesaInicia
                           <div key={a.id} className="np-extra">
                             <span>{a.nombre} <em>+{money(Number(a.precio) || 0)}</em></span>
                             <div className="np-step">
-                              <button aria-label="Quitar un extra" type="button" onClick={() => cambiarExtra(a.id, -1)} disabled={!cantExtra(a.id)}>−</button>
+                              <button aria-label="Quitar un extra" type="button" onClick={() => cambiarExtra(a.id, -1)} disabled={!cantExtra(a.id)}><MinusIcon size={14} aria-hidden="true" /></button>
                               <strong>{cantExtra(a.id)}</strong>
-                              <button type="button" onClick={() => cambiarExtra(a.id, 1)} aria-label="Agregar al carrito">+</button>
+                              <button type="button" onClick={() => cambiarExtra(a.id, 1)} aria-label="Agregar al carrito"><PlusIcon size={14} aria-hidden="true" /></button>
                             </div>
                           </div>
                         ))}
@@ -529,9 +529,9 @@ export default function NuevaVentaModal({ abierto, onClose, onCreada, mesaInicia
                         </button>
                       ) : (
                         <div className="np-step">
-                          <button type="button" onClick={() => cambiar(it, -1)} aria-label="Quitar uno">−</button>
+                          <button type="button" onClick={() => cambiar(it, -1)} aria-label="Quitar uno"><MinusIcon size={14} aria-hidden="true" /></button>
                           <strong>{cant}</strong>
-                          <button type="button" onClick={() => cambiar(it, 1)} aria-label="Agregar uno">+</button>
+                          <button type="button" onClick={() => cambiar(it, 1)} aria-label="Agregar uno"><PlusIcon size={14} aria-hidden="true" /></button>
                         </div>
                       )}
                     </div>

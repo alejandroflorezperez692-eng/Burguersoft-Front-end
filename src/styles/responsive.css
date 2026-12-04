@@ -1578,3 +1578,134 @@ body.dark-mode .public-body .nosotros-tarjeta h3 {
 .auth-shell .legal-page section[id] {
   scroll-margin-top: 90px;
 }
+
+@media (max-width: 900px) {
+  .admin-body .main-content,
+  .admin-body .main-content > *,
+  .admin-body :is(.page-inner, .dashboard-wrap, .mn-page, .cfg-page, .ayuda-admin-page) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .admin-body .page-header {
+    align-items: flex-start;
+  }
+
+  .admin-body .page-header > :first-child {
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-body .breadcrumb-admin {
+    min-width: 0;
+    max-width: 100%;
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-left: max(12px, env(safe-area-inset-left));
+  }
+
+  .admin-body .page-header {
+    row-gap: 12px;
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+  }
+
+  .admin-body .page-header h1 {
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-body :is(.modal-overlay, .mn-modal-overlay) {
+    padding: max(10px, env(safe-area-inset-top))
+      max(10px, env(safe-area-inset-right))
+      max(10px, env(safe-area-inset-bottom))
+      max(10px, env(safe-area-inset-left));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .admin-body :is(.modal-box, .mn-modal-box, .detalle-box) {
+    min-width: 0;
+    max-width: min(640px, calc(100vw - 20px));
+    max-height: calc(100dvh - 20px);
+    margin-top: auto;
+    margin-bottom: auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .admin-body :is(.modal-box, .mn-modal-box) :is(input, select, textarea, .so-select) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .admin-body :is(.tabla-responsive, .table-responsive, .mn-table-wrap, .ventas-table-wrap, .compras-table-wrap) {
+    width: 100%;
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+  }
+}
+
+@media (max-width: 540px) {
+  .admin-body .page-header > .btn-primary,
+  .admin-body .page-header > button {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .admin-body :is(.modal-actions, .mn-modal-actions) {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .admin-body :is(.modal-actions, .mn-modal-actions) > :is(button, a) {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .admin-body :is(.modal-box, .detalle-box) {
+    width: calc(100vw - 20px);
+    max-width: calc(100vw - 20px);
+    padding: 18px 14px;
+  }
+
+  .admin-body .mn-modal-box {
+    width: min(460px, calc(100vw - 20px));
+    padding: 22px 16px;
+  }
+
+  .admin-body :is(.modal-box, .mn-modal-box) h2 {
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .public-body :is(.checkout-page, .checkout-main, .checkout-card, .checkout-resumen) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .public-body :is(.checkout-card, .checkout-resumen) {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 360px) {
+  .admin-body .page-inner,
+  .admin-body .dashboard-wrap {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .admin-body :is(.modal-overlay, .mn-modal-overlay) {
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+
+  .admin-body :is(.modal-box, .mn-modal-box, .detalle-box) {
+    max-width: calc(100vw - 12px);
+  }
+}

@@ -108,6 +108,7 @@ body.dark-mode .so-opcion[aria-disabled="true"]:hover {
 }
 .so-vacio {
   padding: 10px 12px;
+  border-top: 1px solid var(--brand);
   color: #8a7b6b;
   font-size: 12px;
   text-align: center;
@@ -118,5 +119,5 @@ body.dark-mode .so-buscar {
   border-color: #e8821a;
 }
 body.dark-mode .so-vacio {
-  color: #c9b8a6;
+  color: #ffffff;
 }
