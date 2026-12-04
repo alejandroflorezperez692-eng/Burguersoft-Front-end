@@ -619,7 +619,7 @@ body.acc-cursor * {
 body.acc-texto-ampliado :is(
   button, [role="button"], .btn, a, p, li, label, td, th,
   h1, h2, h3, h4, h5, h6, span
-):not(.acc-panel *):not(.acc-fab):not(.acc-fab *) {
+):not(.acc-panel *):not(.acc-fab):not(.acc-fab *):not(.carousel-indicator):not(.public-body .header-center a) {
   min-width: 0;
   max-width: 100%;
   white-space: normal !important;
@@ -628,7 +628,7 @@ body.acc-texto-ampliado :is(
 
 body.acc-texto-ampliado :is(
   button, [role="button"], .btn
-):not(.acc-panel *):not(.acc-fab):not(.acc-fab *) {
+):not(.acc-panel *):not(.acc-fab):not(.acc-fab *):not(.carousel-indicator):not(.carousel-prev):not(.carousel-next) {
   box-sizing: border-box;
   height: auto !important;
   min-height: 2.5em;
