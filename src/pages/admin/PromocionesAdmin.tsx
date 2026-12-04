@@ -149,7 +149,16 @@ function PromoFilterSelect({
 }) {
   const [modoOscuro, setModoOscuro] = useState(() => document.body.classList.contains('dark-mode'));
   const [abierto, setAbierto] = useState(false);
+  const [filtro, setFiltro] = useState('');
   const contenedorRef = useRef<HTMLDivElement>(null);
+  const opcionesFiltradas = useMemo(() => {
+    const normalizarTexto = (texto: string) =>
+      texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const consulta = normalizarTexto(filtro.trim());
+    return consulta
+      ? options.filter((option) => normalizarTexto(option.label).includes(consulta))
+      : options;
+  }, [options, filtro]);
 
   useEffect(() => {
     const observer = new MutationObserver(() => {
@@ -197,7 +206,10 @@ function PromoFilterSelect({
         aria-haspopup="listbox"
         aria-expanded={abierto}
         aria-controls={`${id}-options`}
-        onClick={() => setAbierto((actual) => !actual)}
+        onClick={() => {
+          setFiltro('');
+          setAbierto((actual) => !actual);
+        }}
       >
         <span>{seleccionada?.label ?? ''}</span>
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -205,22 +217,37 @@ function PromoFilterSelect({
         </svg>
       </button>
       {abierto && (
-        <div id={`${id}-options`} className="pm-filter-select-options" role="listbox" aria-label={label}>
-          {options.map((option) => (
-            <button
-              type="button"
-              key={option.value}
-              className="pm-filter-select-option"
-              role="option"
-              aria-selected={option.value === value}
-              onClick={() => {
-                onChange(option.value);
-                setAbierto(false);
-              }}
-            >
-              {option.label}
-            </button>
-          ))}
+        <div id={`${id}-options`} className="pm-filter-select-options">
+          <input
+            type="search"
+            className="pm-filter-select-search"
+            value={filtro}
+            onChange={(event) => setFiltro(event.target.value)}
+            placeholder="Buscar..."
+            aria-label={`Buscar en ${label}`}
+            autoComplete="off"
+            maxLength={100}
+          />
+          <div role="listbox" aria-label={label}>
+            {opcionesFiltradas.map((option) => (
+              <button
+                type="button"
+                key={option.value}
+                className="pm-filter-select-option"
+                role="option"
+                aria-selected={option.value === value}
+                onClick={() => {
+                  onChange(option.value);
+                  setAbierto(false);
+                }}
+              >
+                {option.label}
+              </button>
+            ))}
+            {opcionesFiltradas.length === 0 && (
+              <div className="pm-filter-select-empty">Sin resultados</div>
+            )}
+          </div>
         </div>
       )}
     </div>
@@ -923,8 +950,9 @@ const cargar = useCallback(async () => {
           searchable: false,
           exportable: false,
           align: 'center' as const,
+          width: 190,
           cell: (p: Promocion) => (
-            <div className="mn-card-actions">
+            <div className="mn-card-actions mn-card-actions-inline">
               <Boton variante="editar" type="button" className="mn-btn-edit" onClick={() => prepararEdicion(p)} data-tooltip="Editar">Editar</Boton>
               <Boton variante="eliminar" type="button" className="mn-btn-del" onClick={() => setEliminar(p)} data-tooltip="Eliminar">Eliminar</Boton>
             </div>

@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { validarCamposVisibles } from '../../utils/validarCampos';
-import { Eye, EyeOff } from 'lucide-react';
+import { CheckCircle2, Eye, EyeOff, XCircle } from 'lucide-react';
 import apiClient from '../../api/client';
 import { useToast } from '../../components/Toast';
 import AdminLoading from '../../components/AdminLoading';
@@ -345,8 +345,9 @@ const load = async (silencioso = false) => {
       searchable: false,
       exportable: false,
       align: 'center',
+      width: 220,
       cell: (u) => (
-        <div style={{ display: 'flex', gap: 6, justifyContent: 'center', flexWrap: 'wrap' }}>
+        <div className="usuarios-acciones" style={{ display: 'flex', gap: 4, justifyContent: 'center', flexWrap: 'nowrap', whiteSpace: 'nowrap' }}>
           <Boton variante="editar" type="button" className="btn-icon btn-icon-edit btn-accion" onClick={() => openEdit(u)} title="Editar" data-tooltip="Editar">Editar</Boton>
           <Boton variante="eliminar" type="button" className="btn-icon btn-icon-del btn-accion" onClick={() => del(u.id)} title="Eliminar" data-tooltip="Eliminar">Eliminar</Boton>
           <Boton
@@ -488,7 +489,7 @@ const load = async (silencioso = false) => {
                 </span>
               </label>
 
-              <div style={{ position: 'relative' }}>
+              <div className="usuarios-password-field" style={{ position: 'relative' }}>
                 <input
                   id="usr-password"
                   style={{ paddingRight: 70, ...bordeError(errores.password) }}
@@ -533,7 +534,9 @@ const load = async (silencioso = false) => {
               <ul className="requisitos" style={{ marginTop: 10 }}>
                 {requisitos.map((r) => (
                   <li key={r.id} className={`requisito${r.cumple ? ' cumple' : ''}`}>
-                    <span aria-hidden="true">{r.cumple ? '✅' : '❌'}</span>
+                    <span aria-hidden="true" style={{ color: r.cumple ? '#1e8e3e' : '#c8382a' }}>
+                      {r.cumple ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
+                    </span>
                     {r.texto}
                   </li>
                 ))}

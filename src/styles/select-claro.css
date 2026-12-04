@@ -73,7 +73,7 @@ body:not(.dark-mode) .so-buscar {
   padding: 7px 10px;
   background: #ffffff;
   border-bottom: 1px solid #e8821a;
-  color: #8a6a4a;
+  color: #000000;
 }
 
 body:not(.dark-mode) .so-buscar input {
@@ -102,7 +102,7 @@ body:not(.dark-mode) .so-buscar button {
 body:not(.dark-mode) .so-vacio {
   padding: 10px 12px;
   font-size: 13px;
-  color: #8a6a4a;
+  color: #000000;
   text-align: center;
 }
 
@@ -112,7 +112,7 @@ html body:not(.dark-mode) :is(select.so-select, .admin-body select, .public-body
   -webkit-appearance: none !important;
   appearance: none !important;
   padding-right: 38px !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a08060' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
   background-repeat: no-repeat !important;
   background-position: right 14px center !important;
   background-size: 14px 14px !important;
@@ -172,7 +172,7 @@ html body:not(.dark-mode) select.so-select:disabled {
 .select-buscable-flecha {
   flex-shrink: 0;
   margin-left: 8px;
-  color: var(--text-400);
+  color: #000000;
 }
 
 .select-buscable-panel {
@@ -204,7 +204,7 @@ html body:not(.dark-mode) select.so-select:disabled {
   padding: 7px 8px;
   font-size: 14px;
   font-family: inherit;
-  color: var(--text-900);
+  color: #000000;
   background: transparent;
   border: none;
   outline: none;
@@ -253,6 +253,7 @@ html body:not(.dark-mode) select.so-select:disabled {
 
 .select-buscable-vacio {
   padding: 12px;
+  border-top: 1px solid var(--brand);
   font-size: 13px;
   text-align: center;
   color: var(--text-400);
@@ -267,4 +268,12 @@ body.dark-mode .select-buscable-panel {
 body.dark-mode .select-buscable-valor,
 body.dark-mode .select-buscable-opcion {
   color: #fff;
+}
+
+body.dark-mode .select-buscable-buscar input {
+  color: #ffffff;
+}
+
+body.dark-mode .select-buscable-flecha {
+  color: #ffffff;
 }

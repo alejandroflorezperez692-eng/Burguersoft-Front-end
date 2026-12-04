@@ -3,12 +3,14 @@
   align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
+  box-sizing: border-box;
+  width: 100%;
   gap: 6px;
-  margin: 10px 0 8px;
+  margin: 0 0 18px;
   padding: 6px 8px;
-  border: 1px dashed rgba(232, 130, 26, 0.45);
+  border: 1px solid var(--brand);
   border-radius: 10px;
-  background: rgba(255, 248, 238, 0.85);
+  background: #ffffff;
 }
 
 .acciones-tabla-label {
@@ -17,7 +19,7 @@
   font-weight: 700;
   letter-spacing: 0.4px;
   text-transform: uppercase;
-  color: #9a6b3a;
+  color: #000000;
 }
 
 .acciones-tabla-btn {
@@ -25,10 +27,10 @@
   align-items: center;
   gap: 5px;
   padding: 6px 10px;
-  border: 1px solid #e8c9a8;
+  border: 1px solid var(--brand);
   border-radius: 7px;
   background: #fff;
-  color: #7a3d00;
+  color: #000000;
   font-family: inherit;
   font-size: 11px;
   font-weight: 700;
@@ -37,13 +39,14 @@
 }
 
 .acciones-tabla-btn:hover {
-  background: #fff2e2;
-  border-color: #e8821a;
-  transform: translateY(-1px);
+  background: #ffffff;
+  border-color: var(--brand);
+  color: #000000;
+  transform: none;
 }
 
 .acciones-tabla-btn:active {
-  transform: translateY(0);
+  transform: none;
 }
 
 .acciones-tabla-btn:focus-visible {
@@ -52,8 +55,9 @@
 }
 
 body.dark-mode .acciones-tabla {
-  border-color: rgba(232, 130, 26, 0.55);
-  background: rgba(20, 16, 12, 0.9);
+  border-color: var(--brand);
+  margin-bottom: 18px;
+  background: #000000;
 }
 
 body.dark-mode .acciones-tabla-label {
@@ -61,14 +65,29 @@ body.dark-mode .acciones-tabla-label {
 }
 
 body.dark-mode .acciones-tabla-btn {
-  background: #17120d;
-  border-color: #8a5a28;
+  background: #000000;
+  border-color: var(--brand);
   color: #ffd9ad;
 }
 
 body.dark-mode .acciones-tabla-btn:hover {
-  background: #2a1d12;
-  border-color: #e8821a;
+  background: #000000;
+  border-color: var(--brand);
+}
+
+.acciones-tabla-btn.is-selected,
+.acciones-tabla-btn.is-selected:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+}
+
+body.dark-mode .acciones-tabla-btn.is-selected,
+body.dark-mode .acciones-tabla-btn.is-selected:hover,
+body.dark-mode .acciones-tabla-btn.is-selected:active {
+  background: var(--brand) !important;
+  border-color: var(--brand) !important;
+  color: #ffffff !important;
 }
 
 @media (max-width: 540px) {

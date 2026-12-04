@@ -23,7 +23,7 @@ import { telefonoMovilValido } from '../utils/perfil';
 import { cargaFinalizada, cargaIniciada } from '../utils/cargaGlobal';
 import AdminLoading from '../components/AdminLoading';
 import Boton from '../components/Boton';
-import { CreditCard as CreditCardIcon } from 'lucide-react';
+import { Clock3, CreditCard as CreditCardIcon, Receipt } from 'lucide-react';
 
 const TIPOS_DOCUMENTO = ['CC', 'CE', 'NIT', 'Pasaporte', 'Otro'];
 
@@ -777,7 +777,7 @@ export default function Checkout() {
               <div className="checkout-seccion">
                 <div className="checkout-form">
                   <div className="checkout-info-row">
-                    <span className="checkout-info-icon">🧾</span>
+                    <span className="checkout-info-icon"><Receipt size={18} aria-hidden="true" /></span>
                     <div>
                       <strong>Pedido {(pedidoConfirmado.numeroCliente ?? pedidoConfirmado.id) ? `#${pedidoConfirmado.numeroCliente ?? pedidoConfirmado.id}` : 'registrado'}</strong>
                       <p>Total a pagar: {fmtCOP(pedidoConfirmado.total)}</p>
@@ -903,7 +903,7 @@ export default function Checkout() {
                 ) : (
                   <>
                     <div className="checkout-info-row">
-                      <span className="checkout-info-icon">🕒</span>
+                      <span className="checkout-info-icon"><Clock3 size={18} aria-hidden="true" /></span>
                       <div>
                         <strong>{resumenEntrega}</strong>
                         <p>{cuando === 'Lo antes posible' ? 'Lo antes posible' : `${fechaProgramada} · ${horaProgramada}`}</p>
@@ -931,6 +931,7 @@ export default function Checkout() {
                           <button
                             type="button"
                             key={m.numero}
+                            className={`checkout-mesa-option ${libre ? 'disponible' : 'ocupada'}${seleccionada ? ' seleccionada' : ''}`}
                             disabled={!libre}
                             onClick={() => setMesaSel(m.numero)}
                             style={{
@@ -948,7 +949,7 @@ export default function Checkout() {
                             }}
                           >
                             <strong>Mesa {m.numero}</strong>
-                            <span style={{ fontSize: 12, fontWeight: 700, color: libre ? '#1a7a42' : '#b45309' }}>
+                            <span className="checkout-mesa-estado" style={{ fontSize: 12, fontWeight: 700, color: libre ? '#1a7a42' : '#b45309' }}>
                               {libre ? '● Disponible' : '● Ocupada'}
                             </span>
                           </button>

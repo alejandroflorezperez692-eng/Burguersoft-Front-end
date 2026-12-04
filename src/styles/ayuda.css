@@ -95,6 +95,29 @@ body:not(.dark-mode) .ayuda-hero > p {
   --ayuda-flecha-rotacion: 180deg;
 }
 
+.ayuda-cliente-page .ayuda-acordeon-titulo::after {
+  content: none;
+}
+
+.ayuda-cliente-page .ayuda-acordeon-indicador {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  color: var(--color-secundario);
+  transform: translateY(-50%);
+  transition: transform 0.2s ease;
+}
+
+.ayuda-cliente-page .ayuda-acordeon-abierto > .ayuda-acordeon-titulo .ayuda-acordeon-indicador {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ayuda-cliente-page .ayuda-acordeon-indicador {
+    transition: none;
+  }
+}
+
 @keyframes ayuda-flecha-pulso {
   0%,
   100% {

@@ -10,6 +10,7 @@ import AdminLoading from '../components/AdminLoading';
 import { IconoToast } from '../components/Toast';
 import '../styles/public.css';
 import PersonalizarModal, { type ItemPersonalizar } from '../components/PersonalizarModal';
+import { Plus } from 'lucide-react';
 
 type AdicionCombo = { id: number; nombre: string; precio: number | string; tipo?: string };
 
@@ -172,6 +173,7 @@ export default function Home() {
                         <button
                           type="button"
                           className="btn-circular-add"
+                          aria-label="Agregar al carrito"
                           title="Agregar al carrito"
                           data-tooltip="Agregar al carrito"
                           onClick={() =>
@@ -186,12 +188,12 @@ export default function Home() {
                             })
                           }
                         >
-                          +
+                          <Plus size={18} aria-hidden="true" />
                         </button>
                       ) : (
                         <Link to="/login" className="link-sesion" data-tooltip="Inicia sesión para pedir">
                           <button type="button" className="btn-circular-add btn-login" aria-label="Agregar al carrito">
-                            +
+                            <Plus size={18} aria-hidden="true" />
                           </button>
                         </Link>
                       )}

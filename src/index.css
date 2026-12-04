@@ -65,16 +65,16 @@
   --surface-2: #ffffff;
   --surface-3: #ffffff;
   --bg: #ffffff;
-  --text-900: #160800;
-  --text-600: #6b4c38;
-  --text-400: #a08060;
+  --text-900: #000000;
+  --text-600: #333333;
+  --text-400: #666666;
   --text-inv: #ffffff;
   --danger: #C8382A;
   --info: #2d89ef;
   --success: #2ecc71;
   --warning: #f39c12;
-  --border: rgba(232, 130, 26, 0.15);
-  --border-strong: rgba(232, 130, 26, 0.35);
+  --border: rgba(232, 130, 26, 0.28);
+  --border-strong: rgba(232, 130, 26, 0.55);
   --shadow-sm: 0 2px 12px rgba(22, 8, 0, 0.10);
   --shadow-md: 0 6px 28px rgba(22, 8, 0, 0.14);
   --shadow-lg: 0 16px 56px rgba(22, 8, 0, 0.18);
@@ -99,8 +99,8 @@
   --color-acento: #f5a623;
   --color-fondo: #ffffff;
   --color-card: #ffffff;
-  --color-oscuro: #2c1810;
-  --color-texto-suave: #6b4c38;
+  --color-oscuro: #000000;
+  --color-texto-suave: #333333;
   --color-borde: rgba(232, 130, 26, 0.28);
   --color-error: #c8382a;
   --sombra: 0 20px 60px rgba(44, 24, 16, 0.18);
@@ -139,8 +139,8 @@ body.dark-mode {
   --text-900: #f0ebe3;
   --text-600: #c4a88a;
   --text-400: #9a7d62;
-  --border: rgba(232, 130, 26, 0.2);
-  --border-strong: rgba(232, 130, 26, 0.4);
+  --border: rgba(232, 130, 26, 0.45);
+  --border-strong: rgba(232, 130, 26, 0.7);
 }
 
 a {
@@ -2066,4 +2066,42 @@ body:not(.dark-mode) .acc-btn-tile:focus:not(:focus-visible) {
 .ayuda-encabezado h1 {
   font-family: var(--font-sans) !important;
   font-weight: 800 !important;
+}
+
+html body:not(.dark-mode) :is(
+  input[type="search"],
+  input[placeholder*="buscar" i],
+  input[aria-label*="buscar" i]
+) {
+  border: 1.5px solid var(--brand) !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+html body.dark-mode :is(
+  input[type="search"],
+  input[placeholder*="buscar" i],
+  input[aria-label*="buscar" i]
+) {
+  border: 1.5px solid var(--brand) !important;
+  border-radius: 6px !important;
+  background: #000000 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+html body:not(.dark-mode) :is(
+  input[type="search"],
+  input[placeholder*="buscar" i],
+  input[aria-label*="buscar" i]
+):focus,
+html body.dark-mode :is(
+  input[type="search"],
+  input[placeholder*="buscar" i],
+  input[aria-label*="buscar" i]
+):focus {
+  border-color: var(--brand) !important;
+  box-shadow: 0 0 0 2px rgba(232, 130, 26, 0.2) !important;
+  outline: none !important;
 }

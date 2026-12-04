@@ -19,7 +19,7 @@ import { limpiarDocumento } from '../utils/documentos';
 import SelectOscuro from './SelectOscuro';
 import usuarioPerfil from '../assets/img/usuario-perfil.png';
 import Boton from './Boton';
-import { KeyRound as KeyRoundIcon, Eye, EyeOff } from 'lucide-react';
+import { CheckCircle2, KeyRound as KeyRoundIcon, Eye, EyeOff, XCircle } from 'lucide-react';
 
 
 type Tab = 'datos' | 'pwd' | 'info';
@@ -323,10 +323,10 @@ export default function PerfilModal({ isOpen, onClose }: { isOpen: boolean; onCl
                     <span className="barra-contrasena-fill" style={{ width: `${(fuerza / 4) * 100}%` }} />
                   </div>
                   <ul className="requisitos" style={{ marginTop: 10 }}>
-                    <li className={`requisito${reglas.longitud ? ' cumple' : ''}`}><span aria-hidden="true">{reglas.longitud ? '✅' : '❌'}</span> Mínimo 8 caracteres</li>
-                    <li className={`requisito${reglas.mayuscula ? ' cumple' : ''}`}><span aria-hidden="true">{reglas.mayuscula ? '✅' : '❌'}</span> Al menos una mayúscula</li>
-                    <li className={`requisito${reglas.numero ? ' cumple' : ''}`}><span aria-hidden="true">{reglas.numero ? '✅' : '❌'}</span> Al menos un número</li>
-                    <li className={`requisito${reglas.especial ? ' cumple' : ''}`}><span aria-hidden="true">{reglas.especial ? '✅' : '❌'}</span> Al menos un símbolo (@, #, $, etc.)</li>
+                    <li className={`requisito${reglas.longitud ? ' cumple' : ''}`}><span aria-hidden="true" style={{ color: reglas.longitud ? '#1e8e3e' : '#c8382a' }}>{reglas.longitud ? <CheckCircle2 size={16} /> : <XCircle size={16} />}</span> Mínimo 8 caracteres</li>
+                    <li className={`requisito${reglas.mayuscula ? ' cumple' : ''}`}><span aria-hidden="true" style={{ color: reglas.mayuscula ? '#1e8e3e' : '#c8382a' }}>{reglas.mayuscula ? <CheckCircle2 size={16} /> : <XCircle size={16} />}</span> Al menos una mayúscula</li>
+                    <li className={`requisito${reglas.numero ? ' cumple' : ''}`}><span aria-hidden="true" style={{ color: reglas.numero ? '#1e8e3e' : '#c8382a' }}>{reglas.numero ? <CheckCircle2 size={16} /> : <XCircle size={16} />}</span> Al menos un número</li>
+                    <li className={`requisito${reglas.especial ? ' cumple' : ''}`}><span aria-hidden="true" style={{ color: reglas.especial ? '#1e8e3e' : '#c8382a' }}>{reglas.especial ? <CheckCircle2 size={16} /> : <XCircle size={16} />}</span> Al menos un símbolo (@, #, $, etc.)</li>
                   </ul>
                 </div>
                 <div className="mp-field mp-full">

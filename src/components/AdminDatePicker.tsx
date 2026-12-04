@@ -113,7 +113,7 @@ const [, setModoOscuro] = useState(() => document.body.classList.contains('dark-
           </div>
           <div className="compras-calendar-footer">
             <Boton variante="eliminar" type="button" onClick={() => { onChange(''); setAbierto(false); }}>Borrar</Boton>
-            <Boton variante="hoy" type="button" onClick={() => {
+            <Boton variante="hoy" className="btn-cancel calendar-hoy-btn" type="button" onClick={() => {
               const hoy = fechaISO(new Date());
               if ((!min || hoy >= min) && (!max || hoy <= max)) onChange(hoy);
               setAbierto(false);

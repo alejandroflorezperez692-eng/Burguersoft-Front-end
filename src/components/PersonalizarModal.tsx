@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useCart } from '../hooks/useCart';
 import cenaFallback from '../assets/img/cena.png';
 import { categoriaSinExtras } from '../utils/categorias';
-import { ShoppingCart as ShoppingCartIcon } from 'lucide-react';
+import { Minus, Plus, ShoppingCart as ShoppingCartIcon } from 'lucide-react';
 
 type Adicion = { id: number; nombre: string; precio: number | string; tipo?: string };
 
@@ -160,9 +160,9 @@ export default function PersonalizarModal({
                           <small>+ {formatCOP(Number(a.precio))}</small>
                         </div>
                         <div className="pers-mini">
-                          <button type="button" aria-label={`Quitar ${a.nombre}`} onClick={() => cambiarExtra(a.id, -1)}>−</button>
+                          <button type="button" aria-label={`Quitar ${a.nombre}`} onClick={() => cambiarExtra(a.id, -1)}><Minus size={14} aria-hidden="true" /></button>
                           <span>{extras[a.id] ?? 0}</span>
-                          <button type="button" aria-label={`Agregar ${a.nombre}`} onClick={() => cambiarExtra(a.id, 1)}>+</button>
+                          <button type="button" aria-label={`Agregar ${a.nombre}`} onClick={() => cambiarExtra(a.id, 1)}><Plus size={14} aria-hidden="true" /></button>
                         </div>
                       </div>
                     ))}
@@ -205,9 +205,9 @@ export default function PersonalizarModal({
 
         <div className="pers-pie">
           <div className="pers-qty">
-            <button type="button" aria-label="Quitar una unidad" onClick={() => setCantidad((c) => Math.max(1, c - 1))}>−</button>
+            <button type="button" aria-label="Quitar una unidad" onClick={() => setCantidad((c) => Math.max(1, c - 1))}><Minus size={14} aria-hidden="true" /></button>
             <span>{cantidad}</span>
-            <button type="button" aria-label="Agregar una unidad" onClick={() => setCantidad((c) => Math.min(20, c + 1))}>+</button>
+            <button type="button" aria-label="Agregar una unidad" onClick={() => setCantidad((c) => Math.min(20, c + 1))}><Plus size={14} aria-hidden="true" /></button>
           </div>
           <button type="button" className="pers-ok" onClick={confirmar}><ShoppingCartIcon size={16} className="btn-ico" aria-hidden="true" />
             <span>Agregar</span>

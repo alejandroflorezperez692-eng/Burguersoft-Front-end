@@ -1,6 +1,6 @@
 ﻿import { useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff } from 'lucide-react';
+import { CheckCircle2, Eye, EyeOff, XCircle } from 'lucide-react';
 import AuthLayout from '../layouts/AuthLayout';
 import ModalVerificarCorreo from '../components/ModalVerificarCorreo';
 import {
@@ -315,7 +315,9 @@ export default function Registro() {
                     key={requisito.id}
                     className={`requisito${requisito.cumple ? ' cumple' : ''}`}
                   >
-                    <span aria-hidden="true">{requisito.cumple ? '✅' : '❌'}</span>
+                    <span aria-hidden="true" style={{ color: requisito.cumple ? '#1e8e3e' : '#c8382a' }}>
+                      {requisito.cumple ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
+                    </span>
                     {requisito.texto}
                   </li>
                 ))}

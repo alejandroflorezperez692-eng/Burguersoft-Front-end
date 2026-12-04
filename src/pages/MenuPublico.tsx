@@ -11,6 +11,7 @@ import PersonalizarModal from '../components/PersonalizarModal';
 import '../styles/public.css';
 import { useCart } from '../hooks/useCart';
 import { categoriaSinExtras } from '../utils/categorias';
+import { Ban, Plus } from 'lucide-react';
 
 type Producto = {
   id: number;
@@ -201,23 +202,24 @@ export default function MenuPublico() {
                             {formatCOP(Number(p.valor || 0))}
                           </div>
                           {agotado ? (
-                            <button type="button" className="btn-circular-add" disabled title="Producto agotado" data-tooltip="Producto agotado">
-                              +
+                            <button type="button" className="btn-circular-add" disabled aria-label="Producto agotado" title="Producto agotado" data-tooltip="Producto agotado">
+                              <Ban size={18} aria-hidden="true" />
                             </button>
                           ) : isAuthenticated ? (
                             <button
                               type="button"
                               className="btn-circular-add"
+                              aria-label="Agregar al carrito"
                               title="Agregar al carrito"
                               data-tooltip="Agregar al carrito"
                               onClick={() => handleAgregar(p)}
                             >
-                              +
+                              <Plus size={18} aria-hidden="true" />
                             </button>
                           ) : (
                             <Link to="/login" className="link-sesion" data-tooltip="Inicia sesión para pedir">
                               <button type="button" className="btn-circular-add btn-login" aria-label="Agregar al carrito">
-                                +
+                                <Plus size={18} aria-hidden="true" />
                               </button>
                             </Link>
                           )}

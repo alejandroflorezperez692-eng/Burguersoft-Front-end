@@ -4,6 +4,7 @@ import apiClient from '../api/client';
 import { useAuth } from '../hooks/useAuth';
 import { normalizarRol } from '../utils/roles';
 import Boton from './Boton';
+import { ArrowRight, Ban, BadgePercent, ChefHat, ChartColumn, ClipboardList, Coins, Flame, Gift, MapPin, Package, Receipt, TrendingUp, Utensils, type LucideIcon } from 'lucide-react';
 
 interface Grafica {
   titulo: string;
@@ -73,7 +74,7 @@ function renderTexto(texto: string) {
           rel="noopener noreferrer"
           style={{ color: 'var(--brand-deep)', fontWeight: 800, textDecoration: 'underline', wordBreak: 'break-all' }}
         >
-          {esMapa ? '📍 Abrir en Google Maps' : url}
+          {esMapa ? <><MapPin size={14} aria-hidden="true" /> Abrir en Google Maps</> : url}
         </a>
         {resto}
       </span>
@@ -89,7 +90,7 @@ const SUGERENCIAS = [
   '¿Subió el precio de algún insumo?',
   'Muéstrame una gráfica de ventas de la semana',
 ];
-const ICONOS = ['💰', '📦', '🧾', '🔥', '📈', '📊'];
+const ICONOS: LucideIcon[] = [Coins, Package, Receipt, Flame, TrendingUp, ChartColumn];
 
 
 const SUGERENCIAS_PERSONAL = {
@@ -101,7 +102,7 @@ const SUGERENCIAS_PERSONAL = {
       '¿Qué preparo hoy según las ventas?',
       '¿Qué ingredientes lleva cada producto?',
     ],
-    iconos: ['📦', '🚫', '🔥', '👨‍🍳', '📋'],
+    iconos: [Package, Ban, Flame, ChefHat, ClipboardList],
   },
   cajero: {
     textos: [
@@ -110,7 +111,7 @@ const SUGERENCIAS_PERSONAL = {
       '¿En qué proveedor gasté más este mes?',
       '¿Qué insumos se me están acabando?',
     ],
-    iconos: ['📈', '🧾', '🏷️', '📦'],
+    iconos: [TrendingUp, Receipt, BadgePercent, Package],
   },
   mesero: {
     textos: [
@@ -120,7 +121,7 @@ const SUGERENCIAS_PERSONAL = {
       'Sugiéreme un combo para una mesa de 4',
       '¿Qué ingredientes lleva el menú?',
     ],
-    iconos: ['🚫', '🎁', '🔥', '🍔', '📋'],
+    iconos: [Ban, Gift, Flame, Utensils, ClipboardList],
   },
 } as const;
 
@@ -247,7 +248,7 @@ export default function AsistenteIA() {
   const rol = normalizarRol(user?.role);
   const personal = rol === 'cocinero' || rol === 'cajero' || rol === 'mesero' ? SUGERENCIAS_PERSONAL[rol] : null;
   const sugerencias: readonly string[] = personal ? personal.textos : SUGERENCIAS;
-  const iconos: readonly string[] = personal ? personal.iconos : ICONOS;
+  const iconos: readonly LucideIcon[] = personal ? personal.iconos : ICONOS;
   const [abierto, setAbierto] = useState(false);
   const [mensajes, setMensajes] = useState<Mensaje[]>([]);
   const [texto, setTexto] = useState('');
@@ -427,21 +428,24 @@ export default function AsistenteIA() {
                     </p>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 4 }}>
-                    {sugerencias.map((sug, i) => (
-                      <button
-                        key={sug}
-                        type="button"
-                        className="burgi-sug"
-                        onClick={() => enviar(sug)}
-                        style={{ display: 'flex', alignItems: 'center', gap: 10, textAlign: 'left', padding: '9px 12px', borderRadius: 16, border: '1.5px solid var(--border)', background: 'rgba(232,130,26,0.04)', color: 'var(--text-900)', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}
-                      >
-                        <span aria-hidden="true" style={{ width: 30, height: 30, borderRadius: '50%', background: 'rgba(232,130,26,0.14)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15, flexShrink: 0 }}>
-                          {iconos[i]}
-                        </span>
-                        <span style={{ flex: 1 }}>{sug}</span>
-                        <span aria-hidden="true" style={{ color: 'var(--brand)', fontSize: 18, fontWeight: 800 }}>›</span>
-                      </button>
-                    ))}
+                    {sugerencias.map((sug, i) => {
+                      const Icono = iconos[i];
+                      return (
+                        <button
+                          key={sug}
+                          type="button"
+                          className="burgi-sug"
+                          onClick={() => enviar(sug)}
+                          style={{ display: 'flex', alignItems: 'center', gap: 10, textAlign: 'left', padding: '9px 12px', borderRadius: 16, border: '1.5px solid var(--border)', background: 'rgba(232,130,26,0.04)', color: 'var(--text-900)', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}
+                        >
+                          <span aria-hidden="true" style={{ width: 30, height: 30, borderRadius: '50%', background: 'rgba(232,130,26,0.14)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                            <Icono size={16} />
+                          </span>
+                          <span style={{ flex: 1 }}>{sug}</span>
+                          <ArrowRight size={16} aria-hidden="true" style={{ color: 'var(--brand)' }} />
+                        </button>
+                      );
+                    })}
                   </div>
                 </>
               )}

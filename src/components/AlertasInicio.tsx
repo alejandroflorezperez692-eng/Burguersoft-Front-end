@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import apiClient from '../api/client';
 import { conectarAlertas, desconectarAlertas } from '../api/echo';
 import { peso } from '../utils/variacion';
+import { CreditCard, FileText, Package, Receipt, Tag, type LucideIcon } from 'lucide-react';
 
 interface Alerta {
   tipo: 'stock' | 'precio' | 'pedido' | 'comprobante' | 'pago';
@@ -31,12 +32,12 @@ const COLOR_NIVEL: Record<Alerta['nivel'], string> = {
   info: '#2e7d32',
 };
 
-const ICONO: Record<Alerta['tipo'], string> = {
-  stock: '📦',
-  precio: '💲',
-  pedido: '🧾',
-  comprobante: '📄',
-  pago: '💳',
+const ICONO: Record<Alerta['tipo'], LucideIcon> = {
+  stock: Package,
+  precio: Tag,
+  pedido: Receipt,
+  comprobante: FileText,
+  pago: CreditCard,
 };
 
 
@@ -104,27 +105,30 @@ export default function AlertasInicio() {
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {alertas.map((a, i) => (
-            <div
-              key={`${a.tipo}-${i}`}
-              style={{
-                display: 'flex',
-                gap: 12,
-                alignItems: 'flex-start',
-                padding: '10px 14px',
-                borderRadius: 12,
-                border: '1px solid var(--border)',
-                borderLeft: `4px solid ${COLOR_NIVEL[a.nivel]}`,
-                background: 'var(--surface-2)',
-              }}
-            >
-              <span aria-hidden="true">{ICONO[a.tipo]}</span>
-              <div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-900)' }}>{a.titulo}</div>
-                <div style={{ fontSize: 12, color: 'var(--text-400)', marginTop: 2 }}>{a.detalle}</div>
+          {alertas.map((a, i) => {
+            const Icono = ICONO[a.tipo];
+            return (
+              <div
+                key={`${a.tipo}-${i}`}
+                style={{
+                  display: 'flex',
+                  gap: 12,
+                  alignItems: 'flex-start',
+                  padding: '10px 14px',
+                  borderRadius: 12,
+                  border: '1px solid var(--border)',
+                  borderLeft: `4px solid ${COLOR_NIVEL[a.nivel]}`,
+                  background: 'var(--surface-2)',
+                }}
+              >
+                <Icono size={18} aria-hidden="true" style={{ color: COLOR_NIVEL[a.nivel] }} />
+                <div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-900)' }}>{a.titulo}</div>
+                  <div style={{ fontSize: 12, color: 'var(--text-400)', marginTop: 2 }}>{a.detalle}</div>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

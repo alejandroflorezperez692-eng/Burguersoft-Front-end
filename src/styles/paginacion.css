@@ -12,6 +12,9 @@
   font-weight: 600;
   color: var(--text-600);
 }
+html body:not(.dark-mode) .pag-info {
+  color: #000000 !important;
+}
 .pag-nav {
   display: flex;
   align-items: center;

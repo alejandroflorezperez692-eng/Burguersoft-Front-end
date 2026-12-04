@@ -100,3 +100,25 @@ body .cfg-document-trigger:focus-visible {
   box-shadow: 0 0 0 3px var(--brand-glow);
   outline: none;
 }
+
+html body .admin-body :is(.campo, .mn-field, .form-group, .input-grupo) :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+  select,
+  .so-select,
+  .select-buscable-trigger,
+  .cfg-document-trigger,
+  .custom-select-trigger
+),
+html body .admin-body input.input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 11px 14px !important;
+  border-radius: 12px !important;
+  font-size: var(--fs-sm) !important;
+}
+
+html body .admin-body .campo-password > input {
+  padding-right: 46px !important;
+}

@@ -372,7 +372,7 @@ function Desplegable({ value, onChange, opciones, placeholder = 'Seleccionar...'
             </li>
           ))}
           {opcionesFiltradas.length === 0 && (
-            <li style={{ padding: '10px 12px', fontSize: 13, color: 'var(--text-400)' }}>No se encontraron opciones</li>
+            <li style={{ padding: '10px 12px', borderTop: '1px solid var(--brand)', fontSize: 13, color: 'var(--text-400)' }}>No se encontraron opciones</li>
           )}
         </ul>
       )}

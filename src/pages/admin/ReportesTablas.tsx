@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import apiClient from '../../api/client';
 import AdminLoading from '../../components/AdminLoading';
+import AdminDatePicker from '../../components/AdminDatePicker';
 import ReportesAdmin from './ReportesAdmin';
 import DataTable, { type DataTableColumn } from '../../components/DataTable';
 
@@ -146,8 +147,8 @@ export default function ReportesTablas() {
   const conGraficas = tipo !== 'clientes';
   const filtros = conGraficas ? undefined : (
     <>
-      <input type="date" value={desde} max={hasta || undefined} onChange={(e) => setDesde(e.target.value)} aria-label="Desde" />
-      <input type="date" value={hasta} min={desde || undefined} onChange={(e) => setHasta(e.target.value)} aria-label="Hasta" />
+      <AdminDatePicker label="Desde" value={desde} max={hasta || undefined} onChange={setDesde} />
+      <AdminDatePicker label="Hasta" value={hasta} min={desde || undefined} onChange={setHasta} />
     </>
   );
   const comunes = { filtros, busqueda: true, exportable: true, obtenerId: (_: unknown, i: number) => i } as const;
