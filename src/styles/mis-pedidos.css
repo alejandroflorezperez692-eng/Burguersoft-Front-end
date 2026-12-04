@@ -329,6 +329,7 @@ body.dark-mode .pedido-table tr:hover td {
   background: rgba(232, 130, 26, 0.08);
 }
 
+
 body.dark-mode .pedido-table .pedido-combo-row td,
 body.dark-mode .pedido-table .pedido-combo-row:hover td {
   background: #000000 !important;
@@ -336,6 +337,25 @@ body.dark-mode .pedido-table .pedido-combo-row:hover td {
 
 body.dark-mode .pedido-combo-productos {
   color: #d6d6d6;
+
+/* Fila de combo: en claro tiene fondo crema; en oscuro debe integrarse
+   con la tabla para que el texto blanco siga siendo legible. */
+body.dark-mode .pedido-combo-row td {
+  background: #121212;
+}
+
+body.dark-mode .pedido-combo-productos {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+body.dark-mode .pedido-combo-ahorro {
+  background: rgba(39, 174, 96, 0.2);
+  color: #7ee2a8;
+}
+
+body.dark-mode .precio-tachado {
+  color: rgba(255, 255, 255, 0.4);
+
 }
 
 body.dark-mode .producto-nombre {
@@ -835,4 +855,5 @@ body.dark-mode .mp-detalle-sin-comprobante { color: #d9c8b7; }
 @media (max-width: 560px) {
   .mp-detalle-modal { padding: 22px 18px 20px; }
   .mp-detalle-datos { grid-template-columns: 1fr; }
+}
 }

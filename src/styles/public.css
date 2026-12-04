@@ -89,6 +89,34 @@
   box-sizing: border-box;
 }
 
+/* Con la letra ampliada el menú se mantiene en una sola fila: no se parten
+   palabras ni un enlace queda solo en otra línea. Si no cabe, se desplaza. */
+body.acc-texto-ampliado .public-body header {
+  height: 110px;
+  min-height: 110px;
+  flex-wrap: nowrap;
+}
+
+body.acc-texto-ampliado .public-body .header-center {
+  flex-wrap: nowrap;
+  gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
+  justify-content: safe center;
+  scrollbar-width: none;
+}
+
+body.acc-texto-ampliado .public-body .header-center::-webkit-scrollbar {
+  display: none;
+}
+
+body.acc-texto-ampliado .public-body .header-center a {
+  flex: 0 0 auto;
+  padding-left: 6px;
+  padding-right: 6px;
+  white-space: nowrap;
+}
+
 /* ============================================= */
 /* LOGO                                           */
 /* ============================================= */
@@ -160,6 +188,7 @@
   text-decoration: none;
   padding: 8px 16px;
   border-radius: 6px;
+  white-space: nowrap;
   transition:
     color var(--transicion),
     background var(--transicion);
@@ -1446,7 +1475,9 @@ body.dark-mode .public-body .header-center a {
 
 body.dark-mode .public-body .header-center a:hover,
 body.dark-mode .public-body .header-center a.activo {
-  color: var(--color-primario);
+  /* En oscuro, --color-primario es casi blanco (#f0ebe3): el enlace activo
+     quedaría igual que los demás. Usamos el naranja de acento, igual que en claro. */
+  color: var(--color-acento);
 }
 
 

@@ -18,13 +18,22 @@ const CaptchaLocalOffline = forwardRef<CaptchaLocalRef, Props>(({ action, onChan
   const honeypotRef = useRef('');
   honeypotRef.current = honeypot;
 
+  const pendienteRef = useRef(false);
+
   const cargar = useCallback(async () => {
     setEstado('cargando');
     setListo(false);
     setId('');
+    pendienteRef.current = false;
     onChangeRef.current('', '');
     try {
-      const { data } = await apiClient.get<{ id: string }>('/captcha', { params: { accion: action } });
+      const { data } = await apiClient.get<{ id?: string }>('/captcha', { params: { accion: action } });
+      // Si la API no devuelve un id (por ejemplo, una respuesta HTML de otro servidor),
+      // el captcha no puede verificarse: mostramos error en vez de quedarnos "preparando".
+      if (!data?.id) {
+        setEstado('error');
+        return;
+      }
       setId(data.id);
       setEstado('idle');
     } catch {
@@ -42,8 +51,16 @@ const CaptchaLocalOffline = forwardRef<CaptchaLocalRef, Props>(({ action, onChan
   }, [id]);
 
   const verificar = useCallback(async () => {
-    if (!id || !listo || estado !== 'idle') return;
+    if (!id || estado !== 'idle') return;
 
+    // Si el usuario hace clic mientras aún está "Preparando verificación...",
+    // guardamos la intención y la ejecutamos en cuanto el reto esté listo.
+    if (!listo) {
+      pendienteRef.current = true;
+      return;
+    }
+
+    pendienteRef.current = false;
     setEstado('cargando');
     try {
       await apiClient.post('/captcha/verificar', {
@@ -58,9 +75,21 @@ const CaptchaLocalOffline = forwardRef<CaptchaLocalRef, Props>(({ action, onChan
     }
   }, [action, estado, id, listo]);
 
+  useEffect(() => {
+    if (listo && pendienteRef.current) {
+      void verificar();
+    }
+  }, [listo, verificar]);
+
   const activar = () => {
     if (estado === 'error') {
+      pendienteRef.current = false;
       cargar();
+      return;
+    }
+    // Aún cargando el reto: recordamos el clic y lo resolvemos al estar listo.
+    if (!id || !listo) {
+      pendienteRef.current = true;
       return;
     }
     void verificar();

@@ -1,6 +1,9 @@
 import { useEffect } from 'react';
-import { DotLottieReact } from '@lottiefiles/dotlottie-react';
+import { DotLottieReact, setWasmUrl } from '@lottiefiles/dotlottie-react';
+import dotLottieWasmUrl from '@lottiefiles/dotlottie-web/dotlottie-player.wasm?url';
 import loadingAnimation from '../assets/hamburguesa.json';
+
+setWasmUrl(dotLottieWasmUrl);
 
 let bloqueosScroll = 0;
 let overflowOriginal = '';
