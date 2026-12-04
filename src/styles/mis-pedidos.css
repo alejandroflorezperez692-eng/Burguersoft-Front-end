@@ -329,6 +329,25 @@ body.dark-mode .pedido-table tr:hover td {
   background: rgba(232, 130, 26, 0.08);
 }
 
+/* Fila de combo: en claro tiene fondo crema; en oscuro debe integrarse
+   con la tabla para que el texto blanco siga siendo legible. */
+body.dark-mode .pedido-combo-row td {
+  background: #121212;
+}
+
+body.dark-mode .pedido-combo-productos {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+body.dark-mode .pedido-combo-ahorro {
+  background: rgba(39, 174, 96, 0.2);
+  color: #7ee2a8;
+}
+
+body.dark-mode .precio-tachado {
+  color: rgba(255, 255, 255, 0.4);
+}
+
 body.dark-mode .producto-nombre {
   color: #ffffff;
 }
