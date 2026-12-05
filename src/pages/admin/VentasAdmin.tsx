@@ -577,9 +577,9 @@ const load = async () => {
       : undefined;
 
   const save = async () => {
+    setIntentado(true);
     if (!validarCamposVisibles()) return;
     if (guardando) return;
-    setIntentado(true);
     if (sinNada) {
       alertar('Agrega al menos un producto o combo antes de guardar la venta.');
       return;

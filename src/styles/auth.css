@@ -605,7 +605,6 @@ body.dark-mode .btn-secundario:active {
   width: 100%;
   padding: 36px 40px 30px;
   text-align: center;
-  border-bottom: 1.5px solid var(--color-primario);
 }
 
 .encabezado::after {
@@ -1534,7 +1533,6 @@ body.dark-mode #registroForm .contenedor-registro {
 
 body.dark-mode #registroForm .encabezado {
   background: #000000 !important;
-  border-bottom-color: var(--color-primario) !important;
 }
 
 body.dark-mode #registroForm .encabezado h2 {

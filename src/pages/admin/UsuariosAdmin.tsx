@@ -10,6 +10,7 @@ import { useEscape } from '../../hooks/useEscape';
 import { useAuth } from '../../hooks/useAuth';
 import { mensajeError } from '../../utils/errores';
 import SelectOscuro from '../../components/SelectOscuro';
+import MensajeError from '../../components/MensajeError';
 import usuarioPerfil from '../../assets/img/usuario-perfil.png';
 import Boton from '../../components/Boton';
 
@@ -195,15 +196,13 @@ const load = async (silencioso = false) => {
 
   const msgCampo = (campo: CampoError) => {
     const e = errs.find((x) => x.campo === campo);
-    return intentado && e
-      ? <small style={{ color: 'var(--danger)', fontSize: 12, fontWeight: 600, marginTop: 4, display: 'block' }}>{e.msg}</small>
-      : null;
+    return intentado && e ? <MensajeError>{e.msg}</MensajeError> : null;
   };
 
   const guardar = async () => {
+    setIntentado(true);
     if (!validarCamposVisibles()) return;
     if (!sel) return;
-    setIntentado(true);
     if (errs.length > 0) {
       const resto = errs.length - 1;
       showToast(
@@ -434,7 +433,7 @@ const load = async (silencioso = false) => {
           <h2 style={{ marginBottom: 18, paddingBottom: 12 }}>Editar usuario</h2>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
-              <div className="form-group" style={{ marginBottom: 0 }} data-invalido={inv('nombre')}>
+              <div className="form-group" style={{ marginBottom: 0 }} data-invalido={inv('nombre')} data-campo-error-propio="true">
                 <label htmlFor="usr-nombre">Nombre <span className="mn-req">*</span></label>
                 <input
                   id="usr-nombre"
@@ -449,7 +448,7 @@ const load = async (silencioso = false) => {
                 />
                 {msgCampo('nombre')}
               </div>
-              <div className="form-group" style={{ marginBottom: 0 }} data-invalido={inv('apellido')}>
+              <div className="form-group" style={{ marginBottom: 0 }} data-invalido={inv('apellido')} data-campo-error-propio="true">
                 <label htmlFor="usr-apellido">Apellido <span className="mn-req">*</span></label>
                 <input
                   id="usr-apellido"
@@ -466,7 +465,7 @@ const load = async (silencioso = false) => {
               </div>
             </div>
 
-            <div className="form-group" style={{ marginBottom: 14 }} data-invalido={inv('correo')}>
+            <div className="form-group" style={{ marginBottom: 14 }} data-invalido={inv('correo')} data-campo-error-propio="true">
               <label htmlFor="usr-correo">Correo <span className="mn-req">*</span></label>
               <input
                 id="usr-correo"
@@ -481,7 +480,7 @@ const load = async (silencioso = false) => {
               {msgCampo('correo')}
             </div>
 
-            <div className="form-group" style={{ marginBottom: 14 }} data-invalido={inv('password')}>
+            <div className="form-group" style={{ marginBottom: 14 }} data-invalido={inv('password')} data-campo-error-propio="true">
               <label htmlFor="usr-password">
                 Nueva contraseña{' '}
                 <span style={{ color: 'var(--text-400)', fontWeight: 500, textTransform: 'none', letterSpacing: 0 }}>
@@ -544,7 +543,7 @@ const load = async (silencioso = false) => {
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
-              <div className="form-group" style={{ marginBottom: 0 }} data-invalido={inv('rol')}>
+              <div className="form-group" style={{ marginBottom: 0 }} data-invalido={inv('rol')} data-campo-error-propio="true">
                 <label htmlFor="usr-rol">Rol <span className="mn-req">*</span></label>
                 <SelectOscuro id="usr-rol" searchable searchPlaceholder="Buscar rol…" style={bordeError(errores.rol)} value={rol} onChange={(e) => setRol(e.target.value)} required>
                   <option value="">Seleccionar rol...</option>
@@ -556,7 +555,7 @@ const load = async (silencioso = false) => {
                 </SelectOscuro>
                 {msgCampo('rol')}
               </div>
-              <div className="form-group" style={{ marginBottom: 0 }} data-invalido={inv('estado')}>
+              <div className="form-group" style={{ marginBottom: 0 }} data-invalido={inv('estado')} data-campo-error-propio="true">
                 <label htmlFor="usr-estado">Estado <span className="mn-req">*</span></label>
                 <SelectOscuro id="usr-estado" style={bordeError(errores.estado)} value={estado} onChange={(e) => setEstado(e.target.value)} required>
                   <option value="">Seleccionar estado...</option>
