@@ -631,7 +631,7 @@ const load = () => {
     setEditId(null);
     setAviso(null);
     setLineas(sugeridas.map((s) => ({
-      materia_prima_id: s.materia_id,
+      materia_prima_id: s.materia_prima_id,
       cantidad: String(s.comprar),
       precio_unitario: String(Math.round(s.costo_estimado)),
       marca_id: 0,

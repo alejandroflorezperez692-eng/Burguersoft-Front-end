@@ -4,7 +4,7 @@ import Boton from './Boton';
 import { ChevronsUpDown as ChevronsUpDownIcon } from 'lucide-react';
 
 export interface ItemSugerido {
-  materia_id: number;
+  materia_prima_id: number;
   nombre: string;
   unidad: string;
   stock: number;
@@ -90,7 +90,7 @@ export default function ComprasSugeridas({
       <div style={{ marginTop: 14 }}>
         {filas.map((i) => (
           <div
-            key={i.materia_id}
+            key={i.materia_prima_id}
             style={{
               display: 'flex',
               justifyContent: 'space-between',
