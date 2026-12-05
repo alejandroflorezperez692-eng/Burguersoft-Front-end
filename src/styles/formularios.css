@@ -122,3 +122,106 @@ html body .admin-body input.input:not([type="checkbox"]):not([type="radio"]):not
 html body .admin-body .campo-password > input {
   padding-right: 46px !important;
 }
+
+/* En la compra, el desplegable de unidad debe tener la misma altura que los
+   inputs de su fila para que la rejilla quede alineada. */
+html body .grid-lineas .form-group .compras-filter-dropdown .compras-filter-dropdown-trigger {
+  box-sizing: border-box !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  border-radius: 12px !important;
+}
+
+/* ===== Validación global: campos vacíos o inválidos al intentar guardar =====
+   `validarCamposVisibles` agrega .campo-error a TODOS los campos inválidos.
+   Se usa !important para ganarle a los estilos inline de cada pantalla. */
+body :is(.campo-error, [data-campo-invalido="true"]) {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12) !important;
+}
+
+/* Los estilos claros del panel fuerzan el borde naranja con !important en
+   algunos campos; para que el error siempre se vea rojo hace falta una
+   especificidad mayor. */
+html body :is(input, select, textarea).campo-error[data-campo-invalido="true"] {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12) !important;
+}
+
+body :is(.campo-error, [data-campo-invalido="true"]):focus {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.22) !important;
+}
+
+html body :is(input, select, textarea).campo-error[data-campo-invalido="true"]:focus {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.22) !important;
+}
+
+/* Selectores y controles personalizados que no son <input>/<select> nativos */
+body .select-buscable-wrap.campo-error .select-buscable-trigger,
+body .mn-form-select.campo-error .mn-form-select-trigger,
+body .campo-error > .mn-form-select-trigger,
+body .campo-error > .cfg-document-trigger,
+body .campo-error > .custom-select-trigger,
+body .campo-error > .so-select {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12) !important;
+}
+
+/* Zonas de carga de archivos (imagen/logo) */
+html body .mn-upload.campo-error,
+html body .campo-error > .mn-upload {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12) !important;
+}
+
+/* Campos con mensaje de error propio (React) también se pintan de rojo,
+   aunque el estilo claro del panel fuerce el borde naranja con !important. */
+html body .admin-body .main-content
+  :is(.form-group, .mn-field, .campo, .mp-field, .input-grupo):has(.campo-error-msg)
+  :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]),
+    select,
+    textarea,
+    .so-select,
+    .mn-form-select-trigger,
+    .select-buscable-trigger,
+    .cfg-document-trigger,
+    .custom-select-trigger,
+    .compras-filter-dropdown-trigger,
+    .mn-upload
+  ) {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12) !important;
+}
+
+/* Mensaje rojo debajo de cada campo inválido */
+.campo-error-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 7px 0 0;
+  color: var(--danger) !important;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.campo-error-msg svg {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.campo-error-msg > span {
+  min-width: 0;
+}

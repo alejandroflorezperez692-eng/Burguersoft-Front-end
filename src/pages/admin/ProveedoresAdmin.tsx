@@ -13,6 +13,7 @@ import SelectOscuro from '../../components/SelectOscuro';
 import Paginacion, { paginar } from '../../components/Paginacion';
 import DataTable, { type DataTableColumn } from '../../components/DataTable';
 import Boton from '../../components/Boton';
+import MensajeError from '../../components/MensajeError';
 import { Trash2 as Trash2Icon } from 'lucide-react';
 
 interface Proveedor {
@@ -488,6 +489,7 @@ const load = async (silencioso = false) => {
                     <div className="mn-field">
                       <label>Nombre <span className="mn-req">*</span></label>
                       <input style={bordeError(errores.nombre)} minLength={2} maxLength={100} value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} placeholder="Ej. Postobón" />
+                      {intentado && errores.nombre && <MensajeError>Escribe el nombre del proveedor (2 a 100 caracteres).</MensajeError>}
                     </div>
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
@@ -501,10 +503,12 @@ const load = async (silencioso = false) => {
                           value={form.telefono}
                           onChange={(e) => setForm({ ...form, telefono: e.target.value.replace(/\D/g, '').slice(0, 10) })}
                         />
+                        {intentado && errores.telefono && <MensajeError>Escribe un teléfono de 7 a 10 dígitos.</MensajeError>}
                       </div>
                       <div className="mn-field">
                         <label>Correo <span className="mn-req">*</span></label>
                         <input style={bordeError(errores.correo)} type="email" maxLength={150} value={form.correo} onChange={(e) => setForm({ ...form, correo: e.target.value })} />
+                        {intentado && errores.correo && <MensajeError>Escribe un correo electrónico válido.</MensajeError>}
                       </div>
                     </div>
 
@@ -519,6 +523,7 @@ const load = async (silencioso = false) => {
                           value={form.nit}
                           onChange={(e) => setForm({ ...form, nit: limpiarNit(e.target.value) })}
                         />
+                        {intentado && errores.nit && <MensajeError>El NIT debe tener 8 o 9 dígitos.</MensajeError>}
                       </div>
                     )}
                   </div>
@@ -527,7 +532,7 @@ const load = async (silencioso = false) => {
                     <div className="mn-field">
                       <label>Logo <span className="mn-req">*</span></label>
                       <div
-                        className={`mn-upload${preview || form.img ? ' has-img' : ''}`}
+                        className={`mn-upload${preview || form.img ? ' has-img' : ''}${intentado && errores.img ? ' campo-error' : ''}`}
                         style={bordeError(errores.img)}
                         onClick={() => fileRef.current?.click()}
                       >
@@ -560,6 +565,7 @@ const load = async (silencioso = false) => {
                         </Boton>
                       </div>
                       <input ref={fileRef} className="mn-file-input" type="file" accept="image/*" onChange={elegirLogo} />
+                      {intentado && errores.img && <MensajeError>Selecciona el logo del proveedor.</MensajeError>}
                     </div>
                   </div>
                 </div>

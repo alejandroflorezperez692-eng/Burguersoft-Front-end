@@ -35,9 +35,9 @@ export default function MotivoModal({
   const valido = motivo.trim().length >= 5;
 
   const enviar = () => {
+    setTocado(true);
     if (!validarCamposVisibles()) return;
     if (!valido) {
-      setTocado(true);
       return;
     }
     onConfirm(motivo.trim());

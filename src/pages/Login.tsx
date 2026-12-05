@@ -18,7 +18,6 @@ export default function Login() {
   const [mostrarPassword, setMostrarPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [captcha, setCaptcha] = useState({ id: '', respuesta: '' });
-  const [intentos, setIntentos] = useState(0);
   const [segundosRestantes, setSegundosRestantes] = useState(0);
   const captchaRef = useRef<CaptchaLocalRef>(null);
 
@@ -116,13 +115,11 @@ export default function Login() {
         const desdeCuerpo = Number(err.response.data?.segundos);
         const desdeHeader = Number(err.response.headers['retry-after']);
         const segundos = desdeCuerpo > 0 ? desdeCuerpo : desdeHeader > 0 ? desdeHeader : 60;
-        setIntentos(0);
         setSegundosRestantes(segundos);
         showToast(`Demasiados intentos fallidos. Espera ${segundos} segundos para volver a intentarlo.`, true);
       } else if (isAxiosError(err) && err.response?.status === 401 && err.response.data?.intentos) {
         const n = Number(err.response.data.intentos);
         const max = Number(err.response.data.max) || 5;
-        setIntentos(n);
         showToast(`Credenciales inválidas. Intento ${n} de ${max}.`, true);
       } else {
         showToast(mensajeError(err, 'No se pudo iniciar sesión'), true);
@@ -216,15 +213,11 @@ export default function Login() {
             </button>
           </div>
 
-          {segundosRestantes > 0 ? (
+          {segundosRestantes > 0 && (
             <p role="alert" style={{ color: '#e53935', fontSize: 13, fontWeight: 600, margin: '8px 0' }}>
               Cuenta bloqueada. Podrás intentarlo de nuevo en {Math.floor(segundosRestantes / 60)}:{String(segundosRestantes % 60).padStart(2, '0')}
             </p>
-          ) : intentos > 0 ? (
-            <p role="alert" style={{ color: '#e53935', fontSize: 13, fontWeight: 600, margin: '8px 0' }}>
-              Intentos fallidos: {intentos} de 5
-            </p>
-          ) : null}
+          )}
 
           <CaptchaLocal
             ref={captchaRef}

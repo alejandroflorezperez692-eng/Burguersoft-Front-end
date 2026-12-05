@@ -18,6 +18,7 @@ import ComprobanteModal from '../../components/ComprobanteModal';
 import { mensajeDeError } from '../../types/Trazabilidad';
 import SelectOscuro from '../../components/SelectOscuro';
 import { nuevaClaveIdempotencia } from '../../utils/idempotencia';
+import { validarCamposVisibles } from '../../utils/validarCampos';
 import { METODOS_MOSTRADOR, esPagoElectronico } from '../../utils/pagos';
 import Boton from '../../components/Boton';
 import { Check as CheckIcon, ClipboardCheck as ClipboardCheckIcon, X as XIcon } from 'lucide-react';
@@ -578,6 +579,7 @@ const load = async () => {
   const save = async () => {
     if (guardando) return;
     setIntentado(true);
+    if (!validarCamposVisibles()) return;
     if (sinNada) {
       alertar('Agrega al menos un producto o combo antes de guardar la venta.');
       return;

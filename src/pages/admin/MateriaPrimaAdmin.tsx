@@ -9,6 +9,7 @@ import '../../styles/nu-admin.css';
 import { useEscape } from '../../hooks/useEscape';
 import { mensajeError } from '../../utils/errores';
 import SelectOscuro from '../../components/SelectOscuro';
+import MensajeError from '../../components/MensajeError';
 import { useAuth } from '../../hooks/useAuth';
 import { normalizarRol } from '../../utils/roles';
 import Boton from '../../components/Boton';
@@ -243,21 +244,19 @@ export default function MateriaPrimaAdmin() {
 
   const msgCampo = (campo: CampoError) => {
     const e = errs.find((x) => x.campo === campo);
-    return intentado && e
-      ? <small style={{ color: 'var(--danger)', fontSize: 12, fontWeight: 600, marginTop: 4, display: 'block' }}>{e.msg}</small>
-      : null;
+    return intentado && e ? <MensajeError>{e.msg}</MensajeError> : null;
   };
 
   const bordeError = (malo: boolean): React.CSSProperties | undefined =>
     intentado && malo ? { borderColor: 'var(--danger)' } : undefined;
 
   const guardar = async () => {
+    setIntentado(true);
     if (!validarCamposVisibles()) return;
     if (!editId) {
       showToast('No se seleccionó ninguna materia prima para actualizar.', true);
       return;
     }
-    setIntentado(true);
     if (errs.length > 0) {
       const resto = errs.length - 1;
       showToast(
@@ -499,7 +498,7 @@ export default function MateriaPrimaAdmin() {
           <button type="button" className="modal-x" onClick={() => setModal(false)} aria-label="Cerrar">×</button>
           <h2 style={{ marginBottom: 18, paddingBottom: 12 }}>Editar materia prima</h2>
 
-            <div className="form-group" style={{ marginBottom: 14 }}>
+            <div className="form-group" style={{ marginBottom: 14 }} data-campo-error-propio="true">
               <label htmlFor="mp-nombre">Nombre del insumo <span className="mn-req">*</span></label>
               <input
                 id="mp-nombre"
@@ -526,7 +525,7 @@ export default function MateriaPrimaAdmin() {
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
-              <div className="form-group" style={{ marginBottom: 0 }}>
+              <div className="form-group" style={{ marginBottom: 0 }} data-campo-error-propio="true">
                 <label htmlFor="mp-cantidad">Cantidad real <span className="mn-req">*</span></label>
                 <input
                   id="mp-cantidad"
@@ -553,7 +552,7 @@ export default function MateriaPrimaAdmin() {
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
-              <div className="form-group" style={{ marginBottom: 0 }}>
+              <div className="form-group" style={{ marginBottom: 0 }} data-campo-error-propio="true">
                 <label htmlFor="mp-precio">Precio <span className="mn-req">*</span></label>
                 <div style={{ position: 'relative' }}>
                   <span style={{ ...adornoBase, left: 14 }}>$</span>
@@ -572,7 +571,7 @@ export default function MateriaPrimaAdmin() {
                 </div>
                 {msgCampo('precio')}
               </div>
-              <div className="form-group" style={{ marginBottom: 0 }}>
+              <div className="form-group" style={{ marginBottom: 0 }} data-campo-error-propio="true">
                 <label>Proveedor <span className="mn-req">*</span></label>
                 <SelectOscuro
                   searchable
@@ -590,7 +589,7 @@ export default function MateriaPrimaAdmin() {
             </div>
 
             {Number(form.cantidad) !== cantidadOriginal && (
-              <div className="form-group" style={{ marginBottom: 14 }}>
+              <div className="form-group" style={{ marginBottom: 14 }} data-campo-error-propio="true">
                 <label>
                   Motivo del ajuste <span style={{ opacity: 0.6, fontWeight: 500 }}>(opcional)</span>
                   {' '}· antes: {cantidadOriginal.toLocaleString('es-CO')}, ahora: {(Number(form.cantidad) || 0).toLocaleString('es-CO')}

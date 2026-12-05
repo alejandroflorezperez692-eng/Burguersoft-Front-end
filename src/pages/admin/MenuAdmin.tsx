@@ -7,10 +7,12 @@ import '../../styles/nu-admin.css';
 import { useEscape } from '../../hooks/useEscape';
 import { useAuth } from '../../hooks/useAuth';
 import { normalizarRol } from '../../utils/roles';
+import { validarCamposVisibles } from '../../utils/validarCampos';
 import { mensajeError as mensajeErrorBase } from '../../utils/errores';
 import { categoriaSinExtras } from '../../utils/categorias';
 import SelectOscuro from '../../components/SelectOscuro';
 import Boton from '../../components/Boton';
+import MensajeError from '../../components/MensajeError';
 import { Check as CheckIcon, Plus as PlusIcon, Power as PowerIcon, Save as SaveIcon, Upload as UploadIcon, X as XIcon } from 'lucide-react';
 import DataTable, { type DataTableColumn } from '../../components/DataTable';
 
@@ -466,6 +468,7 @@ export default function MenuAdmin() {
   const guardar = async (e: FormEvent) => {
     e.preventDefault();
     setIntentado(true);
+    if (!validarCamposVisibles()) return;
     if (!nombreValido) {
       showToast('El nombre debe tener entre 2 y 40 caracteres y no puede incluir < o >', true);
       return;
@@ -568,7 +571,7 @@ export default function MenuAdmin() {
                       setForm((f) => ({ ...f, valor: e.target.value.replace(/\D/g, '').slice(0, 9) }))
                     } />
                 </div>
-                <div className="mn-field">
+                <div className="mn-field" data-campo-error-propio="true">
                   <label htmlFor="mn-categoria">Categoría <span className="mn-req">*</span></label>
                   <MnFormSelect
                     id="mn-categoria"
@@ -581,8 +584,9 @@ export default function MenuAdmin() {
                       ...CATEGORIAS.map((categoria) => ({ value: categoria, label: catLabel(categoria) })),
                     ]}
                   />
+                  {intentado && errores.categoria && <MensajeError>Selecciona una categoría.</MensajeError>}
                 </div>
-                <div className="mn-field">
+                <div className="mn-field" data-campo-error-propio="true">
                   <label htmlFor="mn-estado">Estado <span className="mn-req">*</span></label>
                   <MnFormSelect
                     id="mn-estado"
@@ -596,6 +600,7 @@ export default function MenuAdmin() {
                       { value: 'Agotado', label: 'Agotado' },
                     ]}
                   />
+                  {intentado && errores.estado && <MensajeError>Selecciona un estado.</MensajeError>}
                 </div>
               </div>
 
@@ -758,9 +763,9 @@ export default function MenuAdmin() {
             </div>
 
             <div className="mn-form-right">
-              <div className="mn-field">
+              <div className="mn-field" data-campo-error-propio="true">
                 <label>Imagen del producto {!editId && <span className="mn-req">*</span>}</label>
-                <div className={`mn-upload${preview ? ' has-img' : ''}`} style={rojo(errores.imagen)} onClick={() => fileRef.current?.click()}>
+                <div className={`mn-upload${preview ? ' has-img' : ''}${intentado && errores.imagen ? ' campo-error' : ''}`} style={rojo(errores.imagen)} onClick={() => fileRef.current?.click()}>
                   {preview ? (
                     <img className="mn-upload-img" src={preview} alt="Vista previa" />
                   ) : (
@@ -785,6 +790,7 @@ export default function MenuAdmin() {
                   </button>
                 </div>
                 <input ref={fileRef} className="mn-file-input" type="file" accept="image/*" onChange={elegirArchivo} />
+                {intentado && errores.imagen && <MensajeError>Selecciona una imagen para el producto.</MensajeError>}
               </div>
             </div>
 

@@ -9,6 +9,7 @@ import { useEscape } from '../../hooks/useEscape';
 import { mensajeError } from '../../utils/errores';
 import ComprasSugeridas, { type ItemSugerido } from '../../components/ComprasSugeridas';
 import SelectOscuro from '../../components/SelectOscuro';
+import MensajeError from '../../components/MensajeError';
 import { useAuth } from '../../hooks/useAuth';
 import { normalizarRol } from '../../utils/roles';
 import { esFechaValida } from '../../utils/validacion';
@@ -820,7 +821,7 @@ const load = () => {
 
   const msgCampo = (campo: string) =>
     intentado && errMap[campo]
-      ? <small style={{ color: 'var(--danger)', fontSize: 12, fontWeight: 600, marginTop: 4, display: 'block' }}>{errMap[campo]}</small>
+      ? <MensajeError>{errMap[campo]}</MensajeError>
       : null;
 
   const validar = (): boolean => {
@@ -1232,7 +1233,7 @@ const load = () => {
             <span style={{ color: pasoCompra === 2 ? 'var(--brand)' : 'var(--text-400)' }}>2. Insumos</span>
           </div>
           <div style={{ display: pasoCompra === 1 ? 'grid' : 'none', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
-          <div className="form-group" data-invalido={inv('metodo')}>
+          <div className="form-group" data-invalido={inv('metodo')} data-campo-error-propio="true">
             <label>Método de pago <span className="mn-req">*</span></label>
             <SelectOscuro value={metodoPago} style={rojo(!metodoPago)} onChange={(e) => setMetodoPago(e.target.value)}>
               <option value="">Seleccionar...</option>
@@ -1269,6 +1270,7 @@ const load = () => {
               style={{
                 gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
                 gap: 14,
+                alignItems: 'start',
                 padding: '38px 16px 16px',
                 marginBottom: 16,
                 border: '1px solid var(--border)',
@@ -1278,7 +1280,7 @@ const load = () => {
               }}
             >
               <div className="form-group" style={{ marginBottom: 0 }}>
-                <label>Insumo (elige o crea uno nuevo) <span className="mn-req">*</span></label>
+                <label>Insumo <span className="mn-req">*</span></label>
                 <SelectOscuro searchable searchPlaceholder="Buscar insumo…" value={l.materia_prima_id ?? '__nuevo__'} onChange={(e) => updateLinea(i, 'materia_prima_id', e.target.value === '__nuevo__' ? null : Number(e.target.value))}>
                   <option value="__nuevo__">+ Nuevo insumo</option>
                   {materias.filter((m) => m.estado !== 'Inactivo' || m.id === l.materia_prima_id).map((m) => <option key={m.id} value={m.id}>{m.nombre}</option>)}
@@ -1287,7 +1289,7 @@ const load = () => {
 
               {l.materia_prima_id === null && (
                 <>
-                  <div className="form-group" style={{ marginBottom: 0 }} data-invalido={inv(`nombre-${i}`)}>
+                  <div className="form-group" style={{ marginBottom: 0 }} data-invalido={inv(`nombre-${i}`)} data-campo-error-propio="true">
                     <label>Nombre del insumo <span className="mn-req">*</span></label>
                     <input value={l.nombre_nuevo} style={rojo(errLinea(l).nombre)} required maxLength={50} onChange={(e) => updateLinea(i, 'nombre_nuevo', e.target.value.slice(0, 50))} />
                     {msgCampo(`nombre-${i}`)}
@@ -1314,16 +1316,17 @@ const load = () => {
                 </div>
               )}
 
-              <div className="form-group" style={{ marginBottom: 0 }} data-invalido={inv(`cantidad-${i}`)}>
+              <div className="form-group" style={{ marginBottom: 0 }} data-invalido={inv(`cantidad-${i}`)} data-campo-error-propio="true">
                 <label>Cantidad <span className="mn-req">*</span></label>
                 <input type="number" min="0.01" max="99999999" step="0.01" inputMode="decimal" required value={l.cantidad} style={rojo(errLinea(l).cantidad)} onChange={(e) => updateLinea(i, 'cantidad', e.target.value)} />
                 {msgCampo(`cantidad-${i}`)}
               </div>
 
               {l.materia_prima_id === null && (
-                <div className="form-group" style={{ marginBottom: 0 }} data-invalido={inv(`unidad-${i}`)}>
+                <div className="form-group" style={{ marginBottom: 0 }} data-invalido={inv(`unidad-${i}`)} data-campo-error-propio="true">
                   <label>Unidad <span className="mn-req">*</span></label>
                   <Desplegable className="compras-filter-dropdown" value={l.unidad_medida} error={intentado && errLinea(l).unidad} onChange={(v) => updateLinea(i, 'unidad_medida', v)} opciones={UNIDADES} />
+                  {msgCampo(`unidad-${i}`)}
                 </div>
               )}
 
@@ -1337,13 +1340,13 @@ const load = () => {
                 </div>
               )}
 
-              <div className="form-group" style={{ marginBottom: 0 }} data-invalido={inv(`precio-${i}`)}>
+              <div className="form-group" style={{ marginBottom: 0 }} data-invalido={inv(`precio-${i}`)} data-campo-error-propio="true">
                 <label>Precio total <span className="mn-req">*</span></label>
                 <input type="text" inputMode="numeric" required maxLength={12} placeholder="$ 0" style={rojo(errLinea(l).precio)} value={miles(l.precio_unitario)} onChange={(e) => updateLinea(i, 'precio_unitario', soloDigitos(e.target.value))} />
                 {msgCampo(`precio-${i}`)}
               </div>
 
-              <div className="form-group" style={{ marginBottom: 0 }} data-invalido={inv(`marca-${i}`)}>
+              <div className="form-group" style={{ marginBottom: 0 }} data-invalido={inv(`marca-${i}`)} data-campo-error-propio="true">
                 <label>Proveedor <span className="mn-req">*</span></label>
                 <SelectOscuro searchable searchPlaceholder="Buscar proveedor…" value={l.marca_id} style={rojo(errLinea(l).marca)} onChange={(e) => updateLinea(i, 'marca_id', Number(e.target.value))}>
                   <option value={0}>Seleccionar...</option>

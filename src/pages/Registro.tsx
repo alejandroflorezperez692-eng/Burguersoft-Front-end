@@ -14,8 +14,10 @@ import {
 import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../components/Toast';
 import { mensajeError } from '../utils/errores';
+import { validarCamposVisibles } from '../utils/validarCampos';
 import { UserPlus as UserPlusIcon } from 'lucide-react';
 import SelectBuscable from '../components/SelectBuscable';
+import MensajeError from '../components/MensajeError';
 import CaptchaLocal, { type CaptchaLocalRef } from '../components/CaptchaLocal';
 
 
@@ -52,6 +54,7 @@ export default function Registro() {
   const [mostrarConfirmPassword, setMostrarConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [modalAbierto, setModalAbierto] = useState(false);
+  const [intentado, setIntentado] = useState(false);
   const [aceptaTerminos, setAceptaTerminos] = useState(false);
   const captchaRef = useRef<CaptchaLocalRef>(null);
   const [captcha, setCaptcha] = useState({ id: '', respuesta: '' });
@@ -80,8 +83,17 @@ export default function Registro() {
         : 'rojo';
   const porcentajeBarra = (requisitosCumplidos / requisitos.length) * 100;
 
+  const errorNombre = !nombre.trim() || nombre.trim().length < 2;
+  const errorApellido = !apellido.trim() || apellido.trim().length < 2;
+  const errorTipoDocumento = !tipoDocumento;
+  const errorDocumento = validarNumeroDocumento(tipoDocumento, numeroDocumento);
+  const errorCorreo = !correo.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.trim());
+  const errorTerminos = !aceptaTerminos;
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setIntentado(true);
+    validarCamposVisibles();
 
     if (!nombre.trim() || nombre.trim().length < 2) {
       showToast('Ingresa un nombre válido (solo letras, mínimo 2 caracteres).', true);
@@ -95,7 +107,6 @@ export default function Registro() {
       showToast('Selecciona el tipo de documento.', true);
       return;
     }
-    const errorDocumento = validarNumeroDocumento(tipoDocumento, numeroDocumento);
     if (errorDocumento) {
       showToast(errorDocumento, true);
       return;
@@ -165,7 +176,7 @@ export default function Registro() {
           </p>
 
           <div className="fila">
-            <div className="campo">
+            <div className="campo" data-campo-error-propio="true">
               <label htmlFor="nombre">Nombre<span className="required-marker">*</span></label>
               <input
                 type="text"
@@ -185,8 +196,11 @@ export default function Registro() {
                 maxLength={40}
                 required
               />
+              {intentado && errorNombre && (
+                <MensajeError>Ingresa un nombre válido (solo letras, mínimo 2 caracteres).</MensajeError>
+              )}
             </div>
-            <div className="campo">
+            <div className="campo" data-campo-error-propio="true">
               <label htmlFor="apellido">Apellido<span className="required-marker">*</span></label>
               <input
                 type="text"
@@ -206,11 +220,14 @@ export default function Registro() {
                 maxLength={40}
                 required
               />
+              {intentado && errorApellido && (
+                <MensajeError>Ingresa un apellido válido (solo letras, mínimo 2 caracteres).</MensajeError>
+              )}
             </div>
           </div>
 
           <div className="fila">
-            <div className="campo">
+            <div className="campo" data-campo-error-propio="true">
               <SelectBuscable
                 value={tipoDocumento}
                 onChange={(valor) => {
@@ -222,9 +239,13 @@ export default function Registro() {
                 placeholder="Seleccione tipo de documento"
                 label="Tipo de documento"
                 requerido
+                clase={intentado && errorTipoDocumento ? 'campo-error' : ''}
               />
+              {intentado && errorTipoDocumento && (
+                <MensajeError>Selecciona el tipo de documento.</MensajeError>
+              )}
             </div>
-            <div className="campo">
+            <div className="campo" data-campo-error-propio="true">
               <label htmlFor="numeroDocumento">Número de documento<span className="required-marker">*</span></label>
               <input
                 type="text"
@@ -247,11 +268,12 @@ export default function Registro() {
                 autoComplete="off"
                 required
               />
+              {intentado && errorDocumento && <MensajeError>{errorDocumento}</MensajeError>}
             </div>
           </div>
 
           <div className="fila">
-            <div className="campo">
+            <div className="campo" data-campo-error-propio="true">
               <label htmlFor="correo">Correo<span className="required-marker">*</span></label>
               <input
                 type="email"
@@ -265,11 +287,14 @@ export default function Registro() {
                 maxLength={100}
                 title="Ingrese un correo electrónico válido"
               />
+              {intentado && errorCorreo && (
+                <MensajeError>Ingresa un correo electrónico válido.</MensajeError>
+              )}
             </div>
           </div>
 
           <div className="fila">
-            <div className="campo">
+            <div className="campo" data-campo-error-propio="true">
               <label htmlFor="password">Contraseña<span className="required-marker">*</span></label>
               <div className="campo-password">
                 <input
@@ -322,11 +347,15 @@ export default function Registro() {
                   </li>
                 ))}
               </ul>
+              {intentado && !password && <MensajeError>Escribe una contraseña.</MensajeError>}
+              {intentado && password && !cumpleRequisitos && (
+                <MensajeError>La contraseña no cumple los requisitos de seguridad.</MensajeError>
+              )}
             </div>
           </div>
 
           <div className="fila">
-            <div className="campo">
+            <div className="campo" data-campo-error-propio="true">
               <label htmlFor="confirmPassword">Confirmar Contraseña<span className="required-marker">*</span></label>
               <div className="campo-password">
                 <input
@@ -353,7 +382,8 @@ export default function Registro() {
                   {mostrarConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
-              {confirmPassword && confirmPassword !== password && <p className="pwd-nomatch" style={{ fontSize: 12, marginTop: 5 }}>Las contraseñas no coinciden.</p>}
+              {intentado && !confirmPassword && <MensajeError>Confirma tu contraseña.</MensajeError>}
+              {confirmPassword && confirmPassword !== password && <MensajeError>Las contraseñas no coinciden.</MensajeError>}
               {confirmPassword && confirmPassword === password && password && <p className="pwd-match" style={{ fontSize: 12, marginTop: 5 }}>✓ Coinciden</p>}
             </div>
           </div>
@@ -373,6 +403,9 @@ export default function Registro() {
               {' '}y autorizo el tratamiento de mis datos personales.
             </label>
           </div>
+          {intentado && errorTerminos && (
+            <MensajeError>Debes aceptar los Términos y Condiciones para continuar.</MensajeError>
+          )}
 
           <CaptchaLocal
             ref={captchaRef}

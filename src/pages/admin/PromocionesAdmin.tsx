@@ -10,7 +10,9 @@ import { useEscape } from '../../hooks/useEscape';
 import { useAuth } from '../../hooks/useAuth';
 import { normalizarRol } from '../../utils/roles';
 import { mensajeError as mensajeErrorBase } from '../../utils/errores';
+import { validarCamposVisibles } from '../../utils/validarCampos';
 import Boton from '../../components/Boton';
+import MensajeError from '../../components/MensajeError';
 import { Plus as PlusIcon, RefreshCw as RefreshCwIcon, RotateCcw as RotateCcwIcon, Save as SaveIcon, Upload as UploadIcon, X as XIcon } from 'lucide-react';
 
 interface Producto {
@@ -634,6 +636,7 @@ const cargar = useCallback(async () => {
     productos: seleccion.length === 0,
     precio: precioForm <= 0 || precioForm > 999999999,
     fechas: !!errorFechas,
+    imagen: !preview,
   };
 
   const rojo = (malo: boolean): CSSProperties | undefined =>
@@ -644,6 +647,7 @@ const cargar = useCallback(async () => {
   const guardar = async (e: FormEvent) => {
     e.preventDefault();
     setIntentado(true);
+    if (!validarCamposVisibles()) return;
     if (form.nombre.trim().length < 2 || form.nombre.trim().length > 100 || /[<>]/.test(form.nombre)) {
       showToast('El nombre debe tener entre 2 y 100 caracteres y no puede incluir < o >', true);
       return;
@@ -653,6 +657,7 @@ const cargar = useCallback(async () => {
     if (form.descripcion.length > 255) { showToast('La descripción no puede superar los 255 caracteres', true); return; }
     if (!form.estado) { showToast('Selecciona un estado para la promoción', true); return; }
     if (errorFechas) { showToast(errorFechas, true); return; }
+    if (!preview) { showToast('Selecciona una imagen para la promoción', true); return; }
 
     const fd = new FormData();
     fd.append('nombre', form.nombre.trim());
@@ -738,6 +743,7 @@ const cargar = useCallback(async () => {
                     })
                   )}
                 </div>
+                {intentado && errores.productos && <MensajeError>Selecciona al menos un producto para el combo.</MensajeError>}
               </div>
 
               <div className="mn-row-3">
@@ -807,8 +813,8 @@ const cargar = useCallback(async () => {
                 </div>
               </div>
 
-              {errorFechas && (
-                <div className="pm-hint"><strong className="pm-warn">{errorFechas}</strong></div>
+              {intentado && errorFechas && (
+                <MensajeError>{errorFechas}</MensajeError>
               )}
 
               <div className="mn-field">
@@ -826,9 +832,9 @@ const cargar = useCallback(async () => {
             </div>
 
             <div className="mn-form-right">
-              <div className="mn-field">
-                <label>Imagen de la promoción</label>
-                <div className={`mn-upload${preview ? ' has-img' : ''}`} onClick={() => fileRef.current?.click()}>
+              <div className="mn-field" data-campo-error-propio="true">
+                <label>Imagen de la promoción <span className="mn-req">*</span></label>
+                <div className={`mn-upload${preview ? ' has-img' : ''}${intentado && errores.imagen ? ' campo-error' : ''}`} style={rojo(errores.imagen)} onClick={() => fileRef.current?.click()}>
                   {preview ? (
                     <img className="mn-upload-img" src={preview} alt="Vista previa" />
                   ) : (
@@ -853,6 +859,7 @@ const cargar = useCallback(async () => {
                   </button>
                 </div>
                 <input ref={fileRef} className="mn-file-input" type="file" accept="image/*" onChange={elegirArchivo} />
+                {intentado && errores.imagen && <MensajeError>Selecciona una imagen para la promoción.</MensajeError>}
               </div>
             </div>
 
