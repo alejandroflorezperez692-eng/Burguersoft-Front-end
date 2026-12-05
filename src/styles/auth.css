@@ -2363,3 +2363,35 @@ html body:not(.acc-enlaces) a.btn-secundario:not(#__nunca__):hover,
 html body:not(.acc-enlaces) a.btn-secundario:not(#__nunca__):focus-visible {
   text-decoration-line: none !important;
 }
+
+/* Registro: línea divisoria entre el título y el formulario (igual que en Iniciar sesión) */
+#registroForm .contenedor-registro .encabezado {
+  border-bottom: 2px solid var(--color-primario) !important;
+  margin-bottom: 0;
+}
+
+/* Registro: subir el bloque desde "Coinciden" hacia abajo */
+#registroForm .contenedor-registro .pwd-match,
+#registroForm .contenedor-registro .pwd-nomatch {
+  margin-top: 2px !important;
+}
+
+/* Checkbox de términos */
+#registroForm .contenedor-registro > div:has(#aceptaTerminos) {
+  margin-top: 6px !important;
+}
+
+/* Captcha */
+#registroForm .contenedor-registro > div:has(> .cpt-root) {
+  margin: 8px 0 !important;
+}
+
+/* Botón registrarse */
+#registroForm .boton-registro {
+  margin-top: 14px;
+}
+
+/* Espacio inferior de la tarjeta */
+#registroForm .contenedor-registro {
+  padding-bottom: 24px;
+}
