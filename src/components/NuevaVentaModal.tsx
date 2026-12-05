@@ -260,17 +260,31 @@ export default function NuevaVentaModal({ abierto, onClose, onCreada, mesaInicia
   const guardar = () => {
     if (!validarCamposVisibles()) return;
     if (enviando) return;
+    if (!metodoPago) return alertar('Elige el método de pago.');
+    if (!tipoEntrega) return alertar('Elige el tipo de entrega.');
     const clienteLimpio = limpiarTexto(cliente);
-    if (clienteLimpio && (clienteLimpio.length < 2 || /[<>]/.test(clienteLimpio))) {
-      return alertar('Escribe un nombre de cliente válido (mínimo 2 caracteres).');
+    if (clienteLimpio && (clienteLimpio.length < 2 || clienteLimpio.length > 150 || /[<>]/.test(clienteLimpio))) {
+      return alertar('Escribe un nombre de cliente válido (entre 2 y 150 caracteres).');
     }
-    if (tipoEntrega === 'Consumir' && !mesa) return alertar('Elige la mesa');
+    if (tipoEntrega === 'Consumir') {
+      const numeroMesa = Number(mesa);
+      if (!Number.isInteger(numeroMesa) || numeroMesa < 1 || numeroMesa > 99) {
+        return alertar('Elige una mesa válida (entre 1 y 99).');
+      }
+    }
     if (tipoEntrega === 'Domicilio') {
-      if (!direccion.trim()) return alertar('Escribe la dirección de entrega');
-      if (!recibeNombre.trim()) return alertar('Escribe el nombre de quien recibe');
+      const dir = limpiarTexto(direccion);
+      if (dir.length < 5) return alertar('La dirección debe tener al menos 5 caracteres.');
+      if (dir.length > 255) return alertar('La dirección no puede superar los 255 caracteres.');
+      const recibe = limpiarTexto(recibeNombre);
+      if (recibe.length < 3) return alertar('El nombre de quien recibe debe tener al menos 3 caracteres.');
+      if (recibe.length > 150) return alertar('El nombre de quien recibe no puede superar los 150 caracteres.');
       if (!telefonoMovilValido(telefono)) return alertar('El teléfono de quien recibe debe tener 10 dígitos y empezar por 3.');
     }
     if (lineas.length === 0) return alertar('Agrega al menos un producto');
+    if (limpiarTexto(notas).length > 255) {
+      return alertar('Las notas no pueden superar los 255 caracteres.');
+    }
 
     const notasFinal = [
       tipoEntrega === 'Domicilio' ? `Dirección: ${limpiarTexto(direccion)}` : '',

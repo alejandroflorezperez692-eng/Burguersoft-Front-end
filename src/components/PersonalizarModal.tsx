@@ -33,6 +33,7 @@ export default function PersonalizarModal({
   const [nota, setNota] = useState('');
   const [cantidad, setCantidad] = useState(1);
   const [extras, setExtras] = useState<Record<number, number>>({});
+  const [aviso, setAviso] = useState<string | null>(null);
   
   const todas = item.adiciones ?? [];
   const adiciones = todas.filter((a) => a.tipo !== 'quitar');
@@ -58,6 +59,16 @@ export default function PersonalizarModal({
     setExtras((prev) => ({ ...prev, [id]: Math.min(10, Math.max(0, (prev[id] ?? 0) + delta)) }));
 
   const confirmar = () => {
+    const notaLimpia = nota.trim();
+    if (notaLimpia.length > 120) {
+      setAviso('La nota no puede superar los 120 caracteres.');
+      return;
+    }
+    if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 20) {
+      setAviso('La cantidad debe estar entre 1 y 20.');
+      return;
+    }
+    setAviso(null);
     agregar({
       id: item.id,
       nombre: item.nombre,
@@ -65,7 +76,7 @@ export default function PersonalizarModal({
       imagen: item.imagen,
       sin,
       extras: extrasSel,
-      nota: nota.trim(),
+      nota: notaLimpia,
       cantidad,
     });
     onClose();
@@ -202,6 +213,12 @@ export default function PersonalizarModal({
             )}
           </div>
         </div>
+
+        {aviso && (
+          <p role="alert" style={{ color: 'var(--danger)', fontSize: 12, fontWeight: 600, margin: '0 0 8px' }}>
+            {aviso}
+          </p>
+        )}
 
         <div className="pers-pie">
           <div className="pers-qty">

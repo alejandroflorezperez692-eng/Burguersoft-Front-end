@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { validarCamposVisibles } from '../../utils/validarCampos';
 import type { CSSProperties } from 'react';
 import apiClient from '../../api/client';
 import AdminLoading from '../../components/AdminLoading';
@@ -769,10 +768,14 @@ const load = () => {
       : undefined;
 
   const errLinea = (l: Linea) => ({
-    nombre: l.materia_prima_id === null && !l.nombre_nuevo.trim(),
-    cantidad: !(Number(l.cantidad) > 0),
+    nombre: l.materia_prima_id === null && (
+      !l.nombre_nuevo.trim()
+      || l.nombre_nuevo.trim().length > 50
+      || /[<>]/.test(l.nombre_nuevo)
+    ),
+    cantidad: !(Number(l.cantidad) > 0 && Number(l.cantidad) <= 99999999),
     unidad: l.materia_prima_id === null && !l.unidad_medida.trim(),
-    precio: !(Number(l.precio_unitario) > 0),
+    precio: !(Number(l.precio_unitario) > 0 && Number(l.precio_unitario) <= 999999999),
     marca: !l.marca_id,
   });
 
@@ -796,15 +799,15 @@ const load = () => {
           msg,
           toast: lineas.length > 1 ? `${nombreLinea(l, i)}: ${toast}` : `${toast.charAt(0).toUpperCase()}${toast.slice(1)}`,
         });
-      if (e.nombre) add('nombre', 'Falta el nombre del insumo', 'falta escribir el nombre del insumo nuevo');
+      if (e.nombre) add('nombre', 'El nombre no es válido', 'el nombre del insumo nuevo debe tener entre 1 y 50 caracteres y no puede incluir < o >');
       if (e.cantidad) {
         if (l.cantidad.trim() === '') add('cantidad', 'Falta la cantidad', 'falta escribir la cantidad');
-        else add('cantidad', 'Debe ser mayor a 0', `la cantidad es ${l.cantidad} y debe ser mayor a 0`);
+        else add('cantidad', 'Cantidad fuera de rango', `la cantidad debe estar entre 0.01 y 99.999.999`);
       }
       if (e.unidad) add('unidad', 'Falta elegir la unidad', 'falta elegir la unidad de medida (Kg, Litros, Unidades...)');
       if (e.precio) {
         if (l.precio_unitario.trim() === '') add('precio', 'Falta el precio total', 'falta escribir el precio total');
-        else add('precio', 'Debe ser mayor a $0', 'el precio total debe ser mayor a $0');
+        else add('precio', 'Precio fuera de rango', 'el precio total debe estar entre $1 y $999.999.999');
       }
       if (e.marca) add('marca', 'Falta elegir el proveedor', 'falta elegir el proveedor');
     });
@@ -921,7 +924,8 @@ const load = () => {
   guardarBorradorRef.current = guardarBorrador;
 
   const registrar = () => {
-    if (!validarCamposVisibles()) return;
+    setIntentado(true);
+    if (!validar()) return;
     if (guardando) return;
     setConfirmando(false);
     setGuardando(true);
@@ -1136,7 +1140,12 @@ const load = () => {
             onChange={(e) => {
               const f = e.target.files?.[0];
               if (f) {
-                if (f.size > 8 * 1024 * 1024) {
+                const tiposPermitidos = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+                if (!tiposPermitidos.includes(f.type)) {
+                  showToast('La factura debe ser una imagen JPG, PNG, WEBP o un PDF.', true);
+                } else if (f.size === 0) {
+                  showToast('El archivo de la factura está vacío.', true);
+                } else if (f.size > 8 * 1024 * 1024) {
                   showToast('El archivo no puede superar los 8 MB.', true);
                 } else {
                   escanear(f);

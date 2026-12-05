@@ -202,7 +202,10 @@ const load = async (silencioso = false) => {
 
   const guardar = async () => {
     if (!validarCamposVisibles()) return;
-    if (!sel) return;
+    if (!sel) {
+      showToast('No se seleccionó ningún usuario para actualizar.', true);
+      return;
+    }
     setIntentado(true);
     if (errs.length > 0) {
       const resto = errs.length - 1;

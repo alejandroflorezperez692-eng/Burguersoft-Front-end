@@ -4884,7 +4884,7 @@ body:not(.dark-mode) .menu-usuario .menu-usuario-salir:focus-visible {
 }
 body:not(.dark-mode) .menu-usuario .menu-usuario-salir:hover img,
 body:not(.dark-mode) .menu-usuario .menu-usuario-salir:focus-visible img {
-  filter: brightness(0) invert(1);
+  filter: brightness(0) invert(1) !important;
 }
 
 /* MODO CLARO · las notificaciones conservan el fondo blanco incluso al pasar el cursor. */

@@ -630,7 +630,7 @@ const cargar = useCallback(async () => {
 
   
   const errores = {
-    nombre: form.nombre.trim().length < 2,
+    nombre: form.nombre.trim().length < 2 || form.nombre.trim().length > 100 || /[<>]/.test(form.nombre),
     productos: seleccion.length === 0,
     precio: precioForm <= 0 || precioForm > 999999999,
     fechas: !!errorFechas,
@@ -644,10 +644,14 @@ const cargar = useCallback(async () => {
   const guardar = async (e: FormEvent) => {
     e.preventDefault();
     setIntentado(true);
-    if (form.nombre.trim().length < 2) { showToast('El nombre debe tener al menos 2 caracteres', true); return; }
+    if (form.nombre.trim().length < 2 || form.nombre.trim().length > 100 || /[<>]/.test(form.nombre)) {
+      showToast('El nombre debe tener entre 2 y 100 caracteres y no puede incluir < o >', true);
+      return;
+    }
     if (seleccion.length === 0) { showToast('Selecciona al menos un producto', true); return; }
     if (precioForm <= 0 || precioForm > 999999999) { showToast('Ingresa un precio entre $1 y $999.999.999', true); return; }
     if (form.descripcion.length > 255) { showToast('La descripción no puede superar los 255 caracteres', true); return; }
+    if (!form.estado) { showToast('Selecciona un estado para la promoción', true); return; }
     if (errorFechas) { showToast(errorFechas, true); return; }
 
     const fd = new FormData();

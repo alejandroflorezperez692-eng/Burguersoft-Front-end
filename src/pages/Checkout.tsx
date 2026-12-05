@@ -20,6 +20,7 @@ import { nuevaClaveIdempotencia } from '../utils/idempotencia';
 import { esPagoElectronico } from '../utils/pagos';
 import { comprimirImagen } from '../utils/comprimirImagen';
 import { telefonoMovilValido } from '../utils/perfil';
+import { esEmail } from '../utils/validacion';
 import { cargaFinalizada, cargaIniciada } from '../utils/cargaGlobal';
 import AdminLoading from '../components/AdminLoading';
 import Boton from '../components/Boton';
@@ -550,11 +551,18 @@ export default function Checkout() {
 
   const validar = (): string | null => {
     if (items.length === 0) return 'Tu carrito está vacío.';
-    if (requiereDireccion && (!direccion.linea1.trim() || !direccion.barrio.trim())) {
-      return 'Completa la dirección de entrega (o usa el botón de ubicación actual).';
-    }
-    if (requiereDireccion && !recibeNombre.trim()) {
-      return 'Indica el nombre de quien recibe el pedido.';
+    if (requiereDireccion) {
+      const linea = direccion.linea1.trim();
+      const barrio = direccion.barrio.trim();
+      const recibe = recibeNombre.trim();
+      const referencia = direccion.referencia.trim();
+      if (linea.length < 5) return 'La dirección debe tener al menos 5 caracteres.';
+      if (linea.length > 120) return 'La dirección no puede superar los 120 caracteres.';
+      if (barrio.length < 3) return 'El barrio debe tener al menos 3 caracteres.';
+      if (barrio.length > 80) return 'El barrio no puede superar los 80 caracteres.';
+      if (recibe.length < 3) return 'El nombre de quien recibe debe tener al menos 3 caracteres.';
+      if (recibe.length > 150) return 'El nombre de quien recibe no puede superar los 150 caracteres.';
+      if (referencia.length > 255) return 'La referencia no puede superar los 255 caracteres.';
     }
     if (requiereDireccion && !recibeTelefono.trim()) {
       return 'Indica el teléfono de quien recibe el pedido.';
@@ -565,8 +573,17 @@ export default function Checkout() {
     if (tipoEntrega === 'En restaurante' && !mesaSel) {
       return 'Elige una mesa disponible para los pedidos en el restaurante.';
     }
-    if (!numeroDocumento || !nombre || !apellido || !correo) {
+    if (!numeroDocumento.trim() || !nombre.trim() || !apellido.trim() || !correo.trim()) {
       return 'Completa todos los datos de la compra.';
+    }
+    if (numeroDocumento.trim().length < 4) {
+      return 'El número de documento no es válido.';
+    }
+    if (nombre.trim().length < 2 || apellido.trim().length < 2) {
+      return 'El nombre y el apellido deben tener al menos 2 caracteres.';
+    }
+    if (!esEmail(correo)) {
+      return 'El correo de la cuenta no es válido. Actualízalo en tu perfil antes de comprar.';
     }
     if (!telefono.trim()) {
       return 'Tu cuenta no tiene un teléfono registrado. Actualízalo en tu perfil antes de comprar.';

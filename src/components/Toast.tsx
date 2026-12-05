@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { createPortal } from 'react-dom';
 import Boton from './Boton';
 import { Check as CheckIcon } from 'lucide-react';
+import { EVENTO_TOAST, type DetalleToast } from '../utils/notificacion';
 
 export type ToastPayload = { msg: string; error?: boolean; aviso?: boolean };
 
@@ -138,6 +139,16 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [confirmState]);
+
+  // Permite que utilidades que no son componentes React pidan un toast visible.
+  useEffect(() => {
+    const alNotificar = (e: Event) => {
+      const detalle = (e as CustomEvent<DetalleToast>).detail;
+      if (detalle?.msg) showToast(detalle.msg, detalle.error, detalle.aviso);
+    };
+    window.addEventListener(EVENTO_TOAST, alNotificar);
+    return () => window.removeEventListener(EVENTO_TOAST, alNotificar);
+  }, [showToast]);
 
   const value: ToastContextValue = { toast, showToast, confirmar };
 

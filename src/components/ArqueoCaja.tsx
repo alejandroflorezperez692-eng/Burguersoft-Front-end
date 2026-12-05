@@ -125,12 +125,21 @@ export default function ArqueoCaja() {
 
   const guardar = async () => {
     if (!validarCamposVisibles()) return;
-    if (contado === '' || Number(contado) < 0) {
-      showToast('Escribe el efectivo que contaste', true);
+    const baseNum = base === '' ? 0 : Number(base);
+    if (!Number.isFinite(baseNum) || baseNum < 0 || baseNum > 999999999) {
+      showToast('La base inicial debe ser un número entre $0 y $999.999.999', true);
       return;
     }
-    if (hayDiferencia && !obs.trim()) {
-      showToast('Hay una diferencia: escribe una observación', true);
+    if (contado === '' || !Number.isFinite(Number(contado)) || Number(contado) < 0 || Number(contado) > 999999999) {
+      showToast('Escribe el efectivo que contaste (un número entre $0 y $999.999.999)', true);
+      return;
+    }
+    if (hayDiferencia && obs.trim().length < 5) {
+      showToast('Hay una diferencia: escribe una observación de al menos 5 caracteres', true);
+      return;
+    }
+    if (obs.trim().length > 255) {
+      showToast('La observación no puede superar los 255 caracteres', true);
       return;
     }
     setGuardando(true);

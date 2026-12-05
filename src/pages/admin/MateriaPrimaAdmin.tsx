@@ -253,7 +253,10 @@ export default function MateriaPrimaAdmin() {
 
   const guardar = async () => {
     if (!validarCamposVisibles()) return;
-    if (!editId) return;
+    if (!editId) {
+      showToast('No se seleccionó ninguna materia prima para actualizar.', true);
+      return;
+    }
     setIntentado(true);
     if (errs.length > 0) {
       const resto = errs.length - 1;

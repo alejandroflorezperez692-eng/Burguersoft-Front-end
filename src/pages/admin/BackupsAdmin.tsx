@@ -192,6 +192,7 @@ export default function BackupsAdmin() {
   const [restoreSel, setRestoreSel] = useState<Backup | null>(null);
   const [restoreModo, setRestoreModo] = useState<ModoRestauracion>('replace');
   const [restorePass, setRestorePass] = useState('');
+  const [restoreConfirm, setRestoreConfirm] = useState('');
   const [verRestorePass, setVerRestorePass] = useState(false);
   const [restaurando, setRestaurando] = useState(false);
 
@@ -338,18 +339,26 @@ export default function BackupsAdmin() {
     setRestoreSel(b);
     setRestoreModo('replace');
     setRestorePass('');
+    setRestoreConfirm('');
     setVerRestorePass(false);
   };
 
   const confirmarRestaurar = async () => {
     if (!validarCamposVisibles()) return;
-    if (!restoreSel) return;
+    if (!restoreSel) {
+      showToast('No se seleccionó ninguna copia para restaurar.', true);
+      return;
+    }
     if (!restorePass.trim()) {
       showToast('Ingresa la contraseña de tu cuenta o la usada al crear la copia.', true);
       return;
     }
     if (restorePass.length < 6 || restorePass.length > 64) {
       showToast('La contraseña debe tener entre 6 y 64 caracteres.', true);
+      return;
+    }
+    if (restoreModo === 'replace' && restoreConfirm.trim().toUpperCase() !== 'REEMPLAZAR') {
+      showToast('Para reemplazar los datos escribe REEMPLAZAR en el campo de confirmación.', true);
       return;
     }
     setRestaurando(true);
@@ -859,6 +868,23 @@ export default function BackupsAdmin() {
               <label htmlFor="bk-pass-restaurar">Contraseña de tu cuenta o de la copia <span className="mn-req">*</span></label>
               {inputPassword('bk-pass-restaurar', restorePass, setRestorePass, verRestorePass, setVerRestorePass, confirmarRestaurar, 'Contraseña de tu cuenta o de la copia')}
             </div>
+
+            {restoreModo === 'replace' && (
+              <div className="form-group" style={{ marginBottom: 0 }}>
+                <label htmlFor="bk-confirmar-restaurar">
+                  Escribe <strong>REEMPLAZAR</strong> para confirmar <span className="mn-req">*</span>
+                </label>
+                <input
+                  id="bk-confirmar-restaurar"
+                  type="text"
+                  value={restoreConfirm}
+                  maxLength={20}
+                  autoComplete="off"
+                  placeholder="REEMPLAZAR"
+                  onChange={(e) => setRestoreConfirm(e.target.value)}
+                />
+              </div>
+            )}
 
             <div className="modal-actions">
               <Boton variante="cancelar" className="btn-cancel" onClick={() => setRestoreSel(null)} disabled={restaurando}>Cancelar</Boton>

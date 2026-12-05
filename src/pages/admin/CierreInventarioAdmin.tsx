@@ -324,6 +324,18 @@ export default function CierreInventarioAdmin() {
       showToast(`El conteo de ${invalido.nombre} debe ser un número entre 0 y 999.999.999.`);
       return;
     }
+    if (observacion.length > 120) {
+      showToast('La observación no puede superar los 120 caracteres.');
+      return;
+    }
+    const hayDiferencia = contados.some((f) => {
+      const valor = Number(conteos[f.id]);
+      return Math.abs(n(f.stock_esperado) - valor) >= 0.005;
+    });
+    if (hayDiferencia && observacion.trim().length < 5) {
+      showToast('Hay diferencias en el conteo: escribe una observación de al menos 5 caracteres.');
+      return;
+    }
     const sinContar = filas.length - contados.length;
     const aviso = sinContar > 0 ? ` Las ${sinContar} que no contaste quedan como están.` : '';
     if (!(await confirmar(`¿Guardar el cierre de ${contados.length} materias primas?${aviso}`, 'Sí, guardar'))) return;

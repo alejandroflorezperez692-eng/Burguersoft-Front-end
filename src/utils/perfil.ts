@@ -1,4 +1,5 @@
 import { TIPOS_DOCUMENTO, maxLenDocumento, validarNumeroDocumento as validarNumeroDoc } from './documentos';
+import { esNombre } from './validacion';
 
 export const tiposDoc = TIPOS_DOCUMENTO;
 
@@ -24,6 +25,12 @@ export function validarDatos(d: {
 }, opciones: { validarNumeroDocumento?: boolean } = {}): string | null {
   const validarNumeroDocumento = opciones.validarNumeroDocumento ?? true;
   if (!d.nombre.trim() || !d.apellido.trim()) return 'Nombre y apellido son obligatorios.';
+  if (!esNombre(d.nombre)) {
+    return 'El nombre debe tener al menos 2 letras y solo puede contener letras, espacios, apóstrofo, punto o guion.';
+  }
+  if (!esNombre(d.apellido)) {
+    return 'El apellido debe tener al menos 2 letras y solo puede contener letras, espacios, apóstrofo, punto o guion.';
+  }
   if (!d.tdoc) return 'Debes seleccionar un tipo de documento.';
   if (validarNumeroDocumento) {
     const errDoc = validarNumeroDoc(d.tdoc, d.ndoc);

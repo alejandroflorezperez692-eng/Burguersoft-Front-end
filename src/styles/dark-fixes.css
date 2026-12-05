@@ -369,8 +369,8 @@ body.dark-mode .menu-usuario .menu-usuario-item:focus-visible {
   color: #ffffff !important;
 }
 
-/* El icono de cerrar sesión pasa a blanco al pasar el cursor para que se vea sobre el naranja */
-body.dark-mode .menu-usuario .menu-usuario-salir:hover img {
+/* El icono de cerrar sesión pasa a blanco al pasar el cursor para mantener el contraste. */
+body.dark-mode .menu-usuario .menu-usuario-salir:is(:hover, :focus-visible) img {
   filter: brightness(0) invert(1) !important;
 }
 

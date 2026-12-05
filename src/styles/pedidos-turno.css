@@ -846,6 +846,22 @@ body.dark-mode .tv-col[data-estado] .tv-btn {
   box-shadow: 0 6px 16px -4px rgba(232, 130, 26, .45);
 }
 
+/* El estilo por estado no debe convertir el botón de rechazo en un botón sólido. */
+.tv-col[data-estado] .tv-btn-rechazar {
+  background: transparent !important;
+  color: var(--danger, #b42318) !important;
+  border: 1px solid var(--danger, #b42318);
+  box-shadow: none;
+}
+.tv-col[data-estado] .tv-btn-rechazar:hover:not(:disabled),
+.tv-col[data-estado] .tv-btn-rechazar:focus-visible:not(:disabled) {
+  background: rgba(180, 35, 24, .08) !important;
+  color: var(--danger, #b42318) !important;
+}
+.tv-col[data-estado] .tv-btn:not(.tv-btn-rechazar):hover:not(:disabled),
+.tv-col[data-estado] .tv-btn:not(.tv-btn-rechazar):focus-visible:not(:disabled) {
+  color: #ffffff;
+}
 
 body:not(.dark-mode) .tv-pill.activo {
   background: var(--brand);

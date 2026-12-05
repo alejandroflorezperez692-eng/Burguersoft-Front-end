@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { validarCamposVisibles } from '../../utils/validarCampos';
 import apiClient from '../../api/client';
 import { finalizarCargaVentas, iniciarCargaVentas } from '../../utils/cargaGlobal';
 import DataTable, { type DataTableColumn } from '../../components/DataTable';
@@ -577,20 +576,30 @@ const load = async () => {
       : undefined;
 
   const save = async () => {
-    if (!validarCamposVisibles()) return;
     if (guardando) return;
     setIntentado(true);
     if (sinNada) {
       alertar('Agrega al menos un producto o combo antes de guardar la venta.');
       return;
     }
-    if (tipoEntrega === 'Consumir' && !mesa) {
-      alertar('Elige la mesa para la venta en el restaurante.');
+    if (!metodoPago) {
+      alertar('Elige el método de pago.');
       return;
     }
+    if (!tipoEntrega) {
+      alertar('Elige el tipo de entrega.');
+      return;
+    }
+    if (tipoEntrega === 'Consumir') {
+      const numeroMesa = Number(mesa);
+      if (!Number.isInteger(numeroMesa) || numeroMesa < 1 || numeroMesa > 99) {
+        alertar('Elige una mesa válida (entre 1 y 99).');
+        return;
+      }
+    }
     const clienteLimpio = clienteNombre.trim();
-    if (clienteLimpio && (clienteLimpio.length < 2 || /[<>]/.test(clienteLimpio))) {
-      alertar('Escribe un nombre de cliente válido (mínimo 2 caracteres).');
+    if (clienteLimpio && (clienteLimpio.length < 2 || clienteLimpio.length > 150 || /[<>]/.test(clienteLimpio))) {
+      alertar('Escribe un nombre de cliente válido (entre 2 y 150 caracteres).');
       return;
     }
     if (notas.trim().length > 255) {
@@ -1457,7 +1466,6 @@ ${c.anuladas ? `<p class="nota">Canceladas / rechazadas: ${c.anuladas}</p>` : ''
                 max={999}
                 step={1}
                 inputMode="numeric"
-                required
                 value={cantidad}
                 onChange={(e) => setCantidad(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter') agregarAlCarrito(); }}
@@ -1496,7 +1504,6 @@ ${c.anuladas ? `<p class="nota">Canceladas / rechazadas: ${c.anuladas}</p>` : ''
                 max={999}
                 step={1}
                 inputMode="numeric"
-                required
                 value={cantidadCombo}
                 onChange={(e) => setCantidadCombo(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter') agregarCombo(); }}
