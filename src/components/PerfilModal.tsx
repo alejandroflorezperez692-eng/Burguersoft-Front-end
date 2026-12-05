@@ -335,8 +335,8 @@ export default function PerfilModal({ isOpen, onClose }: { isOpen: boolean; onCl
                     <input id="mp-pw-confirmar" type={mostrarConf ? 'text' : 'password'} value={confirmar} onChange={(e) => setConfirmar(e.target.value)} placeholder="Repite la contraseña" required minLength={8} maxLength={64} pattern="^(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}$" title="Mínimo 8 caracteres, una mayúscula, un número y un símbolo" />
                     <button type="button" className="mp-pw-toggle" data-tooltip={mostrarConf ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-label={mostrarConf ? 'Ocultar contraseña' : 'Mostrar contraseña'} title={mostrarConf ? 'Ocultar contraseña' : 'Mostrar contraseña'} onClick={() => setMostrarConf((v) => !v)}>{mostrarConf ? <EyeOff size={16} /> : <Eye size={16} />}</button>
                   </div>
-                  {confirmar && confirmar !== nueva && <p style={{ fontSize: 12, color: '#e63946', marginTop: 5 }}>Las contraseñas no coinciden.</p>}
-                  {confirmar && confirmar === nueva && nueva && <p style={{ fontSize: 12, color: '#2a9d48', marginTop: 5 }}>✓ Coinciden</p>}
+                  {confirmar && confirmar !== nueva && <p className="pwd-nomatch" style={{ fontSize: 12, marginTop: 5 }}>Las contraseñas no coinciden.</p>}
+                  {confirmar && confirmar === nueva && nueva && <p className="pwd-match" style={{ fontSize: 12, marginTop: 5 }}>✓ Coinciden</p>}
                 </div>
               </div>
               <div className="mp-actions">

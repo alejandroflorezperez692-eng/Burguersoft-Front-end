@@ -53,6 +53,8 @@ const MAX_QUITAR = 10;
 const MAX_PRECIO_ADICION = 50000;
 type FilaAdicion = { id?: number; nombre: string; precio: string; tipo: 'adicion' | 'quitar' };
 const miles = (v: string) => (v === '' ? '' : Number(v).toLocaleString('es-CO'));
+/** Nombre de producto: sin números (se eliminan al escribir o pegar). */
+const sinNumeros = (v: string) => v.replace(/\d/g, '');
 
 function MnFormSelect({
   id,
@@ -422,7 +424,7 @@ export default function MenuAdmin() {
     setMostrarForm(false);
   };
 
-  const nombreValido = form.nombre.trim().length >= 2 && form.nombre.trim().length <= 40 && !/[<>]/.test(form.nombre);
+  const nombreValido = form.nombre.trim().length >= 2 && form.nombre.trim().length <= 40 && !/[<>]/.test(form.nombre) && !/\d/.test(form.nombre);
   const valorNum = Number(form.valor);
 
   const errores = {
@@ -470,7 +472,7 @@ export default function MenuAdmin() {
     setIntentado(true);
     if (!validarCamposVisibles()) return;
     if (!nombreValido) {
-      showToast('El nombre debe tener entre 2 y 40 caracteres y no puede incluir < o >', true);
+      showToast('El nombre debe tener entre 2 y 40 caracteres, sin números y sin < o >', true);
       return;
     }
     if (form.valor === '' || !Number.isFinite(valorNum) || valorNum < 1 || valorNum > 999999999) {
@@ -559,7 +561,11 @@ export default function MenuAdmin() {
               <div className="mn-field">
                 <label htmlFor="mn-nombre">Nombre <span className="mn-req">*</span></label>
                 <input id="mn-nombre" style={rojo(errores.nombre)} type="text" required minLength={2} maxLength={40} placeholder="Ej: Hamburguesa Especial"
-                  value={form.nombre} onChange={setCampo('nombre')} />
+                  value={form.nombre}
+                  onKeyDown={(e) => {
+                    if (e.key.length === 1 && /\d/.test(e.key)) e.preventDefault();
+                  }}
+                  onChange={(e) => setForm((f) => ({ ...f, nombre: sinNumeros(e.target.value) }))} />
               </div>
 
               <div className="mn-row-3">

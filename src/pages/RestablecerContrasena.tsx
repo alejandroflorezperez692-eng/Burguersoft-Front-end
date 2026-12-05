@@ -152,7 +152,6 @@ export default function RestablecerContrasena() {
               maxLength={64}
               pattern="^(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}$"
               title="Mínimo 8 caracteres, una mayúscula, un número y un símbolo"
-              style={confirm ? { borderColor: coinciden ? '#1e8e3e' : '#c8382a' } : undefined}
             />
             <button
               type="button"
@@ -166,9 +165,8 @@ export default function RestablecerContrasena() {
             </button>
           </div>
           {confirm && (
-            <p className="descripcion" style={{ color: coinciden ? '#1e8e3e' : '#c8382a', fontWeight: 700, marginBottom: 12 }}>
-              {coinciden ? <CheckCircle2 size={16} aria-hidden="true" /> : <XCircle size={16} aria-hidden="true" />}
-              {' '}{coinciden ? 'Las contraseñas coinciden' : 'Las contraseñas no coinciden'}
+            <p className={coinciden ? 'pwd-match' : 'pwd-nomatch'} style={{ fontSize: 12, marginTop: 5 }}>
+              {coinciden ? '✓ Coinciden' : 'Las contraseñas no coinciden.'}
             </p>
           )}
 

@@ -625,10 +625,6 @@ html body.dark-mode .requisito > span svg {
   height: 14px !important;
 }
 
-html body.dark-mode .requisito > span svg circle {
-  display: none !important;
-}
-
 html body.dark-mode .mp-tabs-container {
   background: #000000 !important;
   border-color: var(--brand) !important;

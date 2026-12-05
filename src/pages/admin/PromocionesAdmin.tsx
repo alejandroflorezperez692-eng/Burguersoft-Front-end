@@ -59,6 +59,8 @@ const emptyForm = {
 
 const num = (v: unknown): number => Number(v) || 0;
 const fmt = (n: number) => '$' + Math.round(n).toLocaleString('es-CO');
+/** Nombre de promoción: sin números (se eliminan al escribir o pegar). */
+const sinNumeros = (v: string) => v.replace(/\d/g, '');
 
 const toArray = <T,>(v: unknown): T[] =>
   Array.isArray(v) ? (v as T[]) : ((v as { data?: T[] })?.data ?? []);
@@ -549,10 +551,6 @@ const cargar = useCallback(async () => {
     );
   }, [productos, buscarProd]);
 
-  const setCampo = (campo: keyof typeof emptyForm) =>
-    (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
-      setForm((f) => ({ ...f, [campo]: e.target.value }));
-
   const toggleProd = (id: number) =>
     setSeleccion((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
 
@@ -632,7 +630,7 @@ const cargar = useCallback(async () => {
 
   
   const errores = {
-    nombre: form.nombre.trim().length < 2 || form.nombre.trim().length > 100 || /[<>]/.test(form.nombre),
+    nombre: form.nombre.trim().length < 2 || form.nombre.trim().length > 100 || /[<>]/.test(form.nombre) || /\d/.test(form.nombre),
     productos: seleccion.length === 0,
     precio: precioForm <= 0 || precioForm > 999999999,
     fechas: !!errorFechas,
@@ -648,8 +646,8 @@ const cargar = useCallback(async () => {
     e.preventDefault();
     setIntentado(true);
     if (!validarCamposVisibles()) return;
-    if (form.nombre.trim().length < 2 || form.nombre.trim().length > 100 || /[<>]/.test(form.nombre)) {
-      showToast('El nombre debe tener entre 2 y 100 caracteres y no puede incluir < o >', true);
+    if (form.nombre.trim().length < 2 || form.nombre.trim().length > 100 || /[<>]/.test(form.nombre) || /\d/.test(form.nombre)) {
+      showToast('El nombre debe tener entre 2 y 100 caracteres, sin números y sin < o >', true);
       return;
     }
     if (seleccion.length === 0) { showToast('Selecciona al menos un producto', true); return; }
@@ -716,7 +714,11 @@ const cargar = useCallback(async () => {
               <div className="mn-field">
                 <label htmlFor="pm-nombre">Nombre <span className="mn-req">*</span></label>
                 <input id="pm-nombre" style={rojo(errores.nombre)} type="text" required minLength={2} maxLength={100} placeholder="Ej: Combo Familiar"
-                  value={form.nombre} onChange={setCampo('nombre')} />
+                  value={form.nombre}
+                  onKeyDown={(e) => {
+                    if (e.key.length === 1 && /\d/.test(e.key)) e.preventDefault();
+                  }}
+                  onChange={(e) => setForm((f) => ({ ...f, nombre: sinNumeros(e.target.value) }))} />
               </div>
 
               <div className="mn-field">
