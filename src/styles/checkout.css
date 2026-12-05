@@ -219,6 +219,13 @@
   gap: 10px;
 }
 
+/* Nota de domicilio: siempre en su propia línea. Antes compartía fila con
+   los botones de pago y, en pantallas intermedias, quedaba encima de ellos. */
+.pago-zona > p.pago-chip-texto {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
 .pago-chip {
   display: flex;
   align-items: center;
