@@ -116,8 +116,8 @@
 .tv-pill {
   cursor: pointer; font-family: inherit; font-weight: 700; font-size: var(--fs-xs);
   background: transparent; color: var(--text-600);
-  border: none; padding: 9px 20px; border-radius: 999px;
-  transition: background .18s, color .18s;
+  border: 1px solid var(--brand); padding: 9px 20px; border-radius: 999px;
+  transition: background .18s, color .18s, border-color .18s;
 }
 .tv-pill:hover { color: var(--text-900); }
 .tv-pill.activo { background: var(--text-900); color: var(--surface); }
@@ -375,6 +375,11 @@ body.dark-mode .tv-wrap { --border: rgba(232, 130, 26, .45); --border-strong: rg
 
 .tv-refrescar:hover, .tv-btn-sec:hover, .tv-pill:hover, .mm-nuevo:hover {
   border-color: var(--text-900); color: var(--text-900);
+}
+
+.tv-pill:hover,
+.tv-pill:focus-visible {
+  border-color: var(--brand);
 }
 
 
@@ -650,6 +655,26 @@ body.dark-mode .admin-body .modal-box.tv-det-box {
   border: 1px solid var(--brand);
   color: #ffffff;
 
+}
+
+/* Detalle de pedido: las tarjetas de información (Cliente, Entrega y Pedido)
+   también deben verse en modo oscuro. Antes quedaban con fondo claro y el
+   texto blanco del modal encima, por lo que no se leía el contenido. */
+body.dark-mode .admin-body .tv-det-box .tv-info-sec {
+  background: #000000;
+  border: 1px solid var(--brand);
+}
+
+body.dark-mode .admin-body .tv-det-box .tv-fila {
+  border-bottom-color: var(--brand);
+}
+
+body.dark-mode .admin-body .tv-det-box .tv-info-chip,
+body.dark-mode .admin-body .tv-det-box .tv-info-chip.entrega,
+body.dark-mode .admin-body .tv-det-box .tv-info-chip.pago {
+  background: #000000;
+  border: 1px solid var(--brand);
+  color: #ffffff;
 }
 
 

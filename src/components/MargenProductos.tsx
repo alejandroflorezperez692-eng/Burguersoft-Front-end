@@ -41,10 +41,10 @@ export default function MargenProductos() {
 
   if (!datos) return null;
 
-  const conReceta = datos.productos.filter((p) => p.margen !== null);
-  const sinReceta = datos.productos.length - conReceta.length;
-  const enAlerta = conReceta.filter((p) => p.en_alerta).length;
-  const filas = verTodos ? conReceta : conReceta.slice(0, 8);
+  const conCosto = datos.productos.filter((p) => p.margen !== null);
+  const sinCosto = datos.productos.length - conCosto.length;
+  const enAlerta = conCosto.filter((p) => p.en_alerta).length;
+  const filas = verTodos ? conCosto : conCosto.slice(0, 8);
 
   return (
     <div
@@ -58,7 +58,7 @@ export default function MargenProductos() {
     >
       <h3 style={{ margin: 0, fontSize: 18 }}>Costo y margen por producto</h3>
       <p style={{ fontSize: 13, color: 'var(--text-400)', margin: '4px 0 14px' }}>
-        Según la receta y el último precio de compra de cada insumo. Margen mínimo: {datos.margen_minimo}%.
+        Según la composición del producto y el último precio de compra de cada insumo. Margen mínimo: {datos.margen_minimo}%.
         {enAlerta > 0 && (
           <strong style={{ color: 'var(--danger)' }}>
             {' '}
@@ -67,8 +67,8 @@ export default function MargenProductos() {
         )}
       </p>
 
-      {conReceta.length === 0 ? (
-        <p style={{ color: 'var(--text-400)' }}>Aún no hay productos con receta para calcular el margen.</p>
+      {conCosto.length === 0 ? (
+        <p style={{ color: 'var(--text-400)' }}>Aún no hay costos calculados para los productos.</p>
       ) : (
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
@@ -111,16 +111,16 @@ export default function MargenProductos() {
       )}
 
       <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 12, fontSize: 13 }}>
-        {conReceta.length > 8 ? (
+        {conCosto.length > 8 ? (
           <button type="button" className="mn-btn-cancel" onClick={() => setVerTodos((v) => !v)}><ChevronsUpDownIcon size={16} className="btn-ico" aria-hidden="true" />
-            {verTodos ? 'Ver menos' : `Ver todos (${conReceta.length})`}
+            {verTodos ? 'Ver menos' : `Ver todos (${conCosto.length})`}
           </button>
         ) : (
           <span />
         )}
-        {sinReceta > 0 && (
+        {sinCosto > 0 && (
           <span style={{ color: 'var(--text-400)' }}>
-            {sinReceta} {sinReceta === 1 ? 'producto' : 'productos'} sin receta
+            {sinCosto} {sinCosto === 1 ? 'producto' : 'productos'} sin costo calculado
           </span>
         )}
       </div>
