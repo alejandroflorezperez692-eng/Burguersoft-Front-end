@@ -68,30 +68,22 @@ const toArray = <T,>(v: unknown): T[] =>
 const imgValida = (img: string | null | undefined): boolean =>
   !!img && /^(https?:\/\/|data:|blob:|\/storage\/)/.test(img);
 
-const precargarImagenes = (
-  urls: (string | null | undefined)[],
-  alAvanzar: (pct: number) => void
-): Promise<unknown> => {
+/** Calienta la caché del navegador sin bloquear el render de la página. */
+const precargarImagenes = (urls: (string | null | undefined)[]): Promise<unknown> => {
   const validas = urls.filter((u) => imgValida(u)).slice(0, 8) as string[];
   if (validas.length === 0) return Promise.resolve();
 
-  let listas = 0;
   const cargas = validas.map(
     (src) =>
       new Promise<void>((resolve) => {
         const im = new Image();
-        const fin = () => {
-          listas += 1;
-          alAvanzar(40 + Math.round((60 * listas) / validas.length));
-          resolve();
-        };
-        im.onload = fin;
-        im.onerror = fin;
+        im.onload = () => resolve();
+        im.onerror = () => resolve();
         im.src = src;
       })
   );
 
-  return Promise.race([Promise.all(cargas), new Promise((res) => setTimeout(res, 6000))]);
+  return Promise.all(cargas);
 };
 
 const aISO = (d: Date) =>
@@ -386,7 +378,6 @@ export default function PromocionesAdmin() {
   const [promos, setPromos] = useState<Promocion[]>([]);
   const [productos, setProductos] = useState<Producto[]>([]);
   const [loading, setLoading] = useState(true);
-  const [progreso, setProgreso] = useState(10);
   const [vista, setVista] = useState<'tarjetas' | 'lista'>(() => {
     try {
       return localStorage.getItem('promosAdminVista') === 'lista' ? 'lista' : 'tarjetas';
@@ -441,9 +432,8 @@ export default function PromocionesAdmin() {
     setFiltroAhorro('');
   };
 
-const cargar = useCallback(async () => {
-  setLoading(true);
-  setProgreso(10);
+const cargar = useCallback(async (silencioso = false) => {
+  if (!silencioso) setLoading(true);
   try {
     const [r1, r2] = await Promise.all([
       apiClient.get('/promociones'),
@@ -452,15 +442,14 @@ const cargar = useCallback(async () => {
     const lista = toArray<Promocion>(r1.data);
     setPromos(lista);
     setProductos(toArray<Producto>(r2.data));
-    setProgreso(40);
-    await precargarImagenes(lista.map((p) => p.imagen), setProgreso);
+    // Las imágenes se cargan en segundo plano: no deben retrasar el fin del loader.
+    void precargarImagenes(lista.map((p) => p.imagen));
   } catch {
     showToast('No se pudieron cargar las promociones', true);
     setPromos([]);
     setProductos([]);
   } finally {
-    setProgreso(100);
-    setLoading(false);
+    if (!silencioso) setLoading(false);
   }
 }, []);
   useEffect(() => {
@@ -677,7 +666,7 @@ const cargar = useCallback(async () => {
       }
       showToast(editId ? 'Promoción actualizada' : 'Promoción creada');
       limpiarFormulario();
-      await cargar();
+      await cargar(true);
     } catch (err) {
       showToast(mensajeError(err, 'No se pudo guardar la promoción'), true);
     } finally {
@@ -693,7 +682,7 @@ const cargar = useCallback(async () => {
       const { data } = await apiClient.delete(`/promociones/${p.id}`);
       showToast(data?.message ?? 'Promoción eliminada');
       if (editId === p.id) limpiarFormulario();
-      await cargar();
+      await cargar(true);
     } catch (err) {
       showToast(mensajeError(err, 'No se pudo eliminar la promoción'), true);
     }
@@ -974,10 +963,6 @@ const cargar = useCallback(async () => {
       : []),
   ];
   
-  if (loading) {
-    return <AdminLoading texto="Cargando promociones" subtexto="Armando tus combos" progreso={progreso} />;
-  }
-
   return (
     <div className="page-inner mn-page">
       <div className="page-header">

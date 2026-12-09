@@ -5,11 +5,9 @@ import {
   cargaForzada,
   forzarCarga,
   pendientesDesde,
-  prepararCargaVentas,
   soltarCarga,
   suscribirCarga,
   suscribirForzada,
-  ventasCargadas,
 } from '../utils/cargaGlobal';
 import { precargarPaginaAdmin } from '../utils/precargarPaginaAdmin';
 
@@ -17,8 +15,12 @@ import { precargarPaginaAdmin } from '../utils/precargarPaginaAdmin';
 const MINIMO_MS = 150;
 /** Espera varios ciclos sin solicitudes para incluir llamadas encadenadas de la página. */
 const REVISIONES_QUIETAS = 2;
-const RUTAS_CARGA_LOCAL = new Set(['/', '/menu-publico', '/inicio']);
-const MAXIMO_ESPERA_DATOS_MS = 1200;
+/**
+ * Tope del cargador de pantalla completa. Pasado este tiempo se oculta y la
+ * página toma el control con su propio cargador de área, para que el cambio
+ * de apartado nunca se quede esperando una petición lenta.
+ */
+const MAXIMO_ESPERA_DATOS_MS = 800;
 
 const ETIQUETAS: Record<string, string> = {
   '/inicio': 'Inicio',
@@ -187,25 +189,18 @@ export default function CargaGlobal() {
       const transcurrido = performance.now() - inicio;
       const peticionesPendientes = pendientesDesde(inicio);
       quietas = peticionesPendientes === 0 ? quietas + 1 : 0;
-      const datosDeVentasListos = pathname !== '/ventas' || ventasCargadas();
-      if (
-        transcurrido >= MINIMO_MS &&
-        quietas >= REVISIONES_QUIETAS &&
-        datosDeVentasListos
-      ) {
+      if (transcurrido >= MINIMO_MS && quietas >= REVISIONES_QUIETAS) {
         cerrar();
       }
     };
 
-    if (pathname === '/ventas') prepararCargaVentas();
     const pagina = paginaPreparandose.current;
     paginaPreparandose.current = null;
     const cargaPagina = pagina?.ruta === pathname ? pagina.carga : Promise.resolve();
     void cargaPagina.then(() => {
       paginaLista = true;
-      if (RUTAS_CARGA_LOCAL.has(pathname)) {
-        maximoEspera = window.setTimeout(cerrar, MAXIMO_ESPERA_DATOS_MS);
-      }
+      // La página ya está montada: como máximo esperamos este tiempo por sus datos.
+      maximoEspera = window.setTimeout(cerrar, MAXIMO_ESPERA_DATOS_MS);
       revisar();
     });
     const intervalo = window.setInterval(revisar, 80);

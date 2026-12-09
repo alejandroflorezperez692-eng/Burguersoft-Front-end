@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import apiClient from '../../api/client';
-import { finalizarCargaVentas, iniciarCargaVentas } from '../../utils/cargaGlobal';
 import DataTable, { type DataTableColumn } from '../../components/DataTable';
+import AdminLoading from '../../components/AdminLoading';
 
 import { useToast } from '../../components/Toast';
 
@@ -407,6 +407,7 @@ export default function VentasAdmin() {
   const [historialId, setHistorialId] = useState<number | null>(null);
   const [detalleId, setDetalleId] = useState<number | null>(null);
   const [cargandoFactura, setCargandoFactura] = useState(false);
+  const [cargandoVentas, setCargandoVentas] = useState(true);
   const [cierreAbierto, setCierreAbierto] = useState(false);
   const [cierreDesde, setCierreDesde] = useState('');
   const [cierreHasta, setCierreHasta] = useState('');
@@ -416,7 +417,6 @@ export default function VentasAdmin() {
   const [, setVersion] = useState(0);
 
 const load = async () => {
-  iniciarCargaVentas();
   try {
     void Promise.all([apiClient.get('/productos'), apiClient.get('/promociones')])
       .then(([r2, r3]) => {
@@ -451,7 +451,7 @@ const load = async () => {
       setItems([]);
     }
   } finally {
-    finalizarCargaVentas();
+    setCargandoVentas(false);
   }
 };
 
@@ -1725,20 +1725,24 @@ ${c.anuladas ? `<p class="nota">Canceladas / rechazadas: ${c.anuladas}</p>` : ''
         )}
       </div>
 
-      <DataTable
-        columnas={columnas}
-        datos={filtered}
-        obtenerId={(v) => v.id}
-        tituloExportar="Ventas"
-        archivoExportar="ventas"
-        etiqueta="venta"
-        busqueda={false}
-        mensajeVacio="No se encontraron ventas"
-        filaExtra={filaDia}
-        className="ventas-table-wrap"
-        classNameTabla="ventas-table"
-        minWidth={1040}
-      />
+      {cargandoVentas ? (
+        <AdminLoading area texto="Cargando ventas" subtexto="Reuniendo el historial de ventas" />
+      ) : (
+        <DataTable
+          columnas={columnas}
+          datos={filtered}
+          obtenerId={(v) => v.id}
+          tituloExportar="Ventas"
+          archivoExportar="ventas"
+          etiqueta="venta"
+          busqueda={false}
+          mensajeVacio="No se encontraron ventas"
+          filaExtra={filaDia}
+          className="ventas-table-wrap"
+          classNameTabla="ventas-table"
+          minWidth={1040}
+        />
+      )}
 
       {historialId !== null && (
         <TrazabilidadModal ventaId={historialId} onClose={() => setHistorialId(null)} />

@@ -18,6 +18,7 @@ import { validarCamposVisibles } from '../utils/validarCampos';
 import { UserPlus as UserPlusIcon } from 'lucide-react';
 import SelectBuscable from '../components/SelectBuscable';
 import MensajeError from '../components/MensajeError';
+import MensajePassword from '../components/MensajePassword';
 import CaptchaLocal, { type CaptchaLocalRef } from '../components/CaptchaLocal';
 
 
@@ -383,8 +384,10 @@ export default function Registro() {
                 </button>
               </div>
               {intentado && !confirmPassword && <MensajeError>Confirma tu contraseña.</MensajeError>}
-              {confirmPassword && confirmPassword !== password && <MensajeError>Las contraseñas no coinciden.</MensajeError>}
-              {confirmPassword && confirmPassword === password && password && <p className="pwd-match" style={{ fontSize: 12, marginTop: 5 }}>✓ Coinciden</p>}
+              <MensajePassword
+                visible={!!confirmPassword}
+                coincide={!!password && confirmPassword === password}
+              />
             </div>
           </div>
 

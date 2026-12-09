@@ -7,9 +7,6 @@ const enCurso = new Map<number, number>();
 let contador = 0;
 type Oyente = (pendientes: number) => void;
 const oyentes = new Set<Oyente>();
-let cargasVentas = 0;
-let ventasEsperadas = false;
-let cargaVentasIniciada = false;
 let forzada: CargaForzada = null;
 let seguro = 0;
 const oyentesForzada = new Set<(f: CargaForzada) => void>();
@@ -41,27 +38,6 @@ export function pendientesDesde(desde: number): number {
     if (inicio >= desde) n += 1;
   });
   return n;
-}
-
-export function iniciarCargaVentas(): void {
-  cargaVentasIniciada = true;
-  cargasVentas += 1;
-  avisar();
-}
-
-export function finalizarCargaVentas(): void {
-  cargasVentas = Math.max(0, cargasVentas - 1);
-  avisar();
-}
-
-export function ventasCargadas(): boolean {
-  return !ventasEsperadas || (cargaVentasIniciada && cargasVentas === 0);
-}
-
-export function prepararCargaVentas(): void {
-  ventasEsperadas = true;
-  cargaVentasIniciada = false;
-  avisar();
 }
 
 /** Notifica cambios en peticiones activas para revisar el estado del cargador. */

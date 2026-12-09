@@ -9,6 +9,7 @@ import apiClient from '../api/client';
 import { useToast } from '../components/Toast';
 import { useAuth } from '../hooks/useAuth';
 import AdminLoading from '../components/AdminLoading';
+import MensajePassword from '../components/MensajePassword';
 
 
 
@@ -164,11 +165,7 @@ export default function RestablecerContrasena() {
               {show2 ? <EyeOff size={16} /> : <Eye size={16} />}
             </button>
           </div>
-          {confirm && (
-            <p className={coinciden ? 'pwd-match' : 'pwd-nomatch'} style={{ fontSize: 12, marginTop: 5 }}>
-              {coinciden ? '✓ Coinciden' : 'Las contraseñas no coinciden.'}
-            </p>
-          )}
+          <MensajePassword visible={!!confirm} coincide={coinciden} />
 
 
           <button type="submit" className="btn-primario" disabled={loading}><KeyRoundIcon size={16} className="btn-ico" aria-hidden="true" />

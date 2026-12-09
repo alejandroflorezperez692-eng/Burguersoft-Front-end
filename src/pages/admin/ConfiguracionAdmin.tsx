@@ -7,11 +7,11 @@ import HistorialPage from '../../components/HistorialModal';
 import { CheckCircle2, Eye, EyeOff, XCircle } from 'lucide-react';
 import { normalizarRol } from '../../utils/roles';
 import { mensajeError } from '../../utils/errores';
-import AdminLoading from '../../components/AdminLoading';
 import { forzarCarga, soltarCarga } from '../../utils/cargaGlobal';
 import usuarioPerfil from '../../assets/img/usuario-perfil.png';
 import Boton from '../../components/Boton';
 import SelectBuscable from '../../components/SelectBuscable';
+import MensajePassword from '../../components/MensajePassword';
 import {
   maxLenDocumento,
   reglasPassword,
@@ -175,7 +175,6 @@ export default function ConfiguracionAdmin() {
 
   return (
     <div className="page-inner">
-      {cargando && <AdminLoading compact texto="Cargando configuración" subtexto="Revisando tus datos" />}
       <div className="page-header">
         <div>
           <h1>Configuración de cuenta</h1>
@@ -439,8 +438,10 @@ export default function ConfiguracionAdmin() {
                   {mostrarConf ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
-              {confirmar && confirmar !== nueva && <p className="pwd-nomatch" style={{ fontSize: 12, marginTop: 5 }}>Las contraseñas no coinciden.</p>}
-              {confirmar && confirmar === nueva && nueva && <p className="pwd-match" style={{ fontSize: 12, marginTop: 5 }}>✓ Coinciden</p>}
+              <MensajePassword
+                visible={!!confirmar}
+                coincide={!!nueva && confirmar === nueva}
+              />
             </div>
 
             <div className="modal-actions">

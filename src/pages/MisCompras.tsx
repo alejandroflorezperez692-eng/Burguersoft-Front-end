@@ -4,6 +4,7 @@ import MotivoModal from '../components/MotivoModal';
 import ComprobanteModal from '../components/ComprobanteModal';
 import DetallePedidoCliente from '../components/DetallePedidoCliente';
 import Footer from '../components/Footer';
+import AdminLoading from '../components/AdminLoading';
 import apiClient from '../api/client';
 import { getEcho } from '../api/echo';
 import { etiquetaEstado } from '../utils/estados';
@@ -626,7 +627,7 @@ export default function MisCompras() {
         </div>
 
         {pedidos === null ? (
-          <p style={{ textAlign: 'center', color: '#888' }}>Cargando…</p>
+          <AdminLoading compact texto="Cargando tus compras" subtexto="Revisando tus pedidos" />
         ) : pedidos.length === 0 ? (
           <div className="pedidos-empty">
             <p>Aún no tienes compras registradas.</p>

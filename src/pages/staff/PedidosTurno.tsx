@@ -16,7 +16,6 @@ import NuevaVentaModal, { precargarNuevaVenta } from '../../components/NuevaVent
 import ComprobanteImagen from '../../components/ComprobanteImagen';
 import ComprobanteModal from '../../components/ComprobanteModal';
 import { useEscape } from '../../hooks/useEscape';
-import AdminLoading from '../../components/AdminLoading';
 import SelectOscuro from '../../components/SelectOscuro';
 import Boton from '../../components/Boton';
 import { ArrowRight as ArrowRightIcon, Banknote as BanknoteIcon, Check as CheckIcon, PackageCheck as PackageCheckIcon, Undo2 as Undo2Icon, X as XIcon } from 'lucide-react';
@@ -877,9 +876,6 @@ export default function PedidosTurno() {
         })}
       </div>
 
-      {loading && (
-        <AdminLoading texto="Cargando pedidos" subtexto="Preparando el tablero" />
-      )}
       <NuevaVentaModal
         abierto={nuevoAbierto}
         mesaInicial={mesaNueva}

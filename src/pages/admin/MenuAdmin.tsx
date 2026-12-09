@@ -184,6 +184,9 @@ const normalizar = (s: unknown) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
 
+/** Nombre comparable: sin mayúsculas, tildes ni espacios repetidos. */
+const normalizarNombre = (s: unknown) => normalizar(s).replace(/\s+/g, ' ').trim();
+
 const estadoVisible = (p: Producto): Estado => (p.estado === 'Agotado' ? 'Agotado' : 'Disponible');
 
 const estadoClase = (e: Estado) => `mn-estado-${e.replace(/ /g, '_')}`;
@@ -192,6 +195,9 @@ const mensajeError = (err: unknown, porDefecto: string): string => {
   const data = (err as { response?: { data?: { message?: string; errors?: Record<string, string[]> } } })?.response?.data;
   const primero = data?.errors ? Object.values(data.errors)[0]?.[0] : undefined;
   const msg = primero || data?.message || porDefecto;
+  if (/nombre/i.test(msg) && /(ya existe|duplicad|unique|taken|already)/i.test(msg)) {
+    return 'Ya existe un producto con ese nombre. Usa un nombre diferente.';
+  }
   if (/23503|foreign key|sale_details|llave for[aá]nea/i.test(msg)) {
     return 'No se puede eliminar porque tiene ventas registradas. Puedes desactivarlo.';
   }
@@ -427,8 +433,24 @@ export default function MenuAdmin() {
   const nombreValido = form.nombre.trim().length >= 2 && form.nombre.trim().length <= 40 && !/[<>]/.test(form.nombre) && !/\d/.test(form.nombre);
   const valorNum = Number(form.valor);
 
+  const productoEditado = useMemo(
+    () => (editId !== null ? productos.find((p) => p.id === editId) ?? null : null),
+    [productos, editId],
+  );
+
+  const nombreDuplicado = useMemo(() => {
+    const nombre = normalizarNombre(form.nombre);
+    if (!nombre) return null;
+
+    // Al editar, conservar el mismo nombre no cuenta como duplicado aunque
+    // ya exista otro producto antiguo con ese nombre.
+    if (productoEditado && normalizarNombre(productoEditado.nombre) === nombre) return null;
+
+    return productos.find((p) => p.id !== editId && normalizarNombre(p.nombre) === nombre) ?? null;
+  }, [form.nombre, productos, editId, productoEditado]);
+
   const errores = {
-    nombre: !nombreValido,
+    nombre: !nombreValido || !!nombreDuplicado,
     valor: form.valor === '' || !Number.isFinite(valorNum) || valorNum < 1 || valorNum > 999999999,
     categoria: !form.categoria,
     estado: !form.estado,
@@ -473,6 +495,10 @@ export default function MenuAdmin() {
     if (!validarCamposVisibles()) return;
     if (!nombreValido) {
       showToast('El nombre debe tener entre 2 y 40 caracteres, sin números y sin < o >', true);
+      return;
+    }
+    if (nombreDuplicado) {
+      showToast(`Ya existe un producto llamado "${nombreDuplicado.nombre}". Usa un nombre diferente.`, true);
       return;
     }
     if (form.valor === '' || !Number.isFinite(valorNum) || valorNum < 1 || valorNum > 999999999) {
@@ -566,6 +592,9 @@ export default function MenuAdmin() {
                     if (e.key.length === 1 && /\d/.test(e.key)) e.preventDefault();
                   }}
                   onChange={(e) => setForm((f) => ({ ...f, nombre: sinNumeros(e.target.value) }))} />
+                {intentado && nombreDuplicado && (
+                  <MensajeError>Ya existe un producto con ese nombre.</MensajeError>
+                )}
               </div>
 
               <div className="mn-row-3">
