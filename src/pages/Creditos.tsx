@@ -10,7 +10,7 @@ interface Recurso {
   licencia: string;
 }
 
-const PROYECTO = 'Equipo del proyecto';
+const PROYECTO = 'Burguersoft (equipo del proyecto)';
 
 /**
  * Recursos de terceros usados por el aplicativo, con autor, fuente, fecha de
@@ -139,35 +139,35 @@ const RECURSOS: Recurso[] = [
     autor: PROYECTO,
     fuente: 'Creación propia',
     fecha: '2026',
-    licencia: 'Uso propio del proyecto',
+    licencia: 'Derechos reservados © 2026 Burguersoft',
   },
   {
     recurso: 'Fotografías del carrusel (carrusel-1 a 7)',
     autor: PROYECTO,
-    fuente: 'Sesión fotográfica del proyecto',
+    fuente: 'Fotografía propia de Burguersoft',
     fecha: '2026',
-    licencia: 'Uso propio del proyecto',
+    licencia: 'Derechos reservados © 2026 Burguersoft',
   },
   {
     recurso: 'Imágenes de la sección Nosotros',
     autor: PROYECTO,
-    fuente: 'Sesión fotográfica del proyecto',
+    fuente: 'Fotografía propia de Burguersoft',
     fecha: '2026',
-    licencia: 'Uso propio del proyecto',
+    licencia: 'Derechos reservados © 2026 Burguersoft',
   },
   {
     recurso: 'Iconos de navegación y paneles (PNG/SVG)',
     autor: PROYECTO,
     fuente: 'Creación propia para el aplicativo',
     fecha: '2026',
-    licencia: 'Uso propio del proyecto',
+    licencia: 'Derechos reservados © 2026 Burguersoft',
   },
   {
     recurso: 'Animación de hamburguesa (hamburguesa.json)',
     autor: PROYECTO,
     fuente: 'Archivo propio incluido en el repositorio',
     fecha: '2026',
-    licencia: 'Uso propio del proyecto',
+    licencia: 'Derechos reservados © 2026 Burguersoft',
   },
 
   // Marcas de terceros
