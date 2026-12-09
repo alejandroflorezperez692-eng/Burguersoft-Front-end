@@ -1242,12 +1242,28 @@ body {
   }
 
   .admin-body .header-actions {
-    gap: 6px;
-    padding-right: 0;
+    gap: 10px;
+    padding: 0 max(12px, env(safe-area-inset-right)) 0 8px;
+    flex-shrink: 0;
   }
 
-  .admin-body .header-user {
-    padding: 4px;
+  /* Campana y usuario: círculos del mismo tamaño, sin recortes */
+  .admin-body .header-user,
+  .admin-body .notif-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+    gap: 0;
+    overflow: visible;
+  }
+
+  .admin-body .header-avatar {
+    width: 36px;
+    height: 36px;
+    border-width: 2px;
   }
 
   .admin-body .header-user-name {
