@@ -702,7 +702,7 @@ const cargar = useCallback(async (silencioso = false) => {
             <div className="mn-form-left">
               <div className="mn-field">
                 <label htmlFor="pm-nombre">Nombre <span className="mn-req">*</span></label>
-                <input id="pm-nombre" style={rojo(errores.nombre)} type="text" required minLength={2} maxLength={100} placeholder="Ej: Combo Familiar"
+                <input id="pm-nombre" style={rojo(errores.nombre)} type="text" required minLength={2} maxLength={100} placeholder="Ej: Combo familiar"
                   value={form.nombre}
                   onKeyDown={(e) => {
                     if (e.key.length === 1 && /\d/.test(e.key)) e.preventDefault();
@@ -859,7 +859,7 @@ const cargar = useCallback(async (silencioso = false) => {
 
         <div className="mn-form-footer">
           <button type="submit" className="mn-btn-submit" disabled={guardando}><SaveIcon size={16} className="btn-ico" aria-hidden="true" />
-            {guardando ? 'Guardando…' : editId ? 'Guardar cambios' : 'Guardar Promoción'}
+            {guardando ? 'Guardando…' : editId ? 'Guardar cambios' : 'Guardar promoción'}
           </button>
           <Boton variante="cancelar" type="button" className="mn-btn-cancel" onClick={limpiarFormulario}>Cancelar</Boton>
         </div>
@@ -1097,7 +1097,7 @@ const cargar = useCallback(async (silencioso = false) => {
           columnas={columnas}
           datos={grupos.flatMap(([, lista]) => lista)}
           obtenerId={(p) => p.id}
-          tituloExportar="Combos y Promociones"
+          tituloExportar="Combos y promociones"
           archivoExportar="promociones"
           etiqueta="promoción"
           etiquetaPlural="promociones"

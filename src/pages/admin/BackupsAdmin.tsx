@@ -871,7 +871,7 @@ export default function BackupsAdmin() {
 
             <p className="bk-warn">
               ATENCIÓN: antes de restaurar, el sistema creará automáticamente una copia de seguridad de
-              prevención (PRE-RESTAURACION) por si necesitas deshacer el proceso.
+              prevención (PRE-RESTAURACIÓN) por si necesitas deshacer el proceso.
             </p>
 
             <div className="form-group" style={{ marginBottom: 0 }}>

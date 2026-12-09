@@ -438,7 +438,7 @@ export default function MateriaPrimaAdmin() {
           columnas={columnas}
           datos={filtered}
           obtenerId={(m) => m.id}
-          tituloExportar="Listado de Materia Prima"
+          tituloExportar="Listado de materia prima"
           archivoExportar="materia-prima"
           etiqueta="insumo"
           placeholderBusqueda="Buscar por nombre, tipo o proveedor..."

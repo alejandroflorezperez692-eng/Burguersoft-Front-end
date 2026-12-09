@@ -40,7 +40,7 @@ const todosLosItems = [
   { to: '/pedidos-en-vivo', label: 'Pedidos', icono: pedidosIcono, roles: ACCESO.pedidos },
   { to: '/ventas', label: 'Ventas', icono: insignia, roles: ACCESO.ventas },
   { to: '/compras', label: 'Compras', icono: buy, roles: ACCESO.inventario },
-  { to: '/materia-prima', label: 'Materia Prima', icono: hierbas, roles: ACCESO.inventario },
+  { to: '/materia-prima', label: 'Materia prima', icono: hierbas, roles: ACCESO.inventario },
   { to: '/inventario', label: 'Inventario', icono: inventarioIcono, roles: ACCESO.inventario },
   { to: '/cierre-inventario', label: 'Cierre de inventario', icono: cierreInventarioIcono, roles: ACCESO.inventario },
   { to: '/gestion-proveedores', label: 'Proveedores', icono: proveedoresIcono, roles: ACCESO.inventario },

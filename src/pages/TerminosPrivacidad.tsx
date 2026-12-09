@@ -12,7 +12,7 @@ export default function TerminosPrivacidad() {
         </p>
 
         <section id="terminos" style={{ marginBottom: 40 }}>
-          <h2>Términos y Condiciones de Uso</h2>
+          <h2>Términos y condiciones de uso</h2>
           <p>
             El acceso y uso de la plataforma Burguersoft está sujeto a las presentes condiciones. El usuario se compromete a
             proporcionar información veraz y a hacer un uso adecuado de los servicios ofrecidos por El Oriente.

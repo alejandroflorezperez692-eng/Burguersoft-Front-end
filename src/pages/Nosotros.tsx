@@ -53,7 +53,7 @@ export default function Nosotros() {
         </div>
         <div className="nosotros-img">
           <div className="nosotros-carousel">
-            <img key={indice} src={IMAGENES_NOSOTROS[indice]} alt="Nuestro Local" />
+            <img key={indice} src={IMAGENES_NOSOTROS[indice]} alt="Nuestro local" />
           </div>
         </div>
       </section>

@@ -586,7 +586,7 @@ export default function MenuAdmin() {
             <div className="mn-form-left">
               <div className="mn-field">
                 <label htmlFor="mn-nombre">Nombre <span className="mn-req">*</span></label>
-                <input id="mn-nombre" style={rojo(errores.nombre)} type="text" required minLength={2} maxLength={40} placeholder="Ej: Hamburguesa Especial"
+                <input id="mn-nombre" style={rojo(errores.nombre)} type="text" required minLength={2} maxLength={40} placeholder="Ej: Hamburguesa especial"
                   value={form.nombre}
                   onKeyDown={(e) => {
                     if (e.key.length === 1 && /\d/.test(e.key)) e.preventDefault();
@@ -748,7 +748,7 @@ export default function MenuAdmin() {
                               <input
                                 type="text"
                                 maxLength={40}
-                                placeholder="Ej: Salsa blanca (el cliente verá «Sin Salsa blanca»)"
+                                placeholder="Ej: salsa blanca (el cliente verá «Sin salsa blanca»)"
                                 value={a.nombre}
                                 onChange={(e) =>
                                   setAdiciones((l) => l.map((x, j) => (j === i ? { ...x, nombre: e.target.value } : x)))
@@ -834,7 +834,7 @@ export default function MenuAdmin() {
 
         <div className="mn-form-footer">
           <button type="submit" className="mn-btn-submit" disabled={guardando}><SaveIcon size={16} className="btn-ico" aria-hidden="true" />
-            {guardando ? 'Guardando…' : editId ? 'Guardar cambios' : 'Guardar Producto'}
+            {guardando ? 'Guardando…' : editId ? 'Guardar cambios' : 'Guardar producto'}
           </button>
           <Boton variante="cancelar" type="button" className="mn-btn-cancel" onClick={limpiarFormulario}>Cancelar</Boton>
         </div>
@@ -1060,7 +1060,7 @@ export default function MenuAdmin() {
           columnas={columnas}
           datos={grupos.flatMap(([, lista]) => lista)}
           obtenerId={(p) => p.id}
-          tituloExportar="Menú de Productos"
+          tituloExportar="Menú de productos"
           archivoExportar="menu"
           etiqueta="producto"
           busqueda={false}

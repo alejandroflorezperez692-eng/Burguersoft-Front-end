@@ -7,7 +7,7 @@ export default function AdminFooter() {
       <p>Imágenes y logotipos propios © Burguersoft.</p>
       <p>
         <Link to="/politica-legal" target="_blank" rel="noopener noreferrer" className="footer-legal-link">
-          Términos, Datos Personales y Condiciones de Uso
+          Términos, datos personales y condiciones de uso
         </Link>
       </p>
       <p>

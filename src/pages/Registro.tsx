@@ -125,7 +125,7 @@ export default function Registro() {
       return;
     }
     if (!aceptaTerminos) {
-      showToast('Debes aceptar los Términos y Condiciones y la Política de Tratamiento de Datos Personales para continuar.', true);
+      showToast('Debes aceptar los términos y condiciones y la política de tratamiento de datos personales para continuar.', true);
       return;
     }
 
@@ -357,7 +357,7 @@ export default function Registro() {
 
           <div className="fila">
             <div className="campo" data-campo-error-propio="true">
-              <label htmlFor="confirmPassword">Confirmar Contraseña<span className="required-marker">*</span></label>
+              <label htmlFor="confirmPassword">Confirmar contraseña<span className="required-marker">*</span></label>
               <div className="campo-password">
                 <input
                   type={mostrarConfirmPassword ? 'text' : 'password'}
@@ -402,12 +402,12 @@ export default function Registro() {
             />
             <label htmlFor="aceptaTerminos" style={{ fontSize: 13, lineHeight: 1.4, color: 'var(--text-700)' }}>
               He leído y acepto los{' '}
-              <Link to="/politica-legal" target="_blank" rel="noopener noreferrer" className="auth-legal-link">Términos, Datos Personales y Condiciones de Uso</Link>
+              <Link to="/politica-legal" target="_blank" rel="noopener noreferrer" className="auth-legal-link">Términos, datos personales y condiciones de uso</Link>
               {' '}y autorizo el tratamiento de mis datos personales.
             </label>
           </div>
           {intentado && errorTerminos && (
-            <MensajeError>Debes aceptar los Términos y Condiciones para continuar.</MensajeError>
+            <MensajeError>Debes aceptar los términos y condiciones para continuar.</MensajeError>
           )}
 
           <CaptchaLocal
