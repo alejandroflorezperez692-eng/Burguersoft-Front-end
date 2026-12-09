@@ -44,10 +44,17 @@ export default function BarraExportar({ titulo, columnas, filas, archivo }: Prop
       const ExcelJS = (await import('exceljs')).default;
       const wb = new ExcelJS.Workbook();
       const ws = wb.addWorksheet(titulo.slice(0, 31));
-      ws.addRow([EMPRESA]).font = { bold: true, size: 14 };
-      ws.addRow([titulo]).font = { bold: true, size: 12 };
-      ws.addRow([`Generado: ${fecha()}`]);
+      // Los textos van desde la columna B para dejar libre el logo en la A.
+      ws.addRow(['', EMPRESA]).font = { bold: true, size: 14 };
+      ws.addRow(['', titulo]).font = { bold: true, size: 12 };
+      ws.addRow(['', `Generado: ${fecha()}`]);
       ws.addRow([]);
+      [1, 2, 3, 4].forEach((n) => { ws.getRow(n).height = 22; });
+      try {
+        const base64 = (await logoBase64()).split(',')[1];
+        const idLogo = wb.addImage({ base64, extension: 'png' });
+        ws.addImage(idLogo, { tl: { col: 0.1, row: 0.1 }, ext: { width: 80, height: 66 } });
+      } catch { /* sin logo */ }
       const enc = ws.addRow(columnas);
       enc.font = { bold: true, color: { argb: 'FFFFFFFF' } };
       enc.eachCell((c) => { c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE8821A' } }; });
@@ -70,7 +77,7 @@ export default function BarraExportar({ titulo, columnas, filas, archivo }: Prop
       const { jsPDF } = await import('jspdf');
       const autoTable = (await import('jspdf-autotable')).default;
       const doc = new jsPDF({ orientation: columnas.length > 6 ? 'landscape' : 'portrait', unit: 'mm', format: 'a4' });
-      try { doc.addImage(await logoBase64(), 'PNG', 14, 10, 18, 18); } catch { /* sin logo */ }
+      try { doc.addImage(await logoBase64(), 'PNG', 14, 10, 20, 16.4); } catch { /* sin logo */ }
       doc.setFontSize(14); doc.setFont('helvetica', 'bold');
       doc.text(EMPRESA, 36, 17);
       doc.setFontSize(11); doc.text(titulo, 36, 23);
