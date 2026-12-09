@@ -1659,7 +1659,12 @@ ${c.anuladas ? `<p class="nota">Canceladas / rechazadas: ${c.anuladas}</p>` : ''
           </svg>
           <input
             className="mn-search"
+            type="search"
+            name="buscar-ventas"
             placeholder="Buscar por #, cliente, producto o combo..."
+            aria-label="Buscar venta"
+            autoComplete="off"
+            spellCheck={false}
             value={q}
             onChange={(e) => setQ(e.target.value)}
             style={{ paddingLeft: 42 }} // <-- Esto arregla la superposición con el icono

@@ -1392,7 +1392,18 @@ const load = () => {
           <circle cx="11" cy="11" r="7" />
           <line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
-        <input className="mn-search" type="text" placeholder="Buscar compra..." value={q} onChange={(e) => setQ(e.target.value)}  maxLength={100}/>
+        <input
+          className="mn-search"
+          type="search"
+          name="buscar-compras"
+          placeholder="Buscar compra..."
+          aria-label="Buscar compra"
+          autoComplete="off"
+          spellCheck={false}
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          maxLength={100}
+        />
       </div>
 
       <div className="compras-filtros" style={{ display: 'flex', alignItems: 'flex-end', gap: 12, flexWrap: 'wrap', marginBottom: 24 }}>

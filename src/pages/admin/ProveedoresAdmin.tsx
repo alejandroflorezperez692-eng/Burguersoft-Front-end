@@ -327,9 +327,12 @@ const load = async (silencioso = false) => {
             </svg>
             <input
               className="mn-search"
-              type="text"
+              type="search"
+              name="buscar-proveedores"
               placeholder="Buscar por nombre, correo o teléfono..."
               aria-label="Buscar proveedor"
+              autoComplete="off"
+              spellCheck={false}
               value={q}
               onChange={(e) => setQ(e.target.value)}
              maxLength={100}/>

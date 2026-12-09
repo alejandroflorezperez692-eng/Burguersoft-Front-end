@@ -687,11 +687,15 @@ export default function BackupsAdmin() {
           </svg>
           <input
             className="mn-search"
-            type="text"
+            type="search"
+            name="buscar-copias"
             placeholder="Buscar copia..."
+            aria-label="Buscar copia"
+            autoComplete="off"
+            spellCheck={false}
             value={buscar}
             onChange={(e) => setBuscar(e.target.value)}
-           maxLength={100}/>
+            maxLength={100}/>
         </div>
       </div>
 

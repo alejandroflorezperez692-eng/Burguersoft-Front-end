@@ -1002,7 +1002,18 @@ const cargar = useCallback(async (silencioso = false) => {
               <circle cx="11" cy="11" r="7" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
-            <input className="mn-search" type="text" placeholder="Buscar promoción..." value={buscar} onChange={(e) => setBuscar(e.target.value)}  maxLength={100}/>
+            <input
+              className="mn-search"
+              type="search"
+              name="buscar-promociones"
+              placeholder="Buscar promoción..."
+              aria-label="Buscar promoción"
+              autoComplete="off"
+              spellCheck={false}
+              value={buscar}
+              onChange={(e) => setBuscar(e.target.value)}
+              maxLength={100}
+            />
           </div>
 
           <div className="mn-view-toggle" role="group" aria-label="Cambiar vista">

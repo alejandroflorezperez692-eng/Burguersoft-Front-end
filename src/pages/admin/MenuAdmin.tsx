@@ -958,8 +958,18 @@ export default function MenuAdmin() {
               <circle cx="11" cy="11" r="7" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
-            <input className="mn-search" type="text" placeholder="Buscar por nombre, descripción o categoría..."
-              value={buscar} onChange={(e) => setBuscar(e.target.value)}  maxLength={100}/>
+            <input
+              className="mn-search"
+              type="search"
+              name="buscar-menu"
+              placeholder="Buscar por nombre, descripción o categoría..."
+              aria-label="Buscar producto"
+              autoComplete="off"
+              spellCheck={false}
+              value={buscar}
+              onChange={(e) => setBuscar(e.target.value)}
+              maxLength={100}
+            />
           </div>
 
           <div className="mn-view-toggle" role="group" aria-label="Cambiar vista">
