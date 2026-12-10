@@ -384,7 +384,7 @@ const load = async (silencioso = false) => {
           columnas={columnas}
           datos={filtered}
           obtenerId={(u) => u.id}
-          tituloExportar="Listado de Usuarios"
+          tituloExportar="Listado de usuarios"
           archivoExportar="usuarios"
           etiqueta="usuario"
           placeholderBusqueda="Buscar por nombre, correo o teléfono..."

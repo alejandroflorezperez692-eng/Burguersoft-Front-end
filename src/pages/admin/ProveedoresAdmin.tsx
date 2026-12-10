@@ -327,9 +327,12 @@ const load = async (silencioso = false) => {
             </svg>
             <input
               className="mn-search"
-              type="text"
+              type="search"
+              name="buscar-proveedores"
               placeholder="Buscar por nombre, correo o teléfono..."
               aria-label="Buscar proveedor"
+              autoComplete="off"
+              spellCheck={false}
               value={q}
               onChange={(e) => setQ(e.target.value)}
              maxLength={100}/>
@@ -394,7 +397,7 @@ const load = async (silencioso = false) => {
           columnas={columnas}
           datos={filtered}
           obtenerId={(m) => m.id}
-          tituloExportar="Listado de Proveedores"
+          tituloExportar="Listado de proveedores"
           archivoExportar="proveedores"
           etiqueta="proveedor"
           etiquetaPlural="proveedores"
@@ -572,7 +575,7 @@ const load = async (silencioso = false) => {
               </div>
 
               <div className="mn-form-footer">
-                <Boton variante={editId ? 'actualizar' : 'guardar'} type="button" className="mn-btn-submit" onClick={save}>{editId ? 'Actualizar' : 'Guardar Proveedor'}</Boton>
+                <Boton variante={editId ? 'actualizar' : 'guardar'} type="button" className="mn-btn-submit" onClick={save}>{editId ? 'Actualizar' : 'Guardar proveedor'}</Boton>
                 <Boton variante="cancelar" type="button" className="mn-btn-cancel" onClick={() => setModal(false)}>Cancelar</Boton>
               </div>
             </div>

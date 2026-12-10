@@ -142,7 +142,13 @@ export default function ReportesTablas() {
   ];
 
   if (!TABS.some((t) => t.tipo === tipo)) return <Navigate to="/reportes/ventas" replace />;
-  if (cargando) return <AdminLoading />;
+  if (cargando) {
+    return (
+      <div className="page-inner">
+        <AdminLoading area texto="Cargando reportes" subtexto="Preparando las tablas de información" />
+      </div>
+    );
+  }
 
   const conGraficas = tipo !== 'clientes';
   const filtros = conGraficas ? undefined : (

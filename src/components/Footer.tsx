@@ -27,7 +27,7 @@ export default function Footer() {
         <div className="footer-section">
           <h4>Horarios de atención</h4>
           <ul className="footer-horarios">
-            <li><span>Lunes – Viernes:</span> <span>3:30 p. m. – 10:00 p. m.</span></li>
+            <li><span>Lunes – viernes:</span> <span>3:30 p. m. – 10:00 p. m.</span></li>
             <li><span>Sábado:</span> <span>3:00 p. m. – 11:00 p. m.</span></li>
             <li><span>Domingo:</span> <span>3:00 p. m. – 10:00 p. m.</span></li>
           </ul>
@@ -36,8 +36,10 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <p>&copy; 2026 BURGUERSOFT – EL ORIENTE. Todos los derechos reservados.</p>
+        <p>Imágenes y logotipos propios © Burguersoft.</p>
        <nav className="footer-legal" aria-label="Enlaces legales">
-  <Link to="/politica-legal">Términos, Datos Personales y Condiciones de Uso</Link>
+  <Link to="/politica-legal">Términos, datos personales y condiciones de uso</Link>
+  <Link to="/creditos">Créditos y licencias</Link>
 </nav>
       </div>
     </footer>

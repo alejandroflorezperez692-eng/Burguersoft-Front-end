@@ -59,6 +59,8 @@ const emptyForm = {
 
 const num = (v: unknown): number => Number(v) || 0;
 const fmt = (n: number) => '$' + Math.round(n).toLocaleString('es-CO');
+/** Nombre de promoción: sin números (se eliminan al escribir o pegar). */
+const sinNumeros = (v: string) => v.replace(/\d/g, '');
 
 const toArray = <T,>(v: unknown): T[] =>
   Array.isArray(v) ? (v as T[]) : ((v as { data?: T[] })?.data ?? []);
@@ -66,30 +68,22 @@ const toArray = <T,>(v: unknown): T[] =>
 const imgValida = (img: string | null | undefined): boolean =>
   !!img && /^(https?:\/\/|data:|blob:|\/storage\/)/.test(img);
 
-const precargarImagenes = (
-  urls: (string | null | undefined)[],
-  alAvanzar: (pct: number) => void
-): Promise<unknown> => {
+/** Calienta la caché del navegador sin bloquear el render de la página. */
+const precargarImagenes = (urls: (string | null | undefined)[]): Promise<unknown> => {
   const validas = urls.filter((u) => imgValida(u)).slice(0, 8) as string[];
   if (validas.length === 0) return Promise.resolve();
 
-  let listas = 0;
   const cargas = validas.map(
     (src) =>
       new Promise<void>((resolve) => {
         const im = new Image();
-        const fin = () => {
-          listas += 1;
-          alAvanzar(40 + Math.round((60 * listas) / validas.length));
-          resolve();
-        };
-        im.onload = fin;
-        im.onerror = fin;
+        im.onload = () => resolve();
+        im.onerror = () => resolve();
         im.src = src;
       })
   );
 
-  return Promise.race([Promise.all(cargas), new Promise((res) => setTimeout(res, 6000))]);
+  return Promise.all(cargas);
 };
 
 const aISO = (d: Date) =>
@@ -384,7 +378,6 @@ export default function PromocionesAdmin() {
   const [promos, setPromos] = useState<Promocion[]>([]);
   const [productos, setProductos] = useState<Producto[]>([]);
   const [loading, setLoading] = useState(true);
-  const [progreso, setProgreso] = useState(10);
   const [vista, setVista] = useState<'tarjetas' | 'lista'>(() => {
     try {
       return localStorage.getItem('promosAdminVista') === 'lista' ? 'lista' : 'tarjetas';
@@ -439,9 +432,8 @@ export default function PromocionesAdmin() {
     setFiltroAhorro('');
   };
 
-const cargar = useCallback(async () => {
-  setLoading(true);
-  setProgreso(10);
+const cargar = useCallback(async (silencioso = false) => {
+  if (!silencioso) setLoading(true);
   try {
     const [r1, r2] = await Promise.all([
       apiClient.get('/promociones'),
@@ -450,15 +442,14 @@ const cargar = useCallback(async () => {
     const lista = toArray<Promocion>(r1.data);
     setPromos(lista);
     setProductos(toArray<Producto>(r2.data));
-    setProgreso(40);
-    await precargarImagenes(lista.map((p) => p.imagen), setProgreso);
+    // Las imágenes se cargan en segundo plano: no deben retrasar el fin del loader.
+    void precargarImagenes(lista.map((p) => p.imagen));
   } catch {
     showToast('No se pudieron cargar las promociones', true);
     setPromos([]);
     setProductos([]);
   } finally {
-    setProgreso(100);
-    setLoading(false);
+    if (!silencioso) setLoading(false);
   }
 }, []);
   useEffect(() => {
@@ -549,10 +540,6 @@ const cargar = useCallback(async () => {
     );
   }, [productos, buscarProd]);
 
-  const setCampo = (campo: keyof typeof emptyForm) =>
-    (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
-      setForm((f) => ({ ...f, [campo]: e.target.value }));
-
   const toggleProd = (id: number) =>
     setSeleccion((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
 
@@ -632,7 +619,7 @@ const cargar = useCallback(async () => {
 
   
   const errores = {
-    nombre: form.nombre.trim().length < 2 || form.nombre.trim().length > 100 || /[<>]/.test(form.nombre),
+    nombre: form.nombre.trim().length < 2 || form.nombre.trim().length > 100 || /[<>]/.test(form.nombre) || /\d/.test(form.nombre),
     productos: seleccion.length === 0,
     precio: precioForm <= 0 || precioForm > 999999999,
     fechas: !!errorFechas,
@@ -648,8 +635,8 @@ const cargar = useCallback(async () => {
     e.preventDefault();
     setIntentado(true);
     if (!validarCamposVisibles()) return;
-    if (form.nombre.trim().length < 2 || form.nombre.trim().length > 100 || /[<>]/.test(form.nombre)) {
-      showToast('El nombre debe tener entre 2 y 100 caracteres y no puede incluir < o >', true);
+    if (form.nombre.trim().length < 2 || form.nombre.trim().length > 100 || /[<>]/.test(form.nombre) || /\d/.test(form.nombre)) {
+      showToast('El nombre debe tener entre 2 y 100 caracteres, sin números y sin < o >', true);
       return;
     }
     if (seleccion.length === 0) { showToast('Selecciona al menos un producto', true); return; }
@@ -679,7 +666,7 @@ const cargar = useCallback(async () => {
       }
       showToast(editId ? 'Promoción actualizada' : 'Promoción creada');
       limpiarFormulario();
-      await cargar();
+      await cargar(true);
     } catch (err) {
       showToast(mensajeError(err, 'No se pudo guardar la promoción'), true);
     } finally {
@@ -695,7 +682,7 @@ const cargar = useCallback(async () => {
       const { data } = await apiClient.delete(`/promociones/${p.id}`);
       showToast(data?.message ?? 'Promoción eliminada');
       if (editId === p.id) limpiarFormulario();
-      await cargar();
+      await cargar(true);
     } catch (err) {
       showToast(mensajeError(err, 'No se pudo eliminar la promoción'), true);
     }
@@ -715,8 +702,12 @@ const cargar = useCallback(async () => {
             <div className="mn-form-left">
               <div className="mn-field">
                 <label htmlFor="pm-nombre">Nombre <span className="mn-req">*</span></label>
-                <input id="pm-nombre" style={rojo(errores.nombre)} type="text" required minLength={2} maxLength={100} placeholder="Ej: Combo Familiar"
-                  value={form.nombre} onChange={setCampo('nombre')} />
+                <input id="pm-nombre" style={rojo(errores.nombre)} type="text" required minLength={2} maxLength={100} placeholder="Ej: Combo familiar"
+                  value={form.nombre}
+                  onKeyDown={(e) => {
+                    if (e.key.length === 1 && /\d/.test(e.key)) e.preventDefault();
+                  }}
+                  onChange={(e) => setForm((f) => ({ ...f, nombre: sinNumeros(e.target.value) }))} />
               </div>
 
               <div className="mn-field">
@@ -868,7 +859,7 @@ const cargar = useCallback(async () => {
 
         <div className="mn-form-footer">
           <button type="submit" className="mn-btn-submit" disabled={guardando}><SaveIcon size={16} className="btn-ico" aria-hidden="true" />
-            {guardando ? 'Guardando…' : editId ? 'Guardar cambios' : 'Guardar Promoción'}
+            {guardando ? 'Guardando…' : editId ? 'Guardar cambios' : 'Guardar promoción'}
           </button>
           <Boton variante="cancelar" type="button" className="mn-btn-cancel" onClick={limpiarFormulario}>Cancelar</Boton>
         </div>
@@ -972,10 +963,6 @@ const cargar = useCallback(async () => {
       : []),
   ];
   
-  if (loading) {
-    return <AdminLoading texto="Cargando promociones" subtexto="Armando tus combos" progreso={progreso} />;
-  }
-
   return (
     <div className="page-inner mn-page">
       <div className="page-header">
@@ -1015,7 +1002,18 @@ const cargar = useCallback(async () => {
               <circle cx="11" cy="11" r="7" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
-            <input className="mn-search" type="text" placeholder="Buscar promoción..." value={buscar} onChange={(e) => setBuscar(e.target.value)}  maxLength={100}/>
+            <input
+              className="mn-search"
+              type="search"
+              name="buscar-promociones"
+              placeholder="Buscar promoción..."
+              aria-label="Buscar promoción"
+              autoComplete="off"
+              spellCheck={false}
+              value={buscar}
+              onChange={(e) => setBuscar(e.target.value)}
+              maxLength={100}
+            />
           </div>
 
           <div className="mn-view-toggle" role="group" aria-label="Cambiar vista">
@@ -1099,7 +1097,7 @@ const cargar = useCallback(async () => {
           columnas={columnas}
           datos={grupos.flatMap(([, lista]) => lista)}
           obtenerId={(p) => p.id}
-          tituloExportar="Combos y Promociones"
+          tituloExportar="Combos y promociones"
           archivoExportar="promociones"
           etiqueta="promoción"
           etiquetaPlural="promociones"

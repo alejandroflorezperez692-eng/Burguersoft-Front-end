@@ -243,15 +243,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(() => {
     const token = sessionStorage.getItem('token');
-    if (token && token !== 'demo-token-sin-backend') {
-      apiClient.post('/logout').catch(() => {});
-    }
+
     setLoading(true);
+    setCerrandoSesion(true);
+    setUser(null);
     sessionStorage.removeItem('token');
     sessionStorage.removeItem('user');
-    setCerrandoSesion(true);
+
+    // Se envía el token explícitamente porque sessionStorage ya se limpió
+    // y el interceptor de axios ya no podría añadir el header Authorization.
+    if (token && token !== 'demo-token-sin-backend') {
+      apiClient
+        .post('/logout', null, { headers: { Authorization: `Bearer ${token}` } })
+        .catch(() => {});
+    }
+
     setTimeout(() => setCerrandoSesion(false), 1500);
-    setUser(null);
     setLoading(false);
   }, []);
 

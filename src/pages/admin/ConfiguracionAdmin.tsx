@@ -4,14 +4,14 @@ import { useAuth } from '../../hooks/useAuth';
 import { useToast } from '../../components/Toast';
 import apiClient from '../../api/client';
 import HistorialPage from '../../components/HistorialModal';
-import { Eye, EyeOff } from 'lucide-react';
+import { CheckCircle2, Eye, EyeOff, XCircle } from 'lucide-react';
 import { normalizarRol } from '../../utils/roles';
 import { mensajeError } from '../../utils/errores';
-import AdminLoading from '../../components/AdminLoading';
 import { forzarCarga, soltarCarga } from '../../utils/cargaGlobal';
 import usuarioPerfil from '../../assets/img/usuario-perfil.png';
 import Boton from '../../components/Boton';
 import SelectBuscable from '../../components/SelectBuscable';
+import MensajePassword from '../../components/MensajePassword';
 import {
   maxLenDocumento,
   reglasPassword,
@@ -175,7 +175,6 @@ export default function ConfiguracionAdmin() {
 
   return (
     <div className="page-inner">
-      {cargando && <AdminLoading compact texto="Cargando configuración" subtexto="Revisando tus datos" />}
       <div className="page-header">
         <div>
           <h1>Configuración de cuenta</h1>
@@ -384,18 +383,30 @@ export default function ConfiguracionAdmin() {
                 <span className="cfg-barra-fill" style={{ width: `${(fuerza / 4) * 100}%` }} />
               </div>
 
-              <ul className="cfg-requisitos">
-                <li className={`cfg-requisito${reglas.longitud ? ' cumple' : ''}`}>
-                  <span className="cfg-requisito-icon" aria-hidden="true">{reglas.longitud ? '✓' : '×'}</span> Mínimo 8 caracteres
+              <ul className="requisitos">
+                <li className={`requisito${reglas.longitud ? ' cumple' : ''}`}>
+                  <span aria-hidden="true" style={{ color: reglas.longitud ? '#1e8e3e' : '#c8382a' }}>
+                    {reglas.longitud ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
+                  </span>
+                  Mínimo 8 caracteres
                 </li>
-                <li className={`cfg-requisito${reglas.mayuscula ? ' cumple' : ''}`}>
-                  <span className="cfg-requisito-icon" aria-hidden="true">{reglas.mayuscula ? '✓' : '×'}</span> Al menos una mayúscula
+                <li className={`requisito${reglas.mayuscula ? ' cumple' : ''}`}>
+                  <span aria-hidden="true" style={{ color: reglas.mayuscula ? '#1e8e3e' : '#c8382a' }}>
+                    {reglas.mayuscula ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
+                  </span>
+                  Al menos una mayúscula
                 </li>
-                <li className={`cfg-requisito${reglas.numero ? ' cumple' : ''}`}>
-                  <span className="cfg-requisito-icon" aria-hidden="true">{reglas.numero ? '✓' : '×'}</span> Al menos un número
+                <li className={`requisito${reglas.numero ? ' cumple' : ''}`}>
+                  <span aria-hidden="true" style={{ color: reglas.numero ? '#1e8e3e' : '#c8382a' }}>
+                    {reglas.numero ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
+                  </span>
+                  Al menos un número
                 </li>
-                <li className={`cfg-requisito${reglas.especial ? ' cumple' : ''}`}>
-                  <span className="cfg-requisito-icon" aria-hidden="true">{reglas.especial ? '✓' : '×'}</span> Al menos un símbolo (@, #, $, etc.)
+                <li className={`requisito${reglas.especial ? ' cumple' : ''}`}>
+                  <span aria-hidden="true" style={{ color: reglas.especial ? '#1e8e3e' : '#c8382a' }}>
+                    {reglas.especial ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
+                  </span>
+                  Al menos un símbolo (@, #, $, etc.)
                 </li>
               </ul>
             </div>
@@ -427,8 +438,10 @@ export default function ConfiguracionAdmin() {
                   {mostrarConf ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
-              {confirmar && confirmar !== nueva && <span className="cfg-hint cfg-hint-err">Las contraseñas no coinciden.</span>}
-              {confirmar && confirmar === nueva && nueva && <span className="cfg-hint cfg-hint-ok">✓ Coinciden</span>}
+              <MensajePassword
+                visible={!!confirmar}
+                coincide={!!nueva && confirmar === nueva}
+              />
             </div>
 
             <div className="modal-actions">

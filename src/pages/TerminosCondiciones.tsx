@@ -36,7 +36,7 @@ export default function TerminosCondiciones() {
         <h2>4. Privacidad y datos personales</h2>
         <p>
           Los datos personales se tratan conforme a nuestra{' '}
-          <Link to="/privacidad" className="auth-legal-link">Política de Privacidad</Link>.
+          <Link to="/privacidad" className="auth-legal-link">Política de privacidad</Link>.
           Al registrarte autorizas el tratamiento de tus datos para la prestación del servicio.
         </p>
         <h2>5. Modificaciones</h2>

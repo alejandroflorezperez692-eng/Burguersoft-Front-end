@@ -207,7 +207,7 @@ export default function DataTable<T>({
   );
 
   return (
-    <div className={`dt-wrap ${className ?? ''}`.trim()}>
+    <div className={`dt-wrap ${className ?? ''}`.trim()} {...(exportable ? { 'data-sin-acciones': '' } : {})}>
       {(busqueda || filtros || acciones) && (
         <div className="dt-toolbar">
           {busqueda && (

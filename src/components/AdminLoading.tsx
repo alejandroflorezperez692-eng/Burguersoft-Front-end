@@ -42,7 +42,11 @@ export default function AdminLoading({
       style={
         enLinea
           ? {
-              minHeight: area ? '65vh' : 200,
+              minHeight: area
+                ? 'max(320px, calc(100vh - var(--header-h, 92px) - 120px))'
+                : 200,
+              width: '100%',
+              boxSizing: 'border-box',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',

@@ -952,7 +952,7 @@ const load = () => {
       ? apiClient.put(`/compras/${editId}`, payload)
       : apiClient.post('/compras', payload);
     peticion.then(() => {
-      showToast('Compra registrada: la cantidad se sumó a Materia Prima');
+      showToast('Compra registrada: la cantidad se sumó a materia prima');
       sinRed.current = false;
       borrarLocal();
       setRevisando(false);
@@ -1392,7 +1392,18 @@ const load = () => {
           <circle cx="11" cy="11" r="7" />
           <line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
-        <input className="mn-search" type="text" placeholder="Buscar compra..." value={q} onChange={(e) => setQ(e.target.value)}  maxLength={100}/>
+        <input
+          className="mn-search"
+          type="search"
+          name="buscar-compras"
+          placeholder="Buscar compra..."
+          aria-label="Buscar compra"
+          autoComplete="off"
+          spellCheck={false}
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          maxLength={100}
+        />
       </div>
 
       <div className="compras-filtros" style={{ display: 'flex', alignItems: 'flex-end', gap: 12, flexWrap: 'wrap', marginBottom: 24 }}>
@@ -1564,7 +1575,7 @@ const load = () => {
       {eliminarCompra && (
         <div className="mn-modal-overlay" onClick={() => setEliminarCompra(null)}>
           <div className="mn-modal-box" onClick={(e) => e.stopPropagation()}>
-            <p>¿Eliminar esta compra? Todavía no se ha registrado en Materia Prima. Esta acción no se puede deshacer.</p>
+            <p>¿Eliminar esta compra? Todavía no se ha registrado en materia prima. Esta acción no se puede deshacer.</p>
             <div className="mn-modal-actions">
               <Boton variante="cancelar" type="button" className="mn-btn-cancel" onClick={() => setEliminarCompra(null)}>Cancelar</Boton>
               <Boton variante="eliminar" type="button" className="mn-btn-confirm" onClick={confirmarEliminarCompra}>Sí, eliminar</Boton>
@@ -1676,7 +1687,7 @@ const load = () => {
         <div className="mn-modal-overlay" onClick={() => setConfirmando(false)}>
           <div className="mn-modal-box" onClick={(e) => e.stopPropagation()}>
             <p>
-              ¿Quieres registrar esta compra? Se sumará a Materia Prima y ya no se podrá modificar ni eliminar.
+              ¿Quieres registrar esta compra? Se sumará a materia prima y ya no se podrá modificar ni eliminar.
             </p>
             <div className="mn-modal-actions">
               <Boton variante="volver" type="button" className="mn-btn-cancel" onClick={() => setConfirmando(false)}>Seguir revisando</Boton>

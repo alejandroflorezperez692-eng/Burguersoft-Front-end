@@ -64,7 +64,7 @@ export default function Ayuda() {
                   <li>En la barra superior, selecciona el botón de inicio de sesión y luego <strong>Crear cuenta</strong>, o entra directamente al registro.</li>
                   <li>Completa tus nombres, apellidos, tipo y número de documento, correo y contraseña.</li>
                   <li>La contraseña debe tener mínimo 8 caracteres, una mayúscula, un número y un símbolo.</li>
-                  <li>Confirma la contraseña, acepta los Términos y Condiciones y la Política de Privacidad.</li>
+                  <li>Confirma la contraseña, acepta los términos y condiciones y la política de privacidad.</li>
                   <li>Selecciona <strong>Registrarse</strong> y verifica tu correo con el código de 6 dígitos para completar el proceso.</li>
                 </ol>
                 <p className="ayuda-nota">

@@ -9,6 +9,7 @@ import apiClient from '../api/client';
 import { useToast } from '../components/Toast';
 import { useAuth } from '../hooks/useAuth';
 import AdminLoading from '../components/AdminLoading';
+import MensajePassword from '../components/MensajePassword';
 
 
 
@@ -152,7 +153,6 @@ export default function RestablecerContrasena() {
               maxLength={64}
               pattern="^(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}$"
               title="Mínimo 8 caracteres, una mayúscula, un número y un símbolo"
-              style={confirm ? { borderColor: coinciden ? '#1e8e3e' : '#c8382a' } : undefined}
             />
             <button
               type="button"
@@ -165,12 +165,7 @@ export default function RestablecerContrasena() {
               {show2 ? <EyeOff size={16} /> : <Eye size={16} />}
             </button>
           </div>
-          {confirm && (
-            <p className="descripcion" style={{ color: coinciden ? '#1e8e3e' : '#c8382a', fontWeight: 700, marginBottom: 12 }}>
-              {coinciden ? <CheckCircle2 size={16} aria-hidden="true" /> : <XCircle size={16} aria-hidden="true" />}
-              {' '}{coinciden ? 'Las contraseñas coinciden' : 'Las contraseñas no coinciden'}
-            </p>
-          )}
+          <MensajePassword visible={!!confirm} coincide={coinciden} />
 
 
           <button type="submit" className="btn-primario" disabled={loading}><KeyRoundIcon size={16} className="btn-ico" aria-hidden="true" />

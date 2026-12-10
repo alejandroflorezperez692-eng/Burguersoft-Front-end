@@ -36,7 +36,7 @@ export async function agregarPortada(
   const logo = await logoBase64();
   if (logo) {
     const id = libro.addImage({ base64: logo.base64, extension: logo.extension });
-    hoja.addImage(id, { tl: { col: 0.2, row: 0.2 }, ext: { width: 96, height: 96 } });
+    hoja.addImage(id, { tl: { col: 0.2, row: 0.2 }, ext: { width: 110, height: 90 } });
   }
 
   hoja.mergeCells('B2:C2');

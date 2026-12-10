@@ -151,7 +151,6 @@ function Panel({ titulo, children, scroll }: { titulo: string; children: ReactNo
         <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: 15, fontWeight: 700, margin: 0, color: 'var(--text-900)' }}>
           {titulo}
         </h3>
-        <BotonPdfGrafica titulo={titulo} />
       </div>
       <div style={scroll ? { maxHeight: 360, overflowY: 'auto', paddingRight: 6 } : undefined}>{children}</div>
     </div>
@@ -745,14 +744,16 @@ export default function ReportesAdmin({ vista: vistaProp, onRango }: ReportesAdm
           <h1>{vistaProp ? `Reporte de ${VISTAS.find((v) => v.id === vistaProp)?.label.toLowerCase()}` : 'Reportes'}</h1>
           <p className="subtitulo">Consulta por rango de fechas · máximo {MAX_DIAS} días por reporte</p>
         </div>
-        <Boton variante="excel"
-          type="button"
-          className="btn-primary"
-          onClick={exportarExcel}
-          disabled={!hayDatos}
-          style={{ opacity: hayDatos ? 1 : 0.5, cursor: hayDatos ? 'pointer' : 'not-allowed' }}
-        >EXCEL</Boton>
-        {vistaProp && hayDatos && (<BotonPdfGrafica titulo={`Reporte de ${VISTAS.find((v) => v.id === vistaProp)?.label.toLowerCase()} (${desde} a ${hasta})`} selector="#reporte-contenido" />)}
+        <div data-no-pdf style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+          <Boton variante="excel"
+            type="button"
+            className="btn-primary"
+            onClick={exportarExcel}
+            disabled={!hayDatos}
+            style={{ opacity: hayDatos ? 1 : 0.5, cursor: hayDatos ? 'pointer' : 'not-allowed' }}
+          >EXCEL</Boton>
+          {vistaProp && hayDatos && (<BotonPdfGrafica titulo={`Reporte de ${VISTAS.find((v) => v.id === vistaProp)?.label.toLowerCase()} (${desde} a ${hasta})`} selector="#reporte-contenido" />)}
+        </div>
       </div>
 
       <div className="reporte-marca">

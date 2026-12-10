@@ -180,6 +180,9 @@ export default function BackupsAdmin() {
   const [items, setItems] = useState<Backup[]>([]);
   const [tablas, setTablas] = useState<Tabla[]>([]);
   const [buscar, setBuscar] = useState<string>('');
+  // El navegador tiende a rellenar este campo con datos guardados (usuario/contraseña).
+  // Se mantiene de solo lectura hasta que el usuario lo toca para impedir el autocompletado.
+  const [buscarBloqueado, setBuscarBloqueado] = useState(true);
   const [loading, setLoading] = useState(true);
 
 
@@ -566,8 +569,8 @@ export default function BackupsAdmin() {
       id: 'fecha',
       header: 'Fecha y hora',
       accessor: (b) => (b.fecha ? new Date(b.fecha) : null),
-      exportValue: (b) => (b.fecha ? new Date(b.fecha).toLocaleString() : ''),
-      cell: (b) => (b.fecha ? new Date(b.fecha).toLocaleString() : '—'),
+      exportValue: (b) => (b.fecha ? new Date(b.fecha).toLocaleString(undefined, { hour12: true }) : ''),
+      cell: (b) => (b.fecha ? new Date(b.fecha).toLocaleString(undefined, { hour12: true }) : '—'),
     },
     {
       id: 'tamano',
@@ -687,11 +690,18 @@ export default function BackupsAdmin() {
           </svg>
           <input
             className="mn-search"
-            type="text"
+            type="search"
+            name="buscar-copias"
             placeholder="Buscar copia..."
+            aria-label="Buscar copia"
+            autoComplete="new-password"
+            spellCheck={false}
+            readOnly={buscarBloqueado}
+            onFocus={() => setBuscarBloqueado(false)}
+            onBlur={() => setBuscarBloqueado(true)}
             value={buscar}
             onChange={(e) => setBuscar(e.target.value)}
-           maxLength={100}/>
+            maxLength={100}/>
         </div>
       </div>
 
@@ -861,7 +871,7 @@ export default function BackupsAdmin() {
 
             <p className="bk-warn">
               ATENCIÓN: antes de restaurar, el sistema creará automáticamente una copia de seguridad de
-              prevención (PRE-RESTAURACION) por si necesitas deshacer el proceso.
+              prevención (PRE-RESTAURACIÓN) por si necesitas deshacer el proceso.
             </p>
 
             <div className="form-group" style={{ marginBottom: 0 }}>

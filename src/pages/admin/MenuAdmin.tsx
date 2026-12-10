@@ -53,6 +53,8 @@ const MAX_QUITAR = 10;
 const MAX_PRECIO_ADICION = 50000;
 type FilaAdicion = { id?: number; nombre: string; precio: string; tipo: 'adicion' | 'quitar' };
 const miles = (v: string) => (v === '' ? '' : Number(v).toLocaleString('es-CO'));
+/** Nombre de producto: sin números (se eliminan al escribir o pegar). */
+const sinNumeros = (v: string) => v.replace(/\d/g, '');
 
 function MnFormSelect({
   id,
@@ -182,6 +184,9 @@ const normalizar = (s: unknown) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
 
+/** Nombre comparable: sin mayúsculas, tildes ni espacios repetidos. */
+const normalizarNombre = (s: unknown) => normalizar(s).replace(/\s+/g, ' ').trim();
+
 const estadoVisible = (p: Producto): Estado => (p.estado === 'Agotado' ? 'Agotado' : 'Disponible');
 
 const estadoClase = (e: Estado) => `mn-estado-${e.replace(/ /g, '_')}`;
@@ -190,6 +195,9 @@ const mensajeError = (err: unknown, porDefecto: string): string => {
   const data = (err as { response?: { data?: { message?: string; errors?: Record<string, string[]> } } })?.response?.data;
   const primero = data?.errors ? Object.values(data.errors)[0]?.[0] : undefined;
   const msg = primero || data?.message || porDefecto;
+  if (/nombre/i.test(msg) && /(ya existe|duplicad|unique|taken|already)/i.test(msg)) {
+    return 'Ya existe un producto con ese nombre. Usa un nombre diferente.';
+  }
   if (/23503|foreign key|sale_details|llave for[aá]nea/i.test(msg)) {
     return 'No se puede eliminar porque tiene ventas registradas. Puedes desactivarlo.';
   }
@@ -422,11 +430,27 @@ export default function MenuAdmin() {
     setMostrarForm(false);
   };
 
-  const nombreValido = form.nombre.trim().length >= 2 && form.nombre.trim().length <= 40 && !/[<>]/.test(form.nombre);
+  const nombreValido = form.nombre.trim().length >= 2 && form.nombre.trim().length <= 40 && !/[<>]/.test(form.nombre) && !/\d/.test(form.nombre);
   const valorNum = Number(form.valor);
 
+  const productoEditado = useMemo(
+    () => (editId !== null ? productos.find((p) => p.id === editId) ?? null : null),
+    [productos, editId],
+  );
+
+  const nombreDuplicado = useMemo(() => {
+    const nombre = normalizarNombre(form.nombre);
+    if (!nombre) return null;
+
+    // Al editar, conservar el mismo nombre no cuenta como duplicado aunque
+    // ya exista otro producto antiguo con ese nombre.
+    if (productoEditado && normalizarNombre(productoEditado.nombre) === nombre) return null;
+
+    return productos.find((p) => p.id !== editId && normalizarNombre(p.nombre) === nombre) ?? null;
+  }, [form.nombre, productos, editId, productoEditado]);
+
   const errores = {
-    nombre: !nombreValido,
+    nombre: !nombreValido || !!nombreDuplicado,
     valor: form.valor === '' || !Number.isFinite(valorNum) || valorNum < 1 || valorNum > 999999999,
     categoria: !form.categoria,
     estado: !form.estado,
@@ -470,7 +494,11 @@ export default function MenuAdmin() {
     setIntentado(true);
     if (!validarCamposVisibles()) return;
     if (!nombreValido) {
-      showToast('El nombre debe tener entre 2 y 40 caracteres y no puede incluir < o >', true);
+      showToast('El nombre debe tener entre 2 y 40 caracteres, sin números y sin < o >', true);
+      return;
+    }
+    if (nombreDuplicado) {
+      showToast(`Ya existe un producto llamado "${nombreDuplicado.nombre}". Usa un nombre diferente.`, true);
       return;
     }
     if (form.valor === '' || !Number.isFinite(valorNum) || valorNum < 1 || valorNum > 999999999) {
@@ -558,8 +586,15 @@ export default function MenuAdmin() {
             <div className="mn-form-left">
               <div className="mn-field">
                 <label htmlFor="mn-nombre">Nombre <span className="mn-req">*</span></label>
-                <input id="mn-nombre" style={rojo(errores.nombre)} type="text" required minLength={2} maxLength={40} placeholder="Ej: Hamburguesa Especial"
-                  value={form.nombre} onChange={setCampo('nombre')} />
+                <input id="mn-nombre" style={rojo(errores.nombre)} type="text" required minLength={2} maxLength={40} placeholder="Ej: Hamburguesa especial"
+                  value={form.nombre}
+                  onKeyDown={(e) => {
+                    if (e.key.length === 1 && /\d/.test(e.key)) e.preventDefault();
+                  }}
+                  onChange={(e) => setForm((f) => ({ ...f, nombre: sinNumeros(e.target.value) }))} />
+                {intentado && nombreDuplicado && (
+                  <MensajeError>Ya existe un producto con ese nombre.</MensajeError>
+                )}
               </div>
 
               <div className="mn-row-3">
@@ -713,7 +748,7 @@ export default function MenuAdmin() {
                               <input
                                 type="text"
                                 maxLength={40}
-                                placeholder="Ej: Salsa blanca (el cliente verá «Sin Salsa blanca»)"
+                                placeholder="Ej: salsa blanca (el cliente verá «Sin salsa blanca»)"
                                 value={a.nombre}
                                 onChange={(e) =>
                                   setAdiciones((l) => l.map((x, j) => (j === i ? { ...x, nombre: e.target.value } : x)))
@@ -799,7 +834,7 @@ export default function MenuAdmin() {
 
         <div className="mn-form-footer">
           <button type="submit" className="mn-btn-submit" disabled={guardando}><SaveIcon size={16} className="btn-ico" aria-hidden="true" />
-            {guardando ? 'Guardando…' : editId ? 'Guardar cambios' : 'Guardar Producto'}
+            {guardando ? 'Guardando…' : editId ? 'Guardar cambios' : 'Guardar producto'}
           </button>
           <Boton variante="cancelar" type="button" className="mn-btn-cancel" onClick={limpiarFormulario}>Cancelar</Boton>
         </div>
@@ -923,8 +958,18 @@ export default function MenuAdmin() {
               <circle cx="11" cy="11" r="7" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
-            <input className="mn-search" type="text" placeholder="Buscar por nombre, descripción o categoría..."
-              value={buscar} onChange={(e) => setBuscar(e.target.value)}  maxLength={100}/>
+            <input
+              className="mn-search"
+              type="search"
+              name="buscar-menu"
+              placeholder="Buscar por nombre, descripción o categoría..."
+              aria-label="Buscar producto"
+              autoComplete="off"
+              spellCheck={false}
+              value={buscar}
+              onChange={(e) => setBuscar(e.target.value)}
+              maxLength={100}
+            />
           </div>
 
           <div className="mn-view-toggle" role="group" aria-label="Cambiar vista">
@@ -1015,7 +1060,7 @@ export default function MenuAdmin() {
           columnas={columnas}
           datos={grupos.flatMap(([, lista]) => lista)}
           obtenerId={(p) => p.id}
-          tituloExportar="Menú de Productos"
+          tituloExportar="Menú de productos"
           archivoExportar="menu"
           etiqueta="producto"
           busqueda={false}

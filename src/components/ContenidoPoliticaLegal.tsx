@@ -32,7 +32,7 @@ export default function ContenidoPoliticaLegal({
 
   return (
     <div className={enModal ? 'legal-page legal-page-modal' : 'legal-page'}>
-        <h1 className="legal-titulo">TÉRMINOS, DATOS PERSONALES Y CONDICIONES DE USO</h1>
+        <h1 className="legal-titulo">Términos, datos personales y condiciones de uso</h1>
         <p className="legal-actualizacion">
           Última actualización: {ACTUALIZACION}
         </p>
@@ -41,9 +41,9 @@ export default function ContenidoPoliticaLegal({
           <strong>Contenido</strong>
           <ul>
             <li><a href={`#${id('terminos')}`}
-              onClick={(event) => irASeccion(event, 'terminos')}>1. Términos y Condiciones de Uso</a></li>
+              onClick={(event) => irASeccion(event, 'terminos')}>1. Términos y condiciones de uso</a></li>
             <li><a href={`#${id('datos')}`}
-              onClick={(event) => irASeccion(event, 'datos')}>2. Política de Tratamiento de Datos Personales (Habeas Data)</a></li>
+              onClick={(event) => irASeccion(event, 'datos')}>2. Política de tratamiento de datos personales (Habeas Data)</a></li>
             <li><a href={`#${id('derechos')}`}
               onClick={(event) => irASeccion(event, 'derechos')}>3. Derechos del titular y cómo ejercerlos</a></li>
             <li><a href={`#${id('cookies')}`}
@@ -54,12 +54,12 @@ export default function ContenidoPoliticaLegal({
         </nav>
 
         <section id={id('terminos')}>
-          <h2>1. Términos y Condiciones de Uso</h2>
+          <h2>1. Términos y condiciones de uso</h2>
 
           <h3>1.1 Aceptación</h3>
           <p>
             Al registrarte, iniciar sesión o usar la plataforma BurguerSoft aceptas estos términos
-            y la Política de Tratamiento de Datos Personales. Si no estás de acuerdo, no debes usar
+            y la política de tratamiento de datos personales. Si no estás de acuerdo, no debes usar
             el servicio.
           </p>
 
@@ -111,7 +111,7 @@ export default function ContenidoPoliticaLegal({
         </section>
 
         <section id={id('datos')}>
-          <h2>2. Política de Tratamiento de Datos Personales (Habeas Data)</h2>
+          <h2>2. Política de tratamiento de datos personales (Habeas Data)</h2>
 
           <h3>2.1 Marco normativo</h3>
           <p>
