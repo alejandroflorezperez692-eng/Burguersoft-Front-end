@@ -161,7 +161,9 @@ a {
   padding: 16px;
   width: min(420px, calc(100vw - 32px));
   box-shadow: var(--shadow-lg);
-  z-index: 150;
+  /* Por encima de la capa de escala de grises: el panel de accesibilidad
+     conserva su color para poder seguir usando sus controles. */
+  z-index: 2147483647;
   display: none;
   flex-direction: column;
   gap: 10px;
@@ -319,7 +321,7 @@ a {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 150;
+  z-index: 2147483647;
   transition:
     transform 0.2s,
     box-shadow 0.2s,
@@ -587,11 +589,16 @@ body.dark-mode .acc-btn-tile:active {
   opacity: 0.6;
 }
 
+/* Escala de grises: la capa debe quedar por encima de los elementos fijos
+   que tienen su propio z-index (header público 1000, menú admin 90, modales)
+   para que también se vean en gris. pointer-events: none mantiene todo
+   interactivo; el panel y el botón de accesibilidad quedan por encima para
+   conservar su color. */
 body.acc-grises::after {
   content: '';
   position: fixed;
   inset: 0;
-  z-index: 140;
+  z-index: 2147483646;
   pointer-events: none;
   backdrop-filter: grayscale(1);
   -webkit-backdrop-filter: grayscale(1);

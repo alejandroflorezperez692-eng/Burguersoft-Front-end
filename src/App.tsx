@@ -50,7 +50,6 @@ const CierreInventarioAdmin = lazy(() => import('./pages/admin/CierreInventarioA
 const Ayuda = lazy(() => import('./pages/admin/Ayuda'));
 const AyudaCliente = lazy(() => import('./pages/AyudaCliente'));
 const InventarioAdmin = lazy(() => import('./pages/admin/InventarioAdmin'));
-const Creditos = lazy(() => import('./pages/Creditos'));
 
 
 /* Registra la carga del módulo mientras el cargador global cubre la transición. */
@@ -108,7 +107,6 @@ export default function App() {
           <Route path="/politica-legal" element={<PoliticaLegal />} />
           <Route path="/terminos" element={<TerminosCondiciones />} />
           <Route path="/privacidad" element={<PoliticaPrivacidad />} />
-          <Route path="/creditos" element={<Creditos />} />
           <Route path="/recuperar-contrasena" element={<RecuperarContrasena />} />
           <Route path="/verificar-codigo" element={<VerificarCodigo />} />
           <Route path="/restablecer-contrasena" element={<RestablecerContrasena />} />

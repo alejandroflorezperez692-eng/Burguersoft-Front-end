@@ -36,10 +36,8 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <p>&copy; 2026 BURGUERSOFT – EL ORIENTE. Todos los derechos reservados.</p>
-        <p>Imágenes y logotipos propios © Burguersoft.</p>
        <nav className="footer-legal" aria-label="Enlaces legales">
   <Link to="/politica-legal">Términos, datos personales y condiciones de uso</Link>
-  <Link to="/creditos">Créditos y licencias</Link>
 </nav>
       </div>
     </footer>

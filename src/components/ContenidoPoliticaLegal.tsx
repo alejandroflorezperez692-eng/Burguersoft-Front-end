@@ -1,5 +1,4 @@
 import type { MouseEvent, ReactNode } from 'react';
-import { Link } from 'react-router-dom';
 import Boton from './Boton';
 
 const RESPONSABLE = {
@@ -91,9 +90,7 @@ export default function ContenidoPoliticaLegal({
             Te comprometes a no usar la plataforma para fines ilícitos, a no intentar acceder sin
             autorización a otras cuentas o sistemas, y a no alterar su funcionamiento. El nombre,
             logos, textos, imágenes y software de la plataforma pertenecen a {RESPONSABLE.razonSocial}
-            {' '}o a sus licenciantes y no pueden copiarse sin autorización. Los recursos de
-            terceros y sus licencias se detallan en{' '}
-            <Link to="/creditos" className="auth-legal-link">Créditos y licencias</Link>.
+            {' '}o a sus licenciantes y no pueden copiarse sin autorización.
           </p>
 
           <h3>1.6 Limitación de responsabilidad</h3>

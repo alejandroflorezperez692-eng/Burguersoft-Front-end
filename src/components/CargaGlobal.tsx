@@ -48,7 +48,6 @@ const ETIQUETAS: Record<string, string> = {
   '/terminos': 'Términos y condiciones',
   '/privacidad': 'Política de privacidad',
   '/terminos-y-condiciones': 'Términos y condiciones',
-  '/creditos': 'Créditos y licencias',
 };
 
 function textoDeRuta(pathname: string): string {
