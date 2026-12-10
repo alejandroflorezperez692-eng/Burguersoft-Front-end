@@ -640,11 +640,6 @@ html body:not(#_) *::-webkit-scrollbar-button:single-button:horizontal:increment
 
 
 /* =====================================================================
-   Sin migas de pan (Inicio > Nosotros) en ninguna página
+   Migas de pan visibles en todas las páginas
    ===================================================================== */
-html body:not(#_) :is(.public-breadcrumbs, .admin-breadcrumbs, .breadcrumbs-wrap) {
-  display: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  height: 0 !important;
-}
+/* Las migas de pan se muestran en todas las páginas públicas y en el panel. */

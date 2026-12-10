@@ -6,6 +6,7 @@ import Footer from '../components/Footer';
 import '../styles/public.css';
 import nosotrosImg1 from '../assets/img/nosotros-1.png';
 import nosotrosImg2 from '../assets/img/nosotros-2.png';
+import mapaUbicacion from '../assets/img/mapa-ubicacion.jpg';
 import '../styles/public.css';
 
 const IMAGENES_NOSOTROS = [nosotrosImg1, nosotrosImg2];
@@ -169,14 +170,15 @@ export default function Nosotros() {
       </section>
 
       <section className="map-content">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1211.7190490619414!2d-72.92133471077832!3d5.707706883119887!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e6a45e9b0c4a911%3A0x995f54933198b328!2sCl.%209%20%23%201A-43%2C%20Sogamoso%2C%20Boyac%C3%A1!5e1!3m2!1ses-419!2sco!4v1782927865632!5m2!1ses-419!2sco"
-          title="Ubicación El Oriente"
-          className="nosotros-map"
-          allowFullScreen
-          loading="lazy"
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
+        <figure className="mapa-ubicacion">
+          <img
+            src={mapaUbicacion}
+            alt="Mapa de ubicación de El Oriente en Calle 9 # 1A-43, Barrio El Oriente, Sogamoso, Boyacá"
+            className="nosotros-map"
+            loading="lazy"
+          />
+          <figcaption className="mapa-marca-agua">Tomado por El Oriente</figcaption>
+        </figure>
       </section>
 
       <Footer />

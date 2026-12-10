@@ -156,6 +156,13 @@ const RECURSOS: Recurso[] = [
     licencia: 'Uso propio del proyecto',
   },
   {
+    recurso: 'Imagen del mapa de ubicación (Nosotros)',
+    autor: 'Google Maps / captura del equipo del proyecto',
+    fuente: 'Google Maps (maps.google.com)',
+    fecha: '2026',
+    licencia: 'Captura con atribución de Google; uso académico del proyecto',
+  },
+  {
     recurso: 'Iconos de navegación y paneles (PNG/SVG)',
     autor: PROYECTO,
     fuente: 'Creación propia para el aplicativo',

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
+import { Trash2 } from 'lucide-react';
 import '../styles/mesas-visual.css';
 
 export interface MesaData {
@@ -15,10 +16,12 @@ interface Props {
   seleccionada: boolean;
   onSelect: () => void;
   money: (n: number) => string;
+  /** Solo el administrador lo recibe: muestra el botón para eliminar la mesa. */
+  onDelete?: () => void;
 }
 
 /** Mesa vista desde arriba (con sillas) y tarjeta de información al pasar el mouse. */
-export default function MesaVisual({ mesa, seleccionada, onSelect, money }: Props) {
+export default function MesaVisual({ mesa, seleccionada, onSelect, money, onDelete }: Props) {
   const [pos, setPos] = useState<{ x: number; y: number; abajo: boolean } | null>(null);
   const clase = mesa.estado.toLowerCase().replace(' ', '-');
 
@@ -35,7 +38,7 @@ export default function MesaVisual({ mesa, seleccionada, onSelect, money }: Prop
   const lista = Array.from(productos.entries());
 
   return (
-    <>
+    <div className="mv-wrap">
       <button
         type="button"
         className={`mv mv-${clase}${seleccionada ? ' sel' : ''}`}
@@ -94,6 +97,18 @@ export default function MesaVisual({ mesa, seleccionada, onSelect, money }: Prop
         </svg>
       </button>
 
+      {onDelete && (
+        <button
+          type="button"
+          className="mv-del"
+          onClick={(e) => { e.stopPropagation(); onDelete(); }}
+          aria-label={`Eliminar mesa ${mesa.numero}`}
+          data-tooltip={`Eliminar mesa ${mesa.numero}`}
+        >
+          <Trash2 size={13} aria-hidden="true" />
+        </button>
+      )}
+
       {pos && createPortal(
         <div className={`mv-tip mv-tip-${clase}${pos.abajo ? ' abajo' : ''}`} style={{ left: pos.x, top: pos.y }} role="tooltip">
           <div className="mv-tip-cab">
@@ -119,6 +134,6 @@ export default function MesaVisual({ mesa, seleccionada, onSelect, money }: Prop
         </div>,
         document.body,
       )}
-    </>
+    </div>
   );
 }

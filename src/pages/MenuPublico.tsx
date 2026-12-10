@@ -182,10 +182,12 @@ export default function MenuPublico() {
                         <img
                           src={p.img || cenaFallback}
                           alt={p.nombre ?? 'Producto'}
+                          className={p.img ? undefined : 'promo-img-fallback'}
                           loading="lazy"
                           decoding="async"
                           onError={(e) => {
                             e.currentTarget.src = cenaFallback;
+                            e.currentTarget.classList.add('promo-img-fallback');
                           }}
                         />
                         {agotado && (

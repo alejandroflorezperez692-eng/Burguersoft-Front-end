@@ -82,7 +82,7 @@ interface Props {
 
 export default function NuevaVentaModal({ abierto, onClose, onCreada, mesaInicial }: Props) {
   const { user } = useAuth();
-  const { showToast } = useToast();
+  const { showToast, confirmar } = useToast();
   const alertar = (m: unknown) => showToast(String(m), true);
   const rol = normalizarRol(user?.role);
   const esMesero = rol === 'mesero';
@@ -251,6 +251,25 @@ export default function NuevaVentaModal({ abierto, onClose, onCreada, mesaInicia
     }
   };
 
+  /** Solo el administrador ve esta acción; el backend también la restringe a su rol. */
+  const eliminarMesa = async (numero: number) => {
+    const confirmado = await confirmar(
+      `¿Eliminar la mesa ${numero}? Se quitará del salón y no se puede deshacer.`,
+      'Sí, eliminar',
+      true,
+    );
+    if (!confirmado) return;
+    try {
+      await apiClient.delete(`/mesas/${numero}`);
+      if (mesa === numero) setMesa(null);
+      await cargarMesas();
+      showToast(`Mesa ${numero} eliminada`);
+    } catch (e) {
+      const d = (e as { response?: { data?: { error?: string; message?: string } } })?.response?.data;
+      alertar(d?.error || d?.message || 'No se pudo eliminar la mesa');
+    }
+  };
+
   const cerrar = () => {
     setCarrito([]); setCombos([]); setExtras([]); setMesa(null); setCliente(''); setDireccion('');
     setTelefono(''); setRecibeNombre(''); setNotas('');
@@ -364,7 +383,14 @@ export default function NuevaVentaModal({ abierto, onClose, onCreada, mesaInicia
                 <div className="np-scroll">
                   <div className="np-mesas mv-grid">
                     {mesas.map((m) => (
-                      <MesaVisual key={m.numero} mesa={m} seleccionada={mesa === m.numero} onSelect={() => setMesa(m.numero)} money={money} />
+                      <MesaVisual
+                        key={m.numero}
+                        mesa={m}
+                        seleccionada={mesa === m.numero}
+                        onSelect={() => setMesa(m.numero)}
+                        money={money}
+                        onDelete={esAdmin ? () => eliminarMesa(m.numero) : undefined}
+                      />
                     ))}
                     {esAdmin && (
                       <Boton variante="agregar" type="button" className="np-mesa np-nueva" onClick={crearMesa}>Nueva mesa</Boton>

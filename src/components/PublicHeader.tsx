@@ -7,7 +7,6 @@ import { useCart } from '../hooks/useCart';
 import PerfilModal from './PerfilModal';
 import CartPanel from './CartPanel';
 import { forzarCarga } from '../utils/cargaGlobal';
-import Breadcrumb from './Breadcrumb';
 import { normalizarRol } from '../utils/roles';
 import ConfirmarSalida from './ConfirmarSalida';
 import { LogOut as LogOutIcon } from 'lucide-react';
@@ -158,8 +157,6 @@ export default function PublicHeader() {
           )}
         </div>
       </header>
-
-      <Breadcrumb variante="publica" />
 
       {isAuthenticated && (
         <>

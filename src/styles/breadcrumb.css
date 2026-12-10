@@ -71,23 +71,11 @@
   white-space: nowrap;
 }
 
-/* Páginas públicas: en el flujo normal, debajo del header.
-   Así nunca se esconde detrás de la barra superior al hacer scroll. */
-.breadcrumb-publica {
-  position: static;
-  z-index: 990;
-  padding: 7px max(20px, 4vw);
-  background: rgba(255, 251, 246, 0.97);
-  border-bottom: 1px solid #efe3d6;
-  backdrop-filter: blur(6px);
-}
-
 body.dark-mode .breadcrumb {
   color: #cdbba8;
 }
 
-body.dark-mode .breadcrumb-admin,
-body.dark-mode .breadcrumb-publica {
+body.dark-mode .breadcrumb-admin {
   background: rgba(22, 18, 14, 0.97);
   border-bottom-color: #3a2d22;
 }
@@ -103,8 +91,5 @@ body.dark-mode .breadcrumb-actual {
 @media (max-width: 540px) {
   .breadcrumb-admin {
     padding: 7px 14px;
-  }
-  .breadcrumb-publica {
-    padding: 6px 14px;
   }
 }

@@ -27,24 +27,7 @@ const ETIQUETAS_ADMIN: Record<string, string> = {
   '/configuracion': 'Mi perfil',
 };
 
-const ETIQUETAS_PUBLICAS: Record<string, string> = {
-  '/nosotros': 'Nosotros',
-  '/menu-publico': 'Menú',
-  '/contactanos': 'Contáctanos',
-  '/mis-compras': 'Mis compras',
-  '/checkout': 'Finalizar compra',
-  '/ayuda': 'Ayuda',
-  '/ayuda-cliente': 'Ayuda para clientes',
-  '/terminos': 'Términos y condiciones',
-  '/privacidad': 'Política de privacidad',
-  '/creditos': 'Créditos y licencias',
-  '/terminos-y-condiciones': 'Términos y condiciones',
-  '/login': 'Iniciar sesión',
-  '/registro': 'Crear cuenta',
-};
-
 type Props = {
-  variante?: 'admin' | 'publica';
   esAdministrador?: boolean;
 };
 
@@ -69,14 +52,13 @@ function visitaDesdeRuta(pathname: string): VisitaAdmin {
 }
 
 /**
- * Ruta de navegación (breadcrumb) siempre visible. En el panel interno
- * se apoya en el menú lateral; en las páginas públicas, en el header.
+ * Ruta de navegación (breadcrumb) del panel interno. Se apoya en el menú
+ * lateral y conserva un historial de las últimas pantallas visitadas.
  */
-export default function Breadcrumb({ variante = 'admin', esAdministrador = false }: Props) {
+export default function Breadcrumb({ esAdministrador = false }: Props) {
   const { pathname } = useLocation();
   const [historialAdmin, setHistorialAdmin] = useState<VisitaAdmin[]>([]);
   const historialListaRef = useRef<HTMLOListElement>(null);
-  const etiquetas = variante === 'admin' ? ETIQUETAS_ADMIN : ETIQUETAS_PUBLICAS;
   const segmentos = pathname.split('/').filter(Boolean);
   const visitaActual = visitaDesdeRuta(pathname);
   const ultimoRegistro = historialAdmin[historialAdmin.length - 1];
@@ -85,7 +67,7 @@ export default function Breadcrumb({ variante = 'admin', esAdministrador = false
     : [...historialAdmin, visitaActual].slice(-MAX_HISTORIAL_ADMIN);
 
   useEffect(() => {
-    if (variante !== 'admin' || !esAdministrador) return;
+    if (!esAdministrador) return;
 
     const visita = visitaDesdeRuta(pathname);
 
@@ -93,14 +75,14 @@ export default function Breadcrumb({ variante = 'admin', esAdministrador = false
       if (visitas[visitas.length - 1]?.ruta === visita.ruta) return visitas;
       return [...visitas, visita].slice(-MAX_HISTORIAL_ADMIN);
     });
-  }, [esAdministrador, pathname, variante]);
+  }, [esAdministrador, pathname]);
 
   useEffect(() => {
-    if (variante !== 'admin' || !esAdministrador || !historialListaRef.current) return;
+    if (!esAdministrador || !historialListaRef.current) return;
     historialListaRef.current.scrollLeft = historialListaRef.current.scrollWidth;
-  }, [esAdministrador, variante, visitas.length]);
+  }, [esAdministrador, visitas.length]);
 
-  if (variante === 'admin' && esAdministrador) {
+  if (esAdministrador) {
     return (
       <nav
         className="breadcrumb breadcrumb-admin breadcrumb-admin-historial"
@@ -124,26 +106,20 @@ export default function Breadcrumb({ variante = 'admin', esAdministrador = false
     );
   }
 
-  if (variante === 'admin' && segmentos[0] === 'reportes') return null;
-
-  // Con un solo nivel no hay ruta que mostrar: el título de la página
-  // ya cumple esa función y la barra solo ocupaba espacio.
+  if (segmentos.length === 0 || segmentos[0] === 'reportes') return null;
   if (segmentos.length < 2) return null;
 
   const migas = segmentos.map((segmento, indice) => {
     const ruta = `/${segmentos.slice(0, indice + 1).join('/')}`;
     return {
       ruta,
-      etiqueta: etiquetas[ruta] ?? embellecer(segmento),
+      etiqueta: ETIQUETAS_ADMIN[ruta] ?? embellecer(segmento),
       actual: indice === segmentos.length - 1,
     };
   });
 
   return (
-    <nav
-      className={`breadcrumb breadcrumb-${variante}`}
-      aria-label="Ruta de navegación"
-    >
+    <nav className="breadcrumb breadcrumb-admin" aria-label="Ruta de navegación">
       <ol>
         {migas.map((miga, indice) => (
           <li key={miga.ruta}>

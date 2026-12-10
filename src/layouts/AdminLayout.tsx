@@ -377,7 +377,7 @@ const salirDesdeMenuUsuario = () => {
       {menuOpen && <div className="sidebar-overlay" onClick={() => setMenuOpen(false)} aria-hidden="true" />}
 
       <div className="main-content">
-        <Breadcrumb variante="admin" esAdministrador={rol === 'admin'} />
+        <Breadcrumb esAdministrador={rol === 'admin'} />
         <Outlet />
         <AdminFooter />
       </div>

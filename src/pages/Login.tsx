@@ -31,7 +31,7 @@ export default function Login() {
     password_ok: 'Contraseña cambiada correctamente. Inicia sesión con tu nueva contraseña.',
     logout_ok: 'Has cerrado sesión correctamente.',
     sesion_expirada: 'Tu sesión expiró. Inicia sesión de nuevo.',
-    registro_ok: 'Tu cuenta fue creada. Un administrador debe activarla antes de que puedas iniciar sesión.',
+    registro_ok: 'Tu cuenta fue creada correctamente. Ya puedes iniciar sesión.',
   };
 
   const [aviso, setAviso] = useState<string | null>(null);
@@ -71,9 +71,9 @@ export default function Login() {
 
     if (faltaCorreo || faltaPassword) {
       if (faltaCorreo && faltaPassword) {
-        showToast('Ingresa tu correo o documento y tu contraseña.', true);
+        showToast('Ingresa tu correo y tu contraseña.', true);
       } else if (faltaCorreo) {
-        showToast('El campo correo o documento es obligatorio.', true);
+        showToast('El campo correo electrónico es obligatorio.', true);
       } else {
         showToast('El campo contraseña es obligatorio.', true);
       }
@@ -82,13 +82,8 @@ export default function Login() {
 
     const identificador = email.trim();
 
-    if (identificador.includes('@')) {
-      if (!esEmail(identificador)) {
-        showToast('Escribe un correo electrónico válido.', true);
-        return;
-      }
-    } else if (!/^[A-Za-z0-9-]{4,20}$/.test(identificador)) {
-      showToast('El documento debe tener entre 4 y 20 caracteres (letras o números).', true);
+    if (!esEmail(identificador)) {
+      showToast('Escribe un correo electrónico válido.', true);
       return;
     }
 

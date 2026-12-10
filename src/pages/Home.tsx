@@ -146,10 +146,12 @@ export default function Home() {
                     <img
                       src={promo.imagen || promocionFallback}
                       alt={promo.nombre}
+                      className={promo.imagen ? undefined : 'promo-img-fallback'}
                       loading="lazy"
                       decoding="async"
                       onError={(e) => {
                         e.currentTarget.src = promocionFallback;
+                        e.currentTarget.classList.add('promo-img-fallback');
                       }}
                     />
                   </div>

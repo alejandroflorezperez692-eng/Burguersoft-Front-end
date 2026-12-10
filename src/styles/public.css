@@ -839,10 +839,32 @@ body.acc-texto-ampliado .public-body .header-center a {
   height: 500px;
   border: none;
   border-radius: var(--radio-grande);
+  object-fit: cover;
   box-shadow: var(--sombra-media);
   transition:
     transform 0.45s ease,
     box-shadow 0.45s ease;
+}
+
+.public-body .mapa-ubicacion {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.public-body .mapa-marca-agua {
+  position: absolute;
+  right: 16px;
+  bottom: 34px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(30, 20, 10, 0.72);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  pointer-events: none;
 }
 
 .public-body .nosotros-map:hover {
@@ -2278,17 +2300,15 @@ body.dark-mode img.pers-img[src*="cena"] {
   filter: invert(1);
 }
 
-/* Tarjetas de promociones/productos (clientes) en modo oscuro: fondo negro y, en la imagen por defecto,
-   solo la figura (etiqueta, cubiertos, plato) en blanco. Las fotos reales (URL http/https) no se invierten. */
+/* Tarjetas de promociones/productos (clientes) en modo oscuro: fondo negro.
+   Solo el ícono de reemplazo (cuando no hay foto) se pinta de blanco para
+   que se vea sobre el fondo negro. Las fotos reales conservan sus colores. */
 body.dark-mode .public-body .promo-img-pub {
   background: #000000 !important;
   background-color: #000000 !important;
 }
-body.dark-mode .public-body .promo-img-pub img[src^="data:image/png"],
-body.dark-mode .public-body .promo-img-pub img[src*="/cena"],
-body.dark-mode .public-body .promo-img-pub img[src*="/promocion"] {
+body.dark-mode .public-body .promo-img-pub img.promo-img-fallback {
   background: transparent !important;
-  /* Figura rellena como en modo claro: silueta en blanco sólida (los huecos, como el %, se ven negros) */
   filter: brightness(0) invert(1) !important;
 }
 
