@@ -218,6 +218,7 @@ export default function CargaGlobal() {
 
   return (
     <div
+      data-carga-global
       style={{
         position: 'fixed',
         inset: 0,

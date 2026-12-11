@@ -2395,3 +2395,14 @@ html body:not(.acc-enlaces) a.btn-secundario:not(#__nunca__):focus-visible {
 #registroForm .contenedor-registro {
   padding-bottom: 24px;
 }
+
+/* ===== Errores en login / recuperar contraseña =====
+   El mensaje queda pegado a su campo y con aire antes de la siguiente etiqueta. */
+.card .input.campo-error {
+  margin-bottom: 0 !important;
+}
+
+.card form > .campo-error-msg,
+.card .campo > .campo-error-msg {
+  margin: 6px 0 18px 4px;
+}

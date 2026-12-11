@@ -11,6 +11,7 @@ import { mensajeError } from '../utils/errores';
 import CaptchaLocal, { type CaptchaLocalRef } from '../components/CaptchaLocal';
 import { isAxiosError } from 'axios';
 import { esEmail } from '../utils/validacion';
+import MensajeError from '../components/MensajeError';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -19,6 +20,13 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const [captcha, setCaptcha] = useState({ id: '', respuesta: '' });
   const [segundosRestantes, setSegundosRestantes] = useState(0);
+  const [intentado, setIntentado] = useState(false);
+  const errorCorreo = !email.trim()
+    ? 'El correo electrónico es obligatorio.'
+    : !esEmail(email.trim())
+      ? 'Escribe un correo electrónico válido.'
+      : '';
+  const errorPassword = !password.trim() ? 'La contraseña es obligatoria.' : '';
   const captchaRef = useRef<CaptchaLocalRef>(null);
 
   const { login, isAuthenticated, user } = useAuth();
@@ -66,26 +74,13 @@ export default function Login() {
 
     if (segundosRestantes > 0) return;
 
-    const faltaCorreo = !email.trim();
-    const faltaPassword = !password.trim();
-
-    if (faltaCorreo || faltaPassword) {
-      if (faltaCorreo && faltaPassword) {
-        showToast('Ingresa tu correo y tu contraseña.', true);
-      } else if (faltaCorreo) {
-        showToast('El campo correo electrónico es obligatorio.', true);
-      } else {
-        showToast('El campo contraseña es obligatorio.', true);
-      }
+    setIntentado(true);
+    if (errorCorreo || errorPassword) {
+      showToast(errorCorreo && errorPassword ? 'Ingresa tu correo y tu contraseña.' : errorCorreo || errorPassword, true);
       return;
     }
 
     const identificador = email.trim();
-
-    if (!esEmail(identificador)) {
-      showToast('Escribe un correo electrónico válido.', true);
-      return;
-    }
 
     if (password.length > 64) {
       showToast('La contraseña no puede superar los 64 caracteres.', true);
@@ -170,7 +165,9 @@ export default function Login() {
           <input
             type="email"
             id="email"
-            className="input"
+            className={`input${intentado && errorCorreo ? ' campo-error' : ''}`}
+            data-campo-invalido={intentado && errorCorreo ? 'true' : undefined}
+            aria-invalid={intentado && !!errorCorreo}
             placeholder="Correo electrónico"
             aria-label="Correo electrónico"
             autoComplete="username"
@@ -179,6 +176,7 @@ export default function Login() {
             onChange={(e) => setEmail(e.target.value)}
             required
           />
+          {intentado && errorCorreo && <MensajeError>{errorCorreo}</MensajeError>}
 
           <label htmlFor="password" className="auth-campo-label">
             CONTRASEÑA<span className="required-marker">*</span>
@@ -187,7 +185,9 @@ export default function Login() {
             <input
               type={mostrarPassword ? 'text' : 'password'}
               id="password"
-              className="input"
+              className={`input${intentado && errorPassword ? ' campo-error' : ''}`}
+              data-campo-invalido={intentado && errorPassword ? 'true' : undefined}
+              aria-invalid={intentado && !!errorPassword}
               placeholder="Ingresa tu contraseña"
               aria-label="Contraseña"
               autoComplete="current-password"
@@ -207,6 +207,7 @@ export default function Login() {
               {mostrarPassword ? <EyeOff size={16} /> : <Eye size={16} />}
             </button>
           </div>
+          {intentado && errorPassword && <MensajeError>{errorPassword}</MensajeError>}
 
           {segundosRestantes > 0 && (
             <p role="alert" style={{ color: '#e53935', fontSize: 13, fontWeight: 600, margin: '8px 0' }}>

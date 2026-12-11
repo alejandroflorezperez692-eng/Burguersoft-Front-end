@@ -75,15 +75,39 @@ const ESTILOS = `
   }
 `;
 
+const CLAVE_CHAT = 'burgiChatCliente';
+
+/** Recupera la conversación guardada para este usuario (sobrevive a recargar la página). */
+function leerChat(dueno: string): { abierto: boolean; mensajes: Mensaje[] } {
+  try {
+    const crudo = sessionStorage.getItem(CLAVE_CHAT);
+    if (crudo) {
+      const d = JSON.parse(crudo);
+      if (d?.dueno === dueno && Array.isArray(d.mensajes)) {
+        return { abierto: !!d.abierto, mensajes: d.mensajes.slice(-30) };
+      }
+    }
+  } catch { /* sin almacenamiento */ }
+  return { abierto: false, mensajes: [] };
+}
+
 export default function AsistenteCliente() {
   const { user } = useAuth();
-  const [abierto, setAbierto] = useState(false);
-  const [mensajes, setMensajes] = useState<Mensaje[]>([]);
+  const dueno = String(user?.id ?? user?.email ?? 'invitado');
+  const [guardado] = useState(() => leerChat(dueno));
+  const [abierto, setAbierto] = useState(guardado.abierto);
+  const [mensajes, setMensajes] = useState<Mensaje[]>(guardado.mensajes);
   const [texto, setTexto] = useState('');
   const [pensando, setPensando] = useState(false);
   const [saludo, setSaludo] = useState(false);
   const fin = useRef<HTMLDivElement>(null);
   const entrada = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(CLAVE_CHAT, JSON.stringify({ dueno, abierto, mensajes: mensajes.slice(-30) }));
+    } catch { /* sin almacenamiento */ }
+  }, [dueno, abierto, mensajes]);
 
   useEffect(() => {
     fin.current?.scrollIntoView({ behavior: 'smooth' });
@@ -436,7 +460,8 @@ export function ConAsistenteCliente() {
   return (
     <>
       <Outlet />
-      {user && <AsistenteCliente />}
+      {/* Siempre visible (con o sin sesión). La key reinicia el chat al cambiar de usuario. */}
+      <AsistenteCliente key={String(user?.id ?? user?.email ?? 'invitado')} />
     </>
   );
 }

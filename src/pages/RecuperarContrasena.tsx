@@ -11,6 +11,7 @@ import iconoBloqueo from '../assets/img/bloquear.png';
 import AdminLoading from '../components/AdminLoading';
 import { Send as SendIcon } from 'lucide-react';
 import { esEmail } from '../utils/validacion';
+import MensajeError from '../components/MensajeError';
 
 function segundosRestantesBloqueo(): number {
   const hasta = Number(sessionStorage.getItem('bloqueo_correo_hasta') ?? '0');
@@ -21,6 +22,12 @@ function segundosRestantesBloqueo(): number {
 export default function RecuperarContrasena() {
   const [correo, setCorreo] = useState(() => sessionStorage.getItem('correo_recuperacion') ?? '');
   const [loading, setLoading] = useState(false);
+  const [intentado, setIntentado] = useState(false);
+  const errorCorreo = !correo.trim()
+    ? 'El correo electrónico es obligatorio.'
+    : !esEmail(correo.trim().toLowerCase())
+      ? 'Escribe un correo electrónico válido (ej: nombre@dominio.com).'
+      : '';
   const [bloqueo, setBloqueo] = useState(() => segundosRestantesBloqueo());
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -50,12 +57,9 @@ export default function RecuperarContrasena() {
     event.preventDefault();
     if (bloqueado) return;
     const emailLimpio = correo.trim().toLowerCase();
-    if (!emailLimpio) {
-      showToast('Por favor ingresa un correo válido.', true);
-      return;
-    }
-    if (!esEmail(emailLimpio)) {
-      showToast('Escribe un correo electrónico válido (ej: nombre@dominio.com).', true);
+    setIntentado(true);
+    if (errorCorreo) {
+      showToast(errorCorreo, true);
       return;
     }
     setLoading(true);
@@ -114,7 +118,9 @@ export default function RecuperarContrasena() {
               <input
                 id="rec-email"
                 type="email"
-                className="input"
+                className={`input${intentado && errorCorreo ? ' campo-error' : ''}`}
+                data-campo-invalido={intentado && errorCorreo ? 'true' : undefined}
+                aria-invalid={intentado && !!errorCorreo}
                 placeholder="Correo electrónico (obligatorio)"
                 value={correo}
                 onChange={(e) => setCorreo(e.target.value)}
@@ -122,6 +128,7 @@ export default function RecuperarContrasena() {
                 required
                 disabled={bloqueado}
               />
+              {intentado && errorCorreo && <MensajeError>{errorCorreo}</MensajeError>}
             </div>
 
             <button type="submit" className="btn-primario" disabled={loading || bloqueado}><SendIcon size={16} className="btn-ico" aria-hidden="true" />

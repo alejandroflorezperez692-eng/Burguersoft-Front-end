@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import apiClient from '../api/client';
 import { useAuth } from '../hooks/useAuth';
+import { historialLigero, respuestaInmediata } from '../utils/chatRapido';
 import { normalizarRol } from '../utils/roles';
 import Boton from './Boton';
 import { ArrowRight, Ban, BadgePercent, ChefHat, ChartColumn, ClipboardList, Coins, Flame, Gift, MapPin, Package, Receipt, TrendingUp, Utensils, type LucideIcon } from 'lucide-react';
@@ -18,6 +19,27 @@ interface Mensaje {
   grafica?: Grafica;
   
   error?: boolean;
+}
+
+type ChatGuardado = { abierto: boolean; mensajes: Mensaje[] };
+
+/** La conversación se guarda por usuario para que recargar no la borre. */
+function leerChat(clave: string): ChatGuardado {
+  try {
+    const crudo = sessionStorage.getItem(clave);
+    if (!crudo) return { abierto: false, mensajes: [] };
+    const datos = JSON.parse(crudo) as Partial<ChatGuardado>;
+    const mensajes = Array.isArray(datos.mensajes)
+      ? datos.mensajes.filter(
+          (m): m is Mensaje =>
+            !!m && typeof m.content === 'string' && (m.role === 'user' || m.role === 'assistant'),
+        )
+      : [];
+
+    return { abierto: datos.abierto === true, mensajes };
+  } catch {
+    return { abierto: false, mensajes: [] };
+  }
 }
 
 
@@ -249,13 +271,25 @@ export default function AsistenteIA() {
   const personal = rol === 'cocinero' || rol === 'cajero' || rol === 'mesero' ? SUGERENCIAS_PERSONAL[rol] : null;
   const sugerencias: readonly string[] = personal ? personal.textos : SUGERENCIAS;
   const iconos: readonly LucideIcon[] = personal ? personal.iconos : ICONOS;
-  const [abierto, setAbierto] = useState(false);
-  const [mensajes, setMensajes] = useState<Mensaje[]>([]);
+  const [abierto, setAbierto] = useState(() => leerChat(`burgiChatIA:${user?.id ?? 'invitado'}`).abierto);
+  const [mensajes, setMensajes] = useState<Mensaje[]>(() => leerChat(`burgiChatIA:${user?.id ?? 'invitado'}`).mensajes);
   const [texto, setTexto] = useState('');
   const [pensando, setPensando] = useState(false);
   const [saludo, setSaludo] = useState(false);
   const fin = useRef<HTMLDivElement>(null);
   const entrada = useRef<HTMLTextAreaElement>(null);
+  const consulta = useRef<AbortController | null>(null);
+  const claveChat = `burgiChatIA:${user?.id ?? 'invitado'}`;
+
+  useEffect(() => () => consulta.current?.abort(), []);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(claveChat, JSON.stringify({ abierto, mensajes: mensajes.slice(-40) }));
+    } catch {
+      /* sin almacenamiento */
+    }
+  }, [claveChat, abierto, mensajes]);
 
   useEffect(() => {
     fin.current?.scrollIntoView({ behavior: 'smooth' });
@@ -280,14 +314,23 @@ export default function AsistenteIA() {
     const mensaje = (pregunta ?? texto).trim();
     if (!mensaje || pensando) return;
 
-   
-    const historial = mensajes
-      .filter((m) => !m.error)
-      .slice(-10)
-      .map(({ role, content }) => ({ role, content }));
+    // Saludos y agradecimientos se contestan al instante, sin ir al servidor.
+    const inmediata = respuestaInmediata(mensaje, 'negocio');
+    if (inmediata) {
+      setMensajes((m) => [...m, { role: 'user', content: mensaje }, { role: 'assistant', content: inmediata }]);
+      setTexto('');
+      return;
+    }
+
+    const previos = mensajes.filter((m) => !m.error).map(({ role, content }) => ({ role, content }));
+    const historial = historialLigero(previos);
+
     setMensajes((m) => [...m, { role: 'user', content: mensaje }]);
     setTexto('');
+
     setPensando(true);
+    const control = new AbortController();
+    consulta.current = control;
 
     try {
       const { data } = await apiClient.post<{ respuesta: string; grafica?: Grafica | null }>('/asistente/chat', {
@@ -296,9 +339,14 @@ export default function AsistenteIA() {
         historial,
       }, {
         timeout: 260000,
+        signal: control.signal,
       });
       setMensajes((m) => [...m, { role: 'assistant', content: data.respuesta, grafica: data.grafica ?? undefined }]);
     } catch (e) {
+      if (control.signal.aborted) {
+        setMensajes((m) => [...m, { role: 'assistant', content: 'Cancelé la consulta. Pregúntame otra cosa cuando quieras.', error: true }]);
+        return;
+      }
       const status = (e as { response?: { status?: number } })?.response?.status;
       const code = (e as { code?: string })?.code;
       let aviso: string;
@@ -313,9 +361,12 @@ export default function AsistenteIA() {
       else aviso = `No pude responder (error ${status}).`;
       setMensajes((m) => [...m, { role: 'assistant', content: aviso, error: true }]);
     } finally {
+      consulta.current = null;
       setPensando(false);
     }
   };
+
+  const detener = () => consulta.current?.abort();
 
   return (
     <>
@@ -530,14 +581,21 @@ export default function AsistenteIA() {
               <button
                 type="button"
                 className="burgi-enviar"
-                onClick={() => enviar()}
-                disabled={pensando || !texto.trim()}
-                aria-label="Enviar"
-                style={{ width: 44, height: 44, borderRadius: '50%', border: 'none', background: 'linear-gradient(135deg, #E8821A, #cf6e12)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0, cursor: pensando || !texto.trim() ? 'default' : 'pointer', opacity: pensando || !texto.trim() ? 0.45 : 1, flexShrink: 0 }}
+                onClick={() => (pensando ? detener() : enviar())}
+                disabled={!pensando && !texto.trim()}
+                aria-label={pensando ? 'Detener la consulta' : 'Enviar'}
+                title={pensando ? 'Detener la consulta' : 'Enviar'}
+                style={{ width: 44, height: 44, borderRadius: '50%', border: 'none', background: 'linear-gradient(135deg, #E8821A, #cf6e12)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0, cursor: !pensando && !texto.trim() ? 'default' : 'pointer', opacity: !pensando && !texto.trim() ? 0.45 : 1, flexShrink: 0 }}
               >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M3.4 20.4 21 12 3.4 3.6l0 6.5 12 1.9-12 1.9z" />
-                </svg>
+                {pensando ? (
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <rect x="3.5" y="3.5" width="9" height="9" rx="1.8" />
+                  </svg>
+                ) : (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M3.4 20.4 21 12 3.4 3.6l0 6.5 12 1.9-12 1.9z" />
+                  </svg>
+                )}
               </button>
             </div>
           </div>
