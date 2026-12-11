@@ -456,12 +456,15 @@ export default function AsistenteCliente() {
 }
 
 export function ConAsistenteCliente() {
-  const { user } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   return (
     <>
       <Outlet />
-      {/* Siempre visible (con o sin sesión). La key reinicia el chat al cambiar de usuario. */}
-      <AsistenteCliente key={String(user?.id ?? user?.email ?? 'invitado')} />
+      {/* El asistente es solo para clientes con sesión iniciada.
+          La key reinicia el chat al cambiar de usuario. */}
+      {isAuthenticated && user && (
+        <AsistenteCliente key={String(user.id ?? user.email ?? 'cliente')} />
+      )}
     </>
   );
 }
