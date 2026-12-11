@@ -1,0 +1,37 @@
+# =============================================================================
+# Burguersoft Frontend - Docker Compose de PRODUCCION
+# =============================================================================
+# Uso:
+#
+#   docker compose --env-file .env -f docker-compose.prod.yml up -d --build
+#   docker compose --env-file .env -f docker-compose.prod.yml ps
+#   docker compose --env-file .env -f docker-compose.prod.yml logs -f frontend
+#   docker compose --env-file .env -f docker-compose.prod.yml down
+#
+# Stack independiente del backend. CloudPanel apunta el dominio del frontend
+# a 127.0.0.1:5175.
+# =============================================================================
+
+name: ${FRONTEND_STACK:-burguersoft_frontend}
+
+services:
+    frontend:
+        build:
+            context: .
+            dockerfile: .docker/node/Dockerfile.prod
+            args:
+                VITE_API_URL: ${VITE_API_URL:?Define VITE_API_URL en .env}
+                VITE_CAPTCHA_MODE: ${VITE_CAPTCHA_MODE:-local}
+                VITE_GOOGLE_MAPS_KEY: ${VITE_GOOGLE_MAPS_KEY:-}
+                # Si VITE_REVERB_APP_KEY queda vacio, el frontend no intenta
+                # conectar WebSockets (la app funciona sin tiempo real).
+                VITE_REVERB_APP_KEY: ${VITE_REVERB_APP_KEY:-}
+                VITE_REVERB_HOST: ${VITE_REVERB_HOST:-}
+                VITE_REVERB_PORT: ${VITE_REVERB_PORT:-8080}
+                VITE_REVERB_SCHEME: ${VITE_REVERB_SCHEME:-http}
+                VITE_FIREBASE_API_KEY: ${VITE_FIREBASE_API_KEY:-}
+                VITE_TURNSTILE_SITE_KEY: ${VITE_TURNSTILE_SITE_KEY:-}
+        container_name: burguersoft_prod_frontend
+        restart: unless-stopped
+        ports:
+            - "${FRONTEND_BIND:-0.0.0.0}:${FRONTEND_PORT:-5175}:80"
