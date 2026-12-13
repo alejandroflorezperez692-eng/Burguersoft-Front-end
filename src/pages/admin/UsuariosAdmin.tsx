@@ -1,6 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { validarCamposVisibles } from '../../utils/validarCampos';
-import { CheckCircle2, Eye, EyeOff, XCircle } from 'lucide-react';
 import apiClient from '../../api/client';
 import { useToast } from '../../components/Toast';
 import AdminLoading from '../../components/AdminLoading';
@@ -89,8 +88,6 @@ export default function UsuariosAdmin() {
   const [nombre, setNombre] = useState('');
   const [apellido, setApellido] = useState('');
   const [correo, setCorreo] = useState('');
-  const [password, setPassword] = useState('');
-  const [verPass, setVerPass] = useState(false);
   const [loading, setLoading] = useState(true);
   const [intentado, setIntentado] = useState(false);
 
@@ -133,33 +130,16 @@ const load = async (silencioso = false) => {
     setNombre(u.nombre);
     setApellido(u.apellido ?? '');
     setCorreo(u.correo);
-    setPassword('');
-    setVerPass(false);
     setRol(u.rol?.nombre ?? '');
     setEstado(u.estado);
     setIntentado(false);
     setModal(true);
   };
 
-  const requisitos = [
-    { id: 'largo',     texto: 'Mínimo 8 caracteres',                 corto: 'mínimo 8 caracteres', cumple: password.length >= 8 },
-    { id: 'mayuscula', texto: 'Al menos una mayúscula',              corto: 'una mayúscula',       cumple: /[A-Z]/.test(password) },
-    { id: 'numero',    texto: 'Al menos un número',                  corto: 'un número',           cumple: /\d/.test(password) },
-    { id: 'simbolo',   texto: 'Al menos un símbolo (@, #, $, etc.)', corto: 'un símbolo',          cumple: /[^A-Za-z0-9\s]/.test(password) },
-  ];
-
-  const requisitosCumplidos = requisitos.filter((r) => r.cumple).length;
-  const claseBarra =
-    requisitosCumplidos === requisitos.length ? 'verde'
-    : requisitosCumplidos >= 2 ? 'amarillo'
-    : 'rojo';
-  const porcentajeBarra = (requisitosCumplidos / requisitos.length) * 100;
-
   const errores = {
     nombre: problemaNombre(nombre) !== null,
     apellido: problemaNombre(apellido) !== null,
     correo: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.trim()),
-    password: password !== '' && requisitosCumplidos < requisitos.length,
     rol: !rol,
     estado: !estado,
   };
@@ -179,10 +159,6 @@ const load = async (silencioso = false) => {
       out.push(correo.trim() === ''
         ? { campo: 'correo', msg: 'Falta el correo', toast: 'Falta escribir el correo' }
         : { campo: 'correo', msg: 'El correo no es válido', toast: 'El correo no es válido: debe tener la forma nombre@dominio.com' });
-    }
-    if (errores.password) {
-      const faltan = requisitos.filter((r) => !r.cumple).map((r) => r.corto).join(', ');
-      out.push({ campo: 'password', msg: `Falta: ${faltan}`, toast: `La contraseña no cumple los requisitos, falta: ${faltan}` });
     }
     if (errores.rol) out.push({ campo: 'rol', msg: 'Falta elegir el rol', toast: 'Falta elegir el rol del usuario' });
     if (errores.estado) out.push({ campo: 'estado', msg: 'Falta elegir el estado', toast: 'Falta elegir el estado del usuario' });
@@ -226,7 +202,6 @@ const load = async (silencioso = false) => {
       rol,
       estado,
     };
-    if (password) payload.password = password;
 
     try {
       await apiClient.put(`/usuarios/${sel.id}`, payload);
@@ -481,68 +456,6 @@ const load = async (silencioso = false) => {
                 onChange={(e) => setCorreo(e.target.value)}
               />
               {msgCampo('correo')}
-            </div>
-
-            <div className="form-group" style={{ marginBottom: 14 }} data-invalido={inv('password')} data-campo-error-propio="true">
-              <label htmlFor="usr-password">
-                Nueva contraseña{' '}
-                <span style={{ color: 'var(--text-400)', fontWeight: 500, textTransform: 'none', letterSpacing: 0 }}>
-                  (opcional)
-                </span>
-              </label>
-
-              <div className="usuarios-password-field" style={{ position: 'relative' }}>
-                <input
-                  id="usr-password"
-                  style={{ paddingRight: 70, ...bordeError(errores.password) }}
-                  type={verPass ? 'text' : 'password'}
-                  value={password}
-                  minLength={8}
-                  maxLength={64}
-                  autoComplete="new-password"
-                  placeholder="Dejar vacío para no cambiarla"
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-                <button
-                  type="button"
-                  data-tooltip={verPass ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-                  onClick={() => setVerPass((v) => !v)}
-                  aria-label={verPass ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-                  title={verPass ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-                  style={{
-                    position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)',
-                    background: 'none', border: 'none', cursor: 'pointer', padding: 0,
-                    fontFamily: 'inherit', fontSize: 11, fontWeight: 600,
-                    textTransform: 'uppercase', letterSpacing: 0.5,
-                    color: 'var(--text-600)',
-                  }}
-                >
-                  {verPass ? <EyeOff size={16} /> : <Eye size={16} />}
-                </button>
-              </div>
-              {msgCampo('password')}
-
-              <div
-                className={`barra-contrasena ${claseBarra}`}
-                role="progressbar"
-                aria-label="Requisitos de la contraseña"
-                aria-valuemin={0}
-                aria-valuemax={requisitos.length}
-                aria-valuenow={requisitosCumplidos}
-                style={{ marginTop: 10 }}
-              >
-                <span className="barra-contrasena-fill" style={{ width: `${porcentajeBarra}%` }} />
-              </div>
-              <ul className="requisitos" style={{ marginTop: 10 }}>
-                {requisitos.map((r) => (
-                  <li key={r.id} className={`requisito${r.cumple ? ' cumple' : ''}`}>
-                    <span aria-hidden="true" style={{ color: r.cumple ? '#1e8e3e' : '#c8382a' }}>
-                      {r.cumple ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
-                    </span>
-                    {r.texto}
-                  </li>
-                ))}
-              </ul>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
