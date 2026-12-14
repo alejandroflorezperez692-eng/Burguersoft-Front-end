@@ -70,11 +70,17 @@ const CONFIRM_CSS = `
 
 export default function ToastMessage({ toast }: { toast: ToastPayload | null }) {
   if (!toast) return null;
-  const clase = toast.error ? ' toast-error' : toast.aviso ? ' toast-aviso' : '';
+  const tipo = tipoDeToast(toast);
   return (
-    <div className={`toast-marca${clase}`} role="status" aria-live="polite">
-      <IconoToast tipo={tipoDeToast(toast)} />
-      <span>{toast.msg}</span>
+    <div
+      className={`toast-marca toast-${tipo}`}
+      role={tipo === 'error' ? 'alert' : 'status'}
+      aria-live={tipo === 'error' ? 'assertive' : 'polite'}
+    >
+      <span className="toast-marca-ico" aria-hidden="true">
+        <IconoToast tipo={tipo} size={20} />
+      </span>
+      <span className="toast-marca-texto">{toast.msg}</span>
     </div>
   );
 }
