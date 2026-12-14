@@ -84,7 +84,7 @@ const esAdmin = normalizarRol(user?.role) === 'admin';
   const [confirmDel, setConfirmDel] = useState<Proveedor | null>(null);
   const [eliminando, setEliminando] = useState(false);
   const [pagina, setPagina] = useState(1);
-  const { showToast } = useToast();
+  const { showToast, confirmar } = useToast();
 
 const load = async (silencioso = false) => {
     if (!silencioso) setLoading(true);
@@ -160,7 +160,11 @@ const load = async (silencioso = false) => {
     return dv === undefined ? b : `${b}-${dv.slice(0, 1)}`;
   };
 
-  const nombreValido = form.nombre.trim().length >= 2 && form.nombre.trim().length <= 100 && !/[<>]/.test(form.nombre);
+  const nombreValido =
+    form.nombre.trim().length >= 2 &&
+    form.nombre.trim().length <= 100 &&
+    !/[<>]/.test(form.nombre) &&
+    /\p{L}/u.test(form.nombre);
 
   const errores = {
     nombre: !nombreValido,
@@ -175,11 +179,21 @@ const load = async (silencioso = false) => {
 
   const save = async () => {
     setIntentado(true);
-    if (errores.nombre) { showToast('El nombre debe tener entre 2 y 100 caracteres y no puede incluir < o >', true); return; }
+    if (errores.nombre) { showToast('El nombre debe tener entre 2 y 100 caracteres, incluir al menos una letra y no puede incluir < o >', true); return; }
     if (errores.img) { showToast('Selecciona el logo del proveedor', true); return; }
     if (errores.telefono) { showToast('Escribe un teléfono válido (entre 7 y 10 dígitos, celular o línea fija)', true); return; }
     if (errores.correo) { showToast('Escribe un correo válido', true); return; }
     if (errores.nit) { showToast('El NIT debe tener 8 o 9 dígitos (sin contar el dígito de verificación)', true); return; }
+
+    const nombreLimpio = form.nombre.trim().replace(/\s+/g, ' ');
+    if (/[^\p{L}\p{N}\s.\-&'’,°+]/u.test(nombreLimpio)) {
+      const continuar = await confirmar(
+        `El nombre "${nombreLimpio}" contiene símbolos inusuales. ¿Estás seguro de que deseas guardarlo así?`,
+        'Sí, guardar igual'
+      );
+      if (!continuar) return;
+    }
+
     try {
       if (editId) {
         const fd = new FormData();
@@ -492,7 +506,7 @@ const load = async (silencioso = false) => {
                     <div className="mn-field">
                       <label>Nombre <span className="mn-req">*</span></label>
                       <input style={bordeError(errores.nombre)} minLength={2} maxLength={100} value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} placeholder="Ej. Postobón" />
-                      {intentado && errores.nombre && <MensajeError>Escribe el nombre del proveedor (2 a 100 caracteres).</MensajeError>}
+                      {intentado && errores.nombre && <MensajeError>Escribe el nombre del proveedor (2 a 100 caracteres y al menos una letra).</MensajeError>}
                     </div>
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
