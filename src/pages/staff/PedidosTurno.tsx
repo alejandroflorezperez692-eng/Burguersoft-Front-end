@@ -244,6 +244,7 @@ export default function PedidosTurno() {
 
   const [vista, setVista] = useState<Vista>(vistaInicial);
   const [items, setItems] = useState<Venta[]>([]);
+  const [refrescoComprobante, setRefrescoComprobante] = useState(0);
   const [transiciones, setTransiciones] = useState<MapaTransiciones | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -1077,7 +1078,7 @@ export default function PedidosTurno() {
 
                     <ComprobanteImagen
                       ventaId={detalle.id}
-                      version={detalle.comprobante_subido_en}
+                      version={`${detalle.comprobante_subido_en ?? ''}|${refrescoComprobante}`}
                       alt={`Comprobante de pago del pedido ${detalle.id}`}
                     />
 
@@ -1163,8 +1164,29 @@ export default function PedidosTurno() {
           ventaId={comprobanteASubir.id}
           numero={comprobanteASubir.id}
           onClose={() => setComprobanteASubir(null)}
-          onSubido={() => {
+          onSubido={(venta) => {
             setComprobanteASubir(null);
+
+            if (venta) {
+              setItems((prev) =>
+                prev.map((v) =>
+                  v.id === venta.venta_id
+                    ? {
+                        ...v,
+                        tiene_comprobante: venta.tiene_comprobante ?? true,
+                        comprobante_estado: venta.comprobante_estado ?? 'Pendiente',
+                        comprobante_motivo: venta.comprobante_motivo ?? null,
+                        comprobante_datos: (venta.comprobante_datos ?? null) as Venta['comprobante_datos'],
+                        comprobante_valor: venta.comprobante_valor ?? null,
+                        comprobante_coincide: venta.comprobante_coincide ?? null,
+                        comprobante_subido_en: venta.comprobante_subido_en ?? null,
+                      }
+                    : v,
+                ),
+              );
+            }
+
+            setRefrescoComprobante((v) => v + 1);
             void load();
           }}
         />

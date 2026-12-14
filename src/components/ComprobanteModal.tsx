@@ -9,11 +9,22 @@ import Boton from './Boton';
 import { Upload as UploadIcon } from 'lucide-react';
 import '../styles/comprobante-modal.css';
 
+export interface ComprobanteVenta {
+  venta_id: number;
+  tiene_comprobante?: boolean;
+  comprobante_estado?: string | null;
+  comprobante_motivo?: string | null;
+  comprobante_datos?: Record<string, unknown> | null;
+  comprobante_valor?: number | null;
+  comprobante_coincide?: boolean | null;
+  comprobante_subido_en?: string | null;
+}
+
 interface ComprobanteModalProps {
   ventaId: number;
   numero?: number;
   onClose: () => void;
-  onSubido: () => void;
+  onSubido: (venta?: ComprobanteVenta) => void;
 }
 
 export default function ComprobanteModal({
@@ -70,12 +81,16 @@ export default function ComprobanteModal({
       const form = new FormData();
       form.append('comprobante', archivoAEnviar);
 
-      await apiClient.post(`/ventas/${ventaId}/comprobante`, form, {
-        headers: { 'Content-Type': undefined },
-        timeout: 260000,
-      });
+      const { data } = await apiClient.post<{ venta?: ComprobanteVenta }>(
+        `/ventas/${ventaId}/comprobante`,
+        form,
+        {
+          headers: { 'Content-Type': undefined },
+          timeout: 260000,
+        },
+      );
 
-      onSubido();
+      onSubido(data?.venta);
       onClose();
     } catch (e: unknown) {
       setError(mensajeError(e, 'No se pudo subir el comprobante de pago'));

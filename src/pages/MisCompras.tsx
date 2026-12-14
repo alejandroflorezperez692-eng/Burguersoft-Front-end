@@ -951,7 +951,36 @@ export default function MisCompras() {
             ventaId={pedidoComprobante.id}
             numero={pedidoComprobante.numero_secuencial}
             onClose={() => setPedidoComprobante(null)}
-            onSubido={() => {
+            onSubido={(venta) => {
+              if (venta) {
+                const parche = {
+                  tiene_comprobante: venta.tiene_comprobante ?? true,
+                  comprobante_estado: venta.comprobante_estado
+                    ? String(venta.comprobante_estado)
+                    : undefined,
+                  comprobante_motivo: venta.comprobante_motivo
+                    ? String(venta.comprobante_motivo)
+                    : undefined,
+                  comprobante_valor:
+                    typeof venta.comprobante_valor === 'number'
+                      ? venta.comprobante_valor
+                      : undefined,
+                  comprobante_coincide: venta.comprobante_coincide ?? undefined,
+                  comprobante_subido_en: venta.comprobante_subido_en
+                    ? String(venta.comprobante_subido_en)
+                    : undefined,
+                };
+
+                setPedidos((prev) =>
+                  prev === null
+                    ? prev
+                    : prev.map((p) => (p.id === venta.venta_id ? { ...p, ...parche } : p)),
+                );
+                setPedidoDetalle((prev) =>
+                  prev && prev.id === venta.venta_id ? { ...prev, ...parche } : prev,
+                );
+              }
+
               showToast(
                 'Comprobante subido. La IA confirmó que es un comprobante de pago y quedó en revisión del administrador.',
                 false,

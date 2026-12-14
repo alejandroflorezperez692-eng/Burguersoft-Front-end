@@ -414,7 +414,7 @@ export default function VentasAdmin() {
   const [comprobanteARechazar, setComprobanteARechazar] = useState<Venta | null>(null);
   const [comprobanteASubir, setComprobanteASubir] = useState<Venta | null>(null);
   const [procesandoComprobante, setProcesandoComprobante] = useState(false);
-  const [, setVersion] = useState(0);
+  const [versionComprobante, setVersionComprobante] = useState(0);
 
 const load = async () => {
   try {
@@ -1927,7 +1927,7 @@ ${c.anuladas ? `<p class="nota">Canceladas / rechazadas: ${c.anuladas}</p>` : ''
 
                   <ComprobanteImagen
                     ventaId={detalle.id}
-                    version={detalle.comprobante_subido_en}
+                    version={`${detalle.comprobante_subido_en ?? ''}|${versionComprobante}`}
                     alt={`Comprobante de pago del pedido ${detalle.id}`}
                   />
 
@@ -2004,9 +2004,31 @@ ${c.anuladas ? `<p class="nota">Canceladas / rechazadas: ${c.anuladas}</p>` : ''
           ventaId={comprobanteASubir.id}
           numero={comprobanteASubir.id}
           onClose={() => setComprobanteASubir(null)}
-          onSubido={() => {
+          onSubido={(venta) => {
             setComprobanteASubir(null);
-            setVersion((v) => v + 1);
+
+            // Refleja de inmediato el comprobante recién subido: así cambia la
+            // versión y la imagen se vuelve a pedir sin esperar al listado.
+            if (venta) {
+              setItems((prev) =>
+                prev.map((v) =>
+                  v.id === venta.venta_id
+                    ? {
+                        ...v,
+                        tiene_comprobante: venta.tiene_comprobante ?? true,
+                        comprobante_estado: venta.comprobante_estado ?? 'Pendiente',
+                        comprobante_motivo: venta.comprobante_motivo ?? null,
+                        comprobante_datos: (venta.comprobante_datos ?? null) as Venta['comprobante_datos'],
+                        comprobante_valor: venta.comprobante_valor ?? null,
+                        comprobante_coincide: venta.comprobante_coincide ?? null,
+                        comprobante_subido_en: venta.comprobante_subido_en ?? null,
+                      }
+                    : v,
+                ),
+              );
+            }
+
+            setVersionComprobante((v) => v + 1);
             void load();
           }}
         />
