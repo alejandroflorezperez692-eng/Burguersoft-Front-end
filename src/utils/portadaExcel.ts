@@ -6,6 +6,11 @@ export const NEGOCIO_REPORTE = {
   empresa: 'El Oriente',
 };
 
+const NARANJA = 'FFE8821A';
+const NARANJA_OSCURO = 'FF7A3B00';
+const GRIS = 'FF8A8A8A';
+const CREMA = 'FFFFF4E8';
+
 async function logoBase64(): Promise<{ base64: string; extension: 'png' } | null> {
   try {
     const respuesta = await fetch(logoUrl);
@@ -20,8 +25,8 @@ async function logoBase64(): Promise<{ base64: string; extension: 'png' } | null
 }
 
 /**
- * Agrega una hoja "Portada" al libro con logo, nombre del negocio,
- * empresa, título del reporte y fecha de generación.
+ * Agrega una hoja "Portada" al libro con una cabecera de marca, el logo,
+ * el título del reporte, el periodo y la fecha de generación.
  * Debe llamarse antes de crear las demás hojas para que quede de primera.
  */
 export async function agregarPortada(
@@ -31,44 +36,78 @@ export async function agregarPortada(
 ): Promise<ExcelJS.Worksheet> {
   const hoja = libro.addWorksheet('Portada');
   hoja.views = [{ showGridLines: false }];
-  hoja.columns = [{ width: 4 }, { width: 46 }, { width: 34 }];
+  hoja.columns = [{ width: 4 }, { width: 20 }, { width: 52 }, { width: 22 }];
+  hoja.pageSetup = {
+    orientation: 'portrait',
+    fitToPage: true,
+    fitToWidth: 1,
+    fitToHeight: 1,
+    paperSize: 9,
+    margins: { left: 0.4, right: 0.4, top: 0.4, bottom: 0.4, header: 0.2, footer: 0.2 },
+  };
+
+  // Banda superior con el color de la marca.
+  hoja.mergeCells('A1:D2');
+  const banda = hoja.getCell('A1');
+  banda.value = '';
+  banda.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: NARANJA } };
+  hoja.getRow(1).height = 26;
+  hoja.getRow(2).height = 26;
+
+  hoja.getRow(3).height = 8;
+
+  // Espacio reservado para el logo (filas 4 a 9). El texto empieza más abajo
+  // para que la imagen nunca se encime con el título.
+  for (let fila = 4; fila <= 9; fila += 1) {
+    hoja.getRow(fila).height = 20;
+  }
 
   const logo = await logoBase64();
   if (logo) {
     const id = libro.addImage({ base64: logo.base64, extension: logo.extension });
-    hoja.addImage(id, { tl: { col: 0.2, row: 0.2 }, ext: { width: 110, height: 90 } });
+    hoja.addImage(id, {
+      tl: { col: 1.15, row: 3.15 },
+      ext: { width: 132, height: 108 },
+      editAs: 'oneCell',
+    });
   }
 
-  hoja.mergeCells('B2:C2');
-  const nombre = hoja.getCell('B2');
-  nombre.value = NEGOCIO_REPORTE.nombre;
-  nombre.font = { bold: true, size: 22, color: { argb: 'FF8A3F00' } };
+  hoja.getRow(10).height = 6;
+  hoja.getRow(11).height = 34;
+  hoja.getRow(12).height = 20;
+  hoja.getRow(13).height = 8;
 
-  hoja.mergeCells('B3:C3');
-  const empresa = hoja.getCell('B3');
-  empresa.value = NEGOCIO_REPORTE.empresa;
-  empresa.font = { bold: true, size: 13, color: { argb: 'FFB5651D' } };
-
-  hoja.mergeCells('B5:C5');
-  const tituloCelda = hoja.getCell('B5');
+  hoja.mergeCells('B11:D11');
+  const tituloCelda = hoja.getCell('B11');
   tituloCelda.value = titulo;
-  tituloCelda.font = { bold: true, size: 16, color: { argb: 'FF333333' } };
-  tituloCelda.alignment = { wrapText: true };
+  tituloCelda.font = { bold: true, size: 22, color: { argb: NARANJA_OSCURO } };
+  tituloCelda.alignment = { vertical: 'middle', wrapText: true };
 
-  if (subtitulo) {
-    hoja.mergeCells('B6:C6');
-    const sub = hoja.getCell('B6');
-    sub.value = subtitulo;
-    sub.font = { size: 11, color: { argb: 'FF666666' } };
-    sub.alignment = { wrapText: true };
-  }
+  hoja.mergeCells('B12:D12');
+  const sub = hoja.getCell('B12');
+  sub.value = subtitulo ?? 'Reporte generado desde el panel administrativo';
+  sub.font = { size: 12, color: { argb: GRIS } };
+  sub.alignment = { vertical: 'middle', wrapText: true };
 
-  const fecha = hoja.getCell('B8');
-  fecha.value = `Generado el ${new Date().toLocaleString('es-CO')}`;
-  fecha.font = { size: 10, color: { argb: 'FF777777' } };
+  // Línea divisoria naranja.
+  hoja.mergeCells('B13:D13');
+  const linea = hoja.getCell('B13');
+  linea.value = '';
+  linea.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: NARANJA } };
 
-  hoja.getRow(2).height = 30;
-  hoja.getRow(3).height = 20;
+  const empresa = hoja.getCell('B15');
+  empresa.value = `Empresa: ${NEGOCIO_REPORTE.empresa} · ${NEGOCIO_REPORTE.nombre}`;
+  empresa.font = { bold: true, size: 12, color: { argb: 'FF3F3F3F' } };
+
+  const generado = hoja.getCell('B16');
+  generado.value = `Generado el ${new Date().toLocaleString('es-CO', { dateStyle: 'long', timeStyle: 'short' })}`;
+  generado.font = { size: 11, color: { argb: GRIS } };
+
+  hoja.mergeCells('B18:D18');
+  const nota = hoja.getCell('B18');
+  nota.value = 'Documento generado automáticamente por Burguersoft.';
+  nota.font = { italic: true, size: 10, color: { argb: GRIS } };
+  nota.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: CREMA } };
 
   return hoja;
 }

@@ -1,5 +1,11 @@
 import type { Row, Workbook, Worksheet } from 'exceljs';
 import { agregarPortada } from '../../utils/portadaExcel';
+import {
+  graficoBarras,
+  graficoDona,
+  graficoIngresos,
+  type ImagenGrafico,
+} from '../../utils/graficosReporte';
 
 
 export interface VentaExport {
@@ -139,14 +145,23 @@ export async function exportarReporteExcel(op: OpcionesReporte) {
   const hayP = productos.length > 0;
   const hayC = compras.length > 0;
 
+  const tituloReporte =
+    hayV && hayC
+      ? 'Reporte general de ventas y compras'
+      : hayV
+        ? 'Reporte de ventas'
+        : hayP
+          ? 'Reporte de productos vendidos'
+          : 'Reporte de compras';
+
   const wb = new ExcelJS.Workbook();
   wb.creator = 'Burguersoft';
   wb.created = new Date();
 
-  await agregarPortada(
+  const wsPortada = await agregarPortada(
     wb,
-    'Reporte general de ventas, compras y márgenes',
-    `Periodo: ${op.desde} a ${op.hasta}`,
+    tituloReporte,
+    `Periodo: ${dmy(op.desde)} al ${dmy(op.hasta)}`,
   );
 
   const wsRes = wb.addWorksheet('Resumen');
@@ -369,7 +384,6 @@ export async function exportarReporteExcel(op: OpcionesReporte) {
   wsRes.views = [{ showGridLines: false }];
 
   wsRes.mergeCells('A1:D1');
-  const tituloReporte = op.ventas ? 'Reporte de ventas' : op.productos ? 'Reporte de productos vendidos' : 'Reporte de compras';
   wsRes.getCell('A1').value = tituloReporte;
   wsRes.getCell('A1').font = { bold: true, size: 18, color: { argb: COLOR } };
   wsRes.getCell('A2').value = 'Rango de fechas';
@@ -575,9 +589,142 @@ export async function exportarReporteExcel(op: OpcionesReporte) {
     kpi('Ventas menos compras', { formula: `B${a}-B${b}`, result: ingresos - totalCompras }, FMT_MONEDA);
   }
 
+  /* ===================== GRÁFICOS ===================== */
+  // Los gráficos se dibujan como imágenes porque ExcelJS no crea gráficos
+  // nativos; así el archivo muestra lo mismo que la página.
+  const graficosExcel: ImagenGrafico[] = [];
+
+  if (hayV) {
+    const porDia = new Map<string, number>();
+    validas.forEach((v) => {
+      const f = dia(v.fecha);
+      porDia.set(f, (porDia.get(f) ?? 0) + Math.round(num(v.valor_total)));
+    });
+    const serie = [...porDia.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([f, valor]) => ({ etiqueta: `${f.slice(8, 10)}/${f.slice(5, 7)}`, valor }));
+
+    const graficoDias = graficoIngresos(serie, 'Ingresos por día');
+    if (graficoDias) graficosExcel.push(graficoDias);
+
+    const metodosVenta = agrupar(
+      validas,
+      (v) => v.metodo_pago,
+      (v) => Math.round(num(v.valor_total)),
+    ).map((d) => ({ etiqueta: d.nombre, valor: d.t }));
+    const graficoMetodos = graficoDona('Métodos de pago', metodosVenta);
+    if (graficoMetodos) graficosExcel.push(graficoMetodos);
+
+    const productosVendidos = new Map<string, number>();
+    validas.forEach((v) => {
+      (v.detalles ?? []).forEach((d) => {
+        const nombre = d?.producto?.nombre ?? 'Producto';
+        productosVendidos.set(nombre, (productosVendidos.get(nombre) ?? 0) + num(d?.cantidad));
+      });
+    });
+    const topProductosVendidos = [...productosVendidos.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 10)
+      .map(([etiqueta, valor]) => ({ etiqueta, valor }));
+    const graficoProductos = graficoBarras('Productos más vendidos', topProductosVendidos, {
+      formato: 'numero',
+    });
+    if (graficoProductos) graficosExcel.push(graficoProductos);
+  }
+
+  if (!hayV && hayP) {
+    const graficoProductos = graficoBarras(
+      'Productos más vendidos',
+      productos.slice(0, 10).map((p) => ({ etiqueta: p.nombre, valor: num(p.cantidad) })),
+      { formato: 'numero' },
+    );
+    if (graficoProductos) graficosExcel.push(graficoProductos);
+  }
+
+  if (hayC) {
+    const metodosCompra = agrupar(
+      compras,
+      (c) => c.metodo_pago,
+      (c) => Math.round(num(c.valor_total)),
+    ).map((d) => ({ etiqueta: d.nombre, valor: d.t }));
+    const graficoMetodosCompra = graficoBarras('Compras por método de pago', metodosCompra);
+    if (graficoMetodosCompra) graficosExcel.push(graficoMetodosCompra);
+
+    const graficoInsumos = graficoBarras(
+      'Insumos con más gasto',
+      sumarPor(paresInsumo).slice(0, 10).map(([etiqueta, valor]) => ({ etiqueta, valor })),
+    );
+    if (graficoInsumos) graficosExcel.push(graficoInsumos);
+
+    const graficoMarcas = graficoBarras(
+      'Proveedores con más gasto',
+      sumarPor(paresMarca).slice(0, 10).map(([etiqueta, valor]) => ({ etiqueta, valor })),
+    );
+    if (graficoMarcas) graficosExcel.push(graficoMarcas);
+  }
+
+  let wsGraficos: Worksheet | null = null;
+
+  if (graficosExcel.length) {
+    wsGraficos = wb.addWorksheet('Gráficos');
+    wsGraficos.views = [{ showGridLines: false }];
+    wsGraficos.columns = Array.from({ length: 12 }, () => ({ width: 11.6 }));
+    wsGraficos.properties.tabColor = { argb: COLOR };
+    wsGraficos.pageSetup = {
+      orientation: 'landscape',
+      fitToPage: true,
+      fitToWidth: 1,
+      fitToHeight: 0,
+      margins: { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 },
+      printTitlesRow: '1:2',
+    };
+
+    wsGraficos.mergeCells('A1:L1');
+    const cabecera = wsGraficos.getCell('A1');
+    cabecera.value = 'Gráficos del reporte';
+    cabecera.font = { bold: true, size: 16, color: { argb: 'FFFFFFFF' } };
+    cabecera.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLOR } };
+    cabecera.alignment = { vertical: 'middle', horizontal: 'left', indent: 1 };
+    wsGraficos.getRow(1).height = 30;
+
+    wsGraficos.mergeCells('A2:L2');
+    const subtituloGraficos = wsGraficos.getCell('A2');
+    subtituloGraficos.value = `Periodo: ${dmy(op.desde)} al ${dmy(op.hasta)}`;
+    subtituloGraficos.font = { size: 11, color: { argb: 'FF666666' } };
+    subtituloGraficos.alignment = { vertical: 'middle', horizontal: 'left', indent: 1 };
+    wsGraficos.getRow(2).height = 20;
+
+    let fila = 4;
+    graficosExcel.forEach((grafico, indice) => {
+      const anchoImagen = 940;
+      const altoImagen = Math.round((anchoImagen * grafico.alto) / grafico.ancho);
+      const filasImagen = Math.ceil(altoImagen / 20);
+      for (let i = 0; i < filasImagen; i += 1) {
+        wsGraficos!.getRow(fila + i).height = 20;
+      }
+
+      const idImagen = wb.addImage({
+        base64: grafico.dataUrl.split(',')[1],
+        extension: 'png',
+      });
+      wsGraficos!.addImage(idImagen, {
+        tl: { col: 0.35, row: fila - 1 },
+        ext: { width: anchoImagen, height: altoImagen },
+        editAs: 'oneCell',
+      });
+
+      // Cada gráfico se imprime en su propia página para que ninguno quede cortado.
+      if (indice < graficosExcel.length - 1) {
+        wsGraficos!.getRow(fila + filasImagen - 1).addPageBreak();
+      }
+
+      fila += filasImagen + 2;
+    });
+  }
+
   /* ===================== ACABADO Y PROTECCIÓN ===================== */
   wb.worksheets.forEach((ws) => {
-    if (ws === wsRes) return;
+    if (ws === wsRes || ws === wsPortada || ws === wsGraficos) return;
     ws.eachRow((row, n) => {
       if (n <= 1 || n % 2 !== 0) return;
       let tieneFondo = false;
