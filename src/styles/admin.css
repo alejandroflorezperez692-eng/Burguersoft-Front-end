@@ -3556,6 +3556,34 @@ body.dark-mode .cfg-requisito.cumple {
   outline: none;
 }
 
+/* Botón web de ayuda: círculo con "?" en la barra superior. */
+.boton-web-ayuda {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.boton-web-ayuda:hover,
+.boton-web-ayuda:focus-visible,
+.boton-web-ayuda.active {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.3);
+  outline: none;
+}
+
 .notif-badge {
   position: absolute;
   top: -4px;

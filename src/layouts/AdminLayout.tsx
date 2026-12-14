@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, startTransition } from 'react';
-import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { NavLink, Link, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import logoClaro from '../assets/img/icono1.png';
 import logoOscuro from '../assets/img/icono1-oscuro.png';
 import inventarioIcono from '../assets/img/inventario.svg';
@@ -13,7 +13,6 @@ import buy from '../assets/img/buy.png';
 import promocion from '../assets/img/promocion.png';
 import engranaje from '../assets/img/engranaje.png';
 import equipo from '../assets/img/equipo.png';
-import accesibilidad from '../assets/img/accesibilidad.png';
 import cerrarSesion from '../assets/img/cerrar-sesion.png';
 import usuarioPerfil from '../assets/img/usuario-perfil.png';
 import { useAuth } from '../hooks/useAuth';
@@ -47,7 +46,6 @@ const todosLosItems = [
   { to: '/reportes', label: 'Reportes', icono: insignia, roles: ACCESO.soloAdmin },
   { to: '/copias-de-seguridad', label: 'Copias de seguridad', icono: engranaje, roles: ACCESO.soloAdmin },
   { to: '/usuarios', label: 'Usuarios', icono: equipo, roles: ACCESO.soloAdmin },
-  { to: '/ayuda-admin', label: 'Ayuda', icono: accesibilidad, roles: ACCESO.personal },
 ];
 
 const SUBMENU_REPORTES = [
@@ -293,6 +291,17 @@ const salirDesdeMenuUsuario = () => {
 
         <div className="header-actions">
           {esPersonal && <NotificacionesBoton />}
+          {esPersonal && (
+            <Link
+              to="/ayuda-admin"
+              className="boton-web-ayuda"
+              aria-label="Ayuda"
+              title="Ayuda"
+              data-tooltip="Botón web de ayuda"
+            >
+              ?
+            </Link>
+          )}
           {esPersonal && <span className="header-sep" aria-hidden="true" />}
 
           <div ref={userMenuRef} style={{ position: 'relative' }}>
