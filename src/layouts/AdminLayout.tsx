@@ -8,6 +8,7 @@ import proveedoresIcono from '../assets/img/proveedores.svg';
 import casa from '../assets/img/casa.png';
 import cena from '../assets/img/cena.png';
 import insignia from '../assets/img/insignia.png';
+import iconoReportes from '../assets/img/icono-reportes.png';
 import hierbas from '../assets/img/tratamiento-a-base-de-hierbas.png';
 import buy from '../assets/img/buy.png';
 import promocion from '../assets/img/promocion.png';
@@ -43,7 +44,7 @@ const todosLosItems = [
   { to: '/inventario', label: 'Inventario', icono: inventarioIcono, roles: ACCESO.inventario },
   { to: '/cierre-inventario', label: 'Cierre de inventario', icono: cierreInventarioIcono, roles: ACCESO.inventario },
   { to: '/gestion-proveedores', label: 'Proveedores', icono: proveedoresIcono, roles: ACCESO.inventario },
-  { to: '/reportes', label: 'Reportes', icono: insignia, roles: ACCESO.soloAdmin },
+  { to: '/reportes', label: 'Reportes', icono: iconoReportes, roles: ACCESO.soloAdmin },
   { to: '/copias-de-seguridad', label: 'Copias de seguridad', icono: engranaje, roles: ACCESO.soloAdmin },
   { to: '/usuarios', label: 'Usuarios', icono: equipo, roles: ACCESO.soloAdmin },
 ];
