@@ -33,8 +33,8 @@
   height: var(--header-h);
   display: flex;
   align-items: center;
-  padding: 0 10px;
-  gap: 6px;
+  padding: 0 14px;
+  gap: 10px;
   border-bottom: 1px solid rgba(232, 130, 26, 0.12);
   background: var(--header-bg);
   flex-shrink: 0;
@@ -42,8 +42,8 @@
 }
 
 .sidebar-header .logo {
-  width: 62px;
-  height: 62px;
+  width: 66px;
+  height: 66px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -85,7 +85,7 @@ body.dark-mode .sidebar-header .logo-oscuro {
   width: 2px;
   height: 60%;
   background: rgba(232, 130, 26, 0.35);
-  margin: 0 4px;
+  margin: 0 9px;
   border: none !important;
   flex-shrink: 0;
 }
@@ -142,8 +142,8 @@ body.dark-mode .sidebar-header .logo-oscuro {
 }
 
 .icono-sidebar {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   object-fit: contain;
   filter: brightness(0) invert(1);
   opacity: 0.65;
@@ -4781,7 +4781,11 @@ body.dark-mode .admin-body :is(input, textarea, select)::placeholder {
     padding: 0;
   }
 
-  .admin-body.sidebar-collapsed .sidebar-item { padding: 0 8px; }
+  /* El menú de la barra lateral reserva 12px a la derecha para la barra de
+     scroll (scrollbar-gutter: stable). En modo contraído compensamos ese
+     hueco por la izquierda para que los iconos queden centrados en los 72px
+     de la barra y alineados con el botón de contraer/expandir. */
+  .admin-body.sidebar-collapsed .sidebar-item { padding: 0 0 0 12px; }
   .admin-body.sidebar-collapsed .sidebar-item a {
     letter-spacing: 0;
     gap: 0;
@@ -4795,11 +4799,11 @@ body.dark-mode .admin-body :is(input, textarea, select)::placeholder {
     display: none !important;
   }
   .admin-body.sidebar-collapsed .icono-sidebar {
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
     margin: 0 auto;
     display: block;
-    opacity: 0.85;
+    opacity: 0.9;
   }
 }
 
