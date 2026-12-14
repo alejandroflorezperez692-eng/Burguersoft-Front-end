@@ -291,7 +291,7 @@ export default function BotonPdfGrafica({ titulo, informe, selector }: Props) {
   };
 
   /** Modo anterior: imprime el bloque HTML con encabezado. */
-  const imprimirBloque = async (origen: HTMLElement, evento: React.MouseEvent<HTMLButtonElement>) => {
+  const imprimirBloque = async (origen: HTMLElement) => {
     const w = window.open('', '_blank', 'width=1000,height=750');
     if (!w) {
       showToast('El navegador bloqueó la ventana de impresión', true);
@@ -352,7 +352,7 @@ export default function BotonPdfGrafica({ titulo, informe, selector }: Props) {
         showToast('No se encontró la gráfica para exportar', true);
         return;
       }
-      await imprimirBloque(origen, e);
+      await imprimirBloque(origen);
     } catch {
       showToast('No se pudo generar el PDF', true);
     }

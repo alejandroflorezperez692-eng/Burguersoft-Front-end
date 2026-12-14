@@ -955,7 +955,7 @@ ${notasHtml}
 
   const updateEstado = (id: number, estado: string, motivo?: string) => {
     apiClient.patch(`/ventas/${id}/estado`, { estado, motivo })
-      .then(() => { setVersion((v) => v + 1); load(); })
+      .then(() => { setVersionComprobante((v) => v + 1); load(); })
       .catch((e: unknown) =>
         alertar(mensajeDeError(e, 'No se pudo cambiar el estado.')),
       );
