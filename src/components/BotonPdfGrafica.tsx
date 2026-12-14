@@ -1,12 +1,12 @@
 import { FileText } from 'lucide-react';
-import logoUrl from '../assets/img/logo-burguersoft.png';
+import iconoUrl from '../assets/img/icono-reportes.png';
 import { useToast } from './Toast';
 
 const EMPRESA = 'Burguersoft · El Oriente';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-async function logoBase64(): Promise<string> {
-  const blob = await (await fetch(logoUrl)).blob();
+async function iconoBase64(): Promise<string> {
+  const blob = await (await fetch(iconoUrl)).blob();
   return new Promise((ok) => {
     const r = new FileReader();
     r.onload = () => ok(r.result as string);
@@ -72,11 +72,11 @@ export default function BotonPdfGrafica({ titulo, informe, selector }: Props) {
     const NARANJA_OSCURO: [number, number, number] = [122, 59, 0];
     const generado = new Date().toLocaleString('es-CO', { dateStyle: 'long', timeStyle: 'short' });
 
-    let logo = '';
+    let icono = '';
     try {
-      logo = await logoBase64();
+      icono = await iconoBase64();
     } catch {
-      // sin logo
+      // sin icono
     }
 
     /* ---------- Portada ---------- */
@@ -85,7 +85,7 @@ export default function BotonPdfGrafica({ titulo, informe, selector }: Props) {
 
     doc.setFillColor(255, 255, 255);
     doc.roundedRect(M, 13, 46, 37, 3, 3, 'F');
-    if (logo) doc.addImage(logo, 'PNG', M + 5, 16, 36, 29.6);
+    if (icono) doc.addImage(icono, 'PNG', M + 8.5, 17, 29, 29);
 
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
@@ -157,7 +157,7 @@ export default function BotonPdfGrafica({ titulo, informe, selector }: Props) {
 
     /* ---------- Encabezado de páginas de contenido ---------- */
     const cabeceraPagina = () => {
-      if (logo) doc.addImage(logo, 'PNG', M, 8, 10, 8.2);
+      if (icono) doc.addImage(icono, 'PNG', M, 7, 9, 9);
       doc.setTextColor(80, 80, 80);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9);
@@ -298,11 +298,11 @@ export default function BotonPdfGrafica({ titulo, informe, selector }: Props) {
       return;
     }
 
-    let logo = '';
+    let icono = '';
     try {
-      logo = await logoBase64();
+      icono = await iconoBase64();
     } catch {
-      // sin logo
+      // sin icono
     }
 
     const copia = origen.cloneNode(true) as HTMLElement;
@@ -324,7 +324,7 @@ export default function BotonPdfGrafica({ titulo, informe, selector }: Props) {
         .pdf-pie{margin-top:18px;font-size:11px;color:#666;text-align:center}
         .pdf-cuerpo{break-inside:avoid}
       </style></head><body>
-      <div class="pdf-enc">${logo ? `<img src="${logo}" alt="Logo">` : ''}
+      <div class="pdf-enc">${icono ? `<img src="${icono}" alt="Icono de reportes">` : ''}
         <div><h1>${esc(EMPRESA)}</h1><p><b>${esc(titulo)}</b></p><p>Generado: ${esc(fecha)}</p></div></div>
       <div class="pdf-cuerpo">${copia.outerHTML}</div>
       <div class="pdf-pie">${esc(EMPRESA)} · ${esc(fecha)}</div>

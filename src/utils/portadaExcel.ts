@@ -1,5 +1,5 @@
 import type ExcelJS from 'exceljs';
-import logoUrl from '../assets/img/logo-burguersoft.png';
+import iconoUrl from '../assets/img/icono-reportes.png';
 
 export const NEGOCIO_REPORTE = {
   nombre: 'Burguersoft',
@@ -11,9 +11,9 @@ const NARANJA_OSCURO = 'FF7A3B00';
 const GRIS = 'FF8A8A8A';
 const CREMA = 'FFFFF4E8';
 
-async function logoBase64(): Promise<{ base64: string; extension: 'png' } | null> {
+async function iconoBase64(): Promise<{ base64: string; extension: 'png' } | null> {
   try {
-    const respuesta = await fetch(logoUrl);
+    const respuesta = await fetch(iconoUrl);
     const buffer = await respuesta.arrayBuffer();
     const bytes = new Uint8Array(buffer);
     let binario = '';
@@ -25,8 +25,8 @@ async function logoBase64(): Promise<{ base64: string; extension: 'png' } | null
 }
 
 /**
- * Agrega una hoja "Portada" al libro con una cabecera de marca, el logo,
- * el título del reporte, el periodo y la fecha de generación.
+ * Agrega una hoja "Portada" al libro con una cabecera de marca, el icono de
+ * reportes, el título del reporte, el periodo y la fecha de generación.
  * Debe llamarse antes de crear las demás hojas para que quede de primera.
  */
 export async function agregarPortada(
@@ -56,18 +56,18 @@ export async function agregarPortada(
 
   hoja.getRow(3).height = 8;
 
-  // Espacio reservado para el logo (filas 4 a 9). El texto empieza más abajo
-  // para que la imagen nunca se encime con el título.
+  // Espacio reservado para el icono de reportes (filas 4 a 9). El texto
+  // empieza más abajo para que la imagen nunca se encime con el título.
   for (let fila = 4; fila <= 9; fila += 1) {
     hoja.getRow(fila).height = 20;
   }
 
-  const logo = await logoBase64();
-  if (logo) {
-    const id = libro.addImage({ base64: logo.base64, extension: logo.extension });
+  const icono = await iconoBase64();
+  if (icono) {
+    const id = libro.addImage({ base64: icono.base64, extension: icono.extension });
     hoja.addImage(id, {
-      tl: { col: 1.15, row: 3.15 },
-      ext: { width: 132, height: 108 },
+      tl: { col: 1.3, row: 3.25 },
+      ext: { width: 108, height: 108 },
       editAs: 'oneCell',
     });
   }

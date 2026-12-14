@@ -8,7 +8,7 @@ import VentasGraficas from '../../components/VentasGraficas';
 import type { EstadisticasVentas } from '../../types/Ventas';
 import { exportarReporteExcel } from './exportarReporteExcel';
 import { graficoBarras, graficoDona, graficoIngresos } from '../../utils/graficosReporte';
-import logoUrl from '../../assets/img/logo-burguersoft.png';
+import iconoReportes from '../../assets/img/icono-reportes.png';
 import Boton from '../../components/Boton';
 
 interface DetalleVenta {
@@ -944,7 +944,7 @@ export default function ReportesAdmin({ vista: vistaProp, onRango }: ReportesAdm
       </div>
 
       <div className="reporte-marca">
-        <img src={logoUrl} alt="Logotipo de Burguersoft" />
+        <img src={iconoReportes} alt="Icono de reportes" />
         <div className="reporte-marca-texto">
           <span>Burguersoft · El Oriente</span>
           <strong>Reporte de ventas y compras</strong>
