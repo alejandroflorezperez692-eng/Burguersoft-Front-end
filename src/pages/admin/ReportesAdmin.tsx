@@ -3,10 +3,11 @@ import type { CSSProperties, ReactNode } from 'react';
 import apiClient from '../../api/client';
 import AdminDatePicker from '../../components/AdminDatePicker';
 import AdminLoading from '../../components/AdminLoading';
-import BotonPdfGrafica from '../../components/BotonPdfGrafica';
+import BotonPdfGrafica, { type GraficoPdf, type InformePdf, type TablaPdf } from '../../components/BotonPdfGrafica';
 import VentasGraficas from '../../components/VentasGraficas';
 import type { EstadisticasVentas } from '../../types/Ventas';
 import { exportarReporteExcel } from './exportarReporteExcel';
+import { graficoBarras, graficoDona, graficoIngresos } from '../../utils/graficosReporte';
 import logoUrl from '../../assets/img/logo-burguersoft.png';
 import Boton from '../../components/Boton';
 
@@ -649,6 +650,182 @@ export default function ReportesAdmin({ vista: vistaProp, onRango }: ReportesAdm
     };
   }, [compras, desde, hasta, dias, rangoValido]);
 
+  /* ---------- Informe para el PDF (portada, gráficos y tablas) ---------- */
+  const informePdf = useMemo<InformePdf | null>(() => {
+    if (!reporte || !reporteCompras || !rangoValido) return null;
+
+    const mostrarVentas = ver('ventas');
+    const mostrarProductos = ver('productos');
+    const mostrarCompras = ver('compras');
+
+    const resumen: NonNullable<InformePdf['resumen']> = [];
+
+    if (mostrarVentas) {
+      resumen.push(
+        { etiqueta: 'Ventas pagadas', valor: String(reporte.validas.length) },
+        { etiqueta: 'Ingresos', valor: moneda(reporte.ingresos) },
+        { etiqueta: 'Ticket promedio', valor: moneda(reporte.ticketPromedio) },
+        { etiqueta: 'Sin pagar / anuladas', valor: String(reporte.noContables) },
+      );
+    }
+
+    if (mostrarCompras) {
+      const numCompras = reporteCompras.enRango.length;
+      resumen.push(
+        { etiqueta: 'Total invertido en compras', valor: moneda(reporteCompras.total) },
+        { etiqueta: 'Número de compras', valor: String(numCompras) },
+        {
+          etiqueta: 'Promedio por compra',
+          valor: moneda(numCompras ? reporteCompras.total / numCompras : 0),
+        },
+        { etiqueta: 'Total del periodo anterior', valor: moneda(reporteCompras.totalPrevio) },
+      );
+    }
+
+    if (mostrarVentas && mostrarCompras) {
+      resumen.push({
+        etiqueta: 'Balance (ventas - compras)',
+        valor: moneda(reporte.ingresos - reporteCompras.total),
+      });
+    }
+
+    const graficos: GraficoPdf[] = [];
+
+    if (mostrarVentas) {
+      const ingresos = graficoIngresos(
+        reporte.porDia.map((d) => ({ etiqueta: ddmm(d.fecha), valor: d.total })),
+      );
+      if (ingresos) graficos.push(ingresos);
+
+      const metodos = graficoDona(
+        'Métodos de pago',
+        reporte.porMetodo.map((d) => ({ etiqueta: d.nombre, valor: d.total })),
+      );
+      if (metodos) graficos.push(metodos);
+    }
+
+    if ((mostrarVentas || mostrarProductos) && reporte.productos.length) {
+      const productos = graficoBarras(
+        'Productos más vendidos',
+        reporte.productos.slice(0, 10).map((p) => ({ etiqueta: p.nombre, valor: p.cantidad })),
+        { formato: 'numero' },
+      );
+      if (productos) graficos.push(productos);
+    }
+
+    if (mostrarCompras) {
+      const metodos = graficoBarras(
+        'Compras por método de pago',
+        reporteCompras.porMetodo.map((d) => ({ etiqueta: d.nombre, valor: d.total })),
+      );
+      if (metodos) graficos.push(metodos);
+
+      if (reporteCompras.topInsumos.length) {
+        const insumos = graficoBarras(
+          'Insumos con más gasto',
+          reporteCompras.topInsumos.map((d) => ({ etiqueta: d.nombre, valor: d.valor })),
+        );
+        if (insumos) graficos.push(insumos);
+      }
+
+      if (reporteCompras.topMarcas.length) {
+        const marcas = graficoBarras(
+          'Proveedores con más gasto',
+          reporteCompras.topMarcas.map((d) => ({ etiqueta: d.nombre, valor: d.valor })),
+        );
+        if (marcas) graficos.push(marcas);
+      }
+    }
+
+    const tablas: TablaPdf[] = [];
+
+    if (mostrarVentas) {
+      tablas.push({
+        titulo: 'Ventas por día',
+        cabeceras: ['Fecha', 'Ventas', 'Total'],
+        filas: reporte.porDia.map((d) => [ddmm(d.fecha), d.cantidad, moneda(d.total)]),
+      });
+      tablas.push({
+        titulo: 'Ventas por método de pago',
+        cabeceras: ['Método de pago', 'Ventas', 'Total'],
+        filas: reporte.porMetodo.map((d) => [d.nombre, d.cantidad, moneda(d.total)]),
+      });
+      tablas.push({
+        titulo: 'Ventas por tipo de entrega',
+        cabeceras: ['Tipo de entrega', 'Ventas', 'Total'],
+        filas: reporte.porEntrega.map((d) => [d.nombre, d.cantidad, moneda(d.total)]),
+      });
+      tablas.push({
+        titulo: 'Ventas por estado',
+        cabeceras: ['Estado', 'Cantidad'],
+        filas: reporte.porEstado.map((d) => [d.nombre, d.cantidad]),
+      });
+    }
+
+    if ((mostrarVentas || mostrarProductos) && reporte.topCombos.length && mostrarVentas) {
+      tablas.push({
+        titulo: 'Combos más vendidos',
+        cabeceras: ['Combo', 'Ventas'],
+        filas: reporte.topCombos.map((d) => [d.nombre, d.cantidad]),
+      });
+    }
+
+    if ((mostrarVentas || mostrarProductos) && reporte.productos.length) {
+      tablas.push({
+        titulo: 'Detalle de productos más vendidos',
+        cabeceras: ['Producto', 'Unidades', 'Total vendido'],
+        filas: reporte.productos
+          .slice(0, 10)
+          .map((p) => [p.nombre, p.cantidad, moneda(p.total)]),
+      });
+    }
+
+    if (mostrarCompras) {
+      if (reporteCompras.porMetodo.length) {
+        tablas.push({
+          titulo: 'Detalle de compras por método de pago',
+          cabeceras: ['Método de pago', 'Compras', 'Total'],
+          filas: reporteCompras.porMetodo.map((d) => [d.nombre, d.cantidad, moneda(d.total)]),
+        });
+      }
+      if (reporteCompras.topInsumos.length) {
+        tablas.push({
+          titulo: 'Detalle de insumos con más gasto',
+          cabeceras: ['Insumo', 'Total'],
+          filas: reporteCompras.topInsumos.map((d) => [d.nombre, moneda(d.valor)]),
+        });
+      }
+      if (reporteCompras.topMarcas.length) {
+        tablas.push({
+          titulo: 'Detalle de proveedores con más gasto',
+          cabeceras: ['Proveedor', 'Total'],
+          filas: reporteCompras.topMarcas.map((d) => [d.nombre, moneda(d.valor)]),
+        });
+      }
+    }
+
+    if (!resumen.length && !graficos.length && !tablas.length) return null;
+
+    const titulo =
+      mostrarVentas && mostrarCompras
+        ? 'Reporte general de ventas y compras'
+        : mostrarVentas
+          ? 'Reporte de ventas'
+          : mostrarCompras
+            ? 'Reporte de compras'
+            : 'Reporte de productos vendidos';
+
+    const fechaLegible = (iso: string) => iso.split('-').reverse().join('/');
+
+    return {
+      titulo,
+      periodo: `${fechaLegible(desde)} a ${fechaLegible(hasta)}`,
+      resumen,
+      graficos,
+      tablas,
+    };
+  }, [reporte, reporteCompras, rangoValido, vista, desde, hasta]);
+
   /* ---------- Exportar (según lo seleccionado en "Mostrar") ---------- */
   const hayVentas = !!reporte && reporte.enRango.length > 0;
   const hayProductos = !!reporte && reporte.productos.length > 0;
@@ -663,11 +840,11 @@ export default function ReportesAdmin({ vista: vistaProp, onRango }: ReportesAdm
     if (!reporte || !reporteCompras) return;
 
     const base = { desde, hasta };
-    const tareas: (() => void)[] = [];
+    const tareas: (() => Promise<void>)[] = [];
 
     if (ver('ventas') && hayVentas) {
       tareas.push(() =>
-        void exportarReporteExcel({
+        exportarReporteExcel({
           ...base,
           nombre: 'reporte-ventas',
           ventas: reporte.enRango.map((v) => ({
@@ -687,7 +864,7 @@ export default function ReportesAdmin({ vista: vistaProp, onRango }: ReportesAdm
 
     if (ver('productos') && hayProductos) {
       tareas.push(() =>
-        void exportarReporteExcel({
+        exportarReporteExcel({
           ...base,
           nombre: 'reporte-productos',
           productos: reporte.productos,
@@ -697,7 +874,7 @@ export default function ReportesAdmin({ vista: vistaProp, onRango }: ReportesAdm
 
     if (ver('compras') && hayCompras) {
       tareas.push(() =>
-        void exportarReporteExcel({
+        exportarReporteExcel({
           ...base,
           nombre: 'reporte-compras',
           compras: {
@@ -708,7 +885,17 @@ export default function ReportesAdmin({ vista: vistaProp, onRango }: ReportesAdm
       );
     }
 
-    tareas.forEach((fn, i) => setTimeout(fn, i * 400));
+    // Los archivos se generan uno tras otro para no saturar el navegador.
+    void (async () => {
+      for (const tarea of tareas) {
+        try {
+          await tarea();
+        } catch {
+          // si un archivo falla, se intenta el siguiente
+        }
+        await new Promise((listo) => setTimeout(listo, 250));
+      }
+    })();
   };
 
   if (loading) {
@@ -752,7 +939,7 @@ export default function ReportesAdmin({ vista: vistaProp, onRango }: ReportesAdm
             disabled={!hayDatos}
             style={{ opacity: hayDatos ? 1 : 0.5, cursor: hayDatos ? 'pointer' : 'not-allowed' }}
           >EXCEL</Boton>
-          {vistaProp && hayDatos && (<BotonPdfGrafica titulo={`Reporte de ${VISTAS.find((v) => v.id === vistaProp)?.label.toLowerCase()} (${desde} a ${hasta})`} selector="#reporte-contenido" />)}
+          {informePdf && <BotonPdfGrafica titulo={informePdf.titulo} informe={informePdf} />}
         </div>
       </div>
 
